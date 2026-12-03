@@ -1,8 +1,10 @@
+<img src="docs/icon.png" width="96" alt="browserutil icon" align="right">
+
 # BrowserUtil
 
 **WinUtil for web browsers.** One tool that removes AI, ads, telemetry and clutter from Chrome, Edge, Brave, Firefox and its forks – using only the configuration mechanisms the browsers officially support. Every change is shown before it is applied and can be reverted with one click.
 
-> Status: **0.4.4, Windows.** A window (`browserutil-gui.exe`) and a command line (`browserutil.exe`) share one engine. See the browser table below for what is verified on a real machine, and [ROADMAP](docs/ROADMAP.md).
+> Status: **1.0.0, Windows.** A window (`browserutil-gui.exe`) and a command line (`browserutil.exe`) share one engine. See the browser table below for what is verified on a real machine, and [ROADMAP](docs/ROADMAP.md).
 
 | Dark | Light |
 |---|---|
@@ -31,7 +33,7 @@
 
 ## Browsers
 
-Status in v0.4.4 (Windows):
+Status in v1.0.0 (Windows):
 
 **Feature-by-feature verification** (every feature on every browser, checked in the browser itself, with screenshots): [docs/VERIFICATION](docs/VERIFICATION/index.html). All eleven installed browsers are done: Edge, Chrome, Brave, Chromium, Vivaldi, Firefox, Firefox Developer Edition, Waterfox, Zen, Floorp and LibreWolf. Window screenshots of the browser UI are included for Brave, Chromium and every Firefox-based browser. Edge was checked headless only: started with a window, it imports the default browser's data into a fresh profile.
 
@@ -122,7 +124,7 @@ only with `-AddToPath`; `-Uninstall` removes everything it added again.
 ```powershell
 powershell -ExecutionPolicy Bypass -File install.ps1 -AddToPath
 # from files you downloaded yourself (also for a private repository, e.g. with `gh release download`):
-powershell -File install.ps1 -ZipPath .\browserutil-0.4.4-windows-x64.zip -SumsPath .\SHA256SUMS
+powershell -File install.ps1 -ZipPath .\browserutil-1.0.0-windows-x64.zip -SumsPath .\SHA256SUMS
 ```
 
 One line, once the repository and its releases are public (an example; read a script before you

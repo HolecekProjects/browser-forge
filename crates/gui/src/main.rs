@@ -2,37 +2,21 @@
 
 use eframe::egui;
 
-/// The window icon: the accent colour in a rounded square with a light ring, drawn here so the
-/// executable needs no image file.
+/// The window icon: the same picture as the executable's icon (`assets/browserutil.ico`, drawn
+/// by `tools/make-icon.py`), built into the program. If the image cannot be read, the window
+/// gets the default icon.
 fn app_icon() -> egui::IconData {
-    const N: u32 = 64;
-    let (ar, ag, ab) = (0x4C_u8, 0xC2_u8, 0xFF_u8);
-    let mut rgba = Vec::with_capacity((N * N * 4) as usize);
-    let c = (N as f32 - 1.0) / 2.0;
-    for y in 0..N {
-        for x in 0..N {
-            let (fx, fy) = (x as f32 - c, y as f32 - c);
-            // Rounded square: corner radius 14 of 64.
-            let r = 14.0;
-            let qx = (fx.abs() - (c - r)).max(0.0);
-            let qy = (fy.abs() - (c - r)).max(0.0);
-            let inside = (qx * qx + qy * qy).sqrt() <= r;
-            let d = (fx * fx + fy * fy).sqrt();
-            let ring = (13.0..=19.0).contains(&d);
-            let px = if !inside {
-                [0, 0, 0, 0]
-            } else if ring {
-                [0xF3, 0xF3, 0xF3, 0xFF]
-            } else {
-                [ar, ag, ab, 0xFF]
-            };
-            rgba.extend_from_slice(&px);
+    const ICO: &[u8] = include_bytes!("../assets/browserutil.ico");
+    match image::load_from_memory_with_format(ICO, image::ImageFormat::Ico) {
+        Ok(img) => {
+            let img = img.to_rgba8();
+            egui::IconData {
+                width: img.width(),
+                height: img.height(),
+                rgba: img.into_raw(),
+            }
         }
-    }
-    egui::IconData {
-        rgba,
-        width: N,
-        height: N,
+        Err(_) => egui::IconData::default(),
     }
 }
 
