@@ -4,7 +4,7 @@
 
 **WinUtil for web browsers.** One tool that removes AI, ads, telemetry and clutter from Chrome, Edge, Brave, Firefox and its forks – using only the configuration mechanisms the browsers officially support. Every change is shown before it is applied and can be reverted with one click.
 
-> Status: **1.1.1, Windows.** A window (`browser-forge-gui.exe`) and a command line (`browser-forge.exe`) share one engine. See the browser table below for what is verified on a real machine, and [ROADMAP](docs/ROADMAP.md).
+> Status: **1.1.2, Windows.** A window (`browser-forge-gui.exe`) and a command line (`browser-forge.exe`) share one engine. See the browser table below for what is verified on a real machine, and [ROADMAP](docs/ROADMAP.md).
 
 | Dark | Light |
 |---|---|
@@ -145,11 +145,11 @@ The **Browser Forge** shortcuts start `browser-forge-launcher.exe`, a small prog
    **checks the SHA-256**, unpacks the zip into a new folder next to the installation
    (`browser-forge.update-<version>`) and only then switches the files over. The previous files stay
    as `*.old`; if any step fails, nothing is switched. The launcher is updated with the app.
-3. Without internet, at the GitHub API limit or on any error it changes nothing.
+3. A download that fails (a connection that breaks off) is tried again twice, 2 s apart, before the installed version is started. Without internet, at the GitHub API limit or on any other error it changes nothing.
 4. It then starts `browser-forge-gui.exe` from its own folder **as administrator** (the UAC prompt)
    and ends. It never starts anything else.
 
-What it did is written to `%LOCALAPPDATA%\browser-forge\launcher.log`. While the window is open, the
+What it did is written to `%LOCALAPPDATA%\browser-forge\launcher.log`, including the repeated tries and a line `SHA-256 verified <hash>` before the files are switched. While the window is open, the
 launcher does not update. To skip updates, start `browser-forge-gui.exe` directly. The checksum comes
 from the same release as the zip: it protects against a damaged or mismatched download, not
 against someone who controls the repository.

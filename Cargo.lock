@@ -112,7 +112,7 @@ dependencies = [
 
 [[package]]
 name = "adapters"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "catalog",
  "detect",
@@ -506,7 +506,7 @@ dependencies = [
 
 [[package]]
 name = "browser-forge-cli"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "adapters",
  "catalog",
@@ -523,7 +523,7 @@ dependencies = [
 
 [[package]]
 name = "browser-forge-gui"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "adapters",
  "catalog",
@@ -539,7 +539,7 @@ dependencies = [
 
 [[package]]
 name = "browser-forge-launcher"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "runas",
  "serde_json",
@@ -617,7 +617,7 @@ dependencies = [
 
 [[package]]
 name = "catalog"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "indexmap",
  "regex",
@@ -878,7 +878,7 @@ checksum = "f6579ea71cdf01b8ec995719df66f69ea2a08ea6406d0a4485a666a55f234c1a"
 
 [[package]]
 name = "detect"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "catalog",
  "serde",
@@ -1088,7 +1088,7 @@ checksum = "66b7e2430c6dff6a955451e2cfc438f09cea1965a9d6f87f7e3b90decc014099"
 
 [[package]]
 name = "engine"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "adapters",
  "catalog",
@@ -2419,7 +2419,7 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 
 [[package]]
 name = "planner"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "catalog",
  "csv",
@@ -2880,7 +2880,7 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
 name = "shortcut"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "sha2",
  "thiserror 2.0.21",
@@ -2991,7 +2991,7 @@ dependencies = [
 
 [[package]]
 name = "state"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "serde",
  "serde_json",
