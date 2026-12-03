@@ -1,7 +1,7 @@
 //! Puts the version, product name and copyright into the properties of browserutil-gui.exe
 //! (Explorer: Properties -> Details), and the icon that Explorer, the Start menu and the taskbar
-//! show for it (`assets/browserutil.ico`, the same picture as the window icon). Only when
-//! building for Windows; other targets skip it.
+//! show for it (`assets/browserutil.ico`, drawn by `tools/make-icon.py`; the window icon is read
+//! from the same file). Only when building for Windows; other targets skip it.
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");

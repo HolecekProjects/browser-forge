@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0 - 2026-12-03
+
+The first stable release: the window, the command line, the catalog of features and the verified support for eleven browsers are complete.
+
+### Changed
+- **New icon:** a browser window with setting sliders on the accent blue, in place of the plain ring. The executable, the taskbar, the Start menu and the open window all show the same picture. The small sizes (16 to 32 px) are drawn simpler so they stay readable, and the `.ico` now has 24 px too (the taskbar at 150 % scaling).
+- **The window icon** is read from the same `.ico` that is built into the executable, so the two can no longer differ.
+- **README screenshots** show the new icon and version 1.0.0.
+
+### Added
+- `tools/make-icon.py` draws the icon, so it can be made again from the source.
+
 ## 0.4.4 - 2026-12-03
 
 ### Added
