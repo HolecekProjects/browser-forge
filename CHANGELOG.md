@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.3 - 2026-12-03
+
+### Changed
+- **README screenshots:** every screenshot is taken from the current window, in English only. They show applied features switched on with the "applied" chip, a plan that lists only what is new, and the history, revert and check views. The old screenshots, some of them in Czech, are removed.
+
 ## 0.4.2 - 2026-12-03
 
 ### Added
