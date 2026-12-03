@@ -219,9 +219,49 @@ impl fmt::Display for Outcome {
     }
 }
 
+/// How often a failed download is tried again, and how long to wait before each new try.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Retry {
+    /// Tries after the first one.
+    pub extra_attempts: u32,
+    pub pause: Duration,
+}
+
+impl Retry {
+    /// One try, no repeating.
+    pub const NONE: Retry = Retry {
+        extra_attempts: 0,
+        pause: Duration::ZERO,
+    };
+}
+
+impl Default for Retry {
+    /// Two more tries, 2 s apart (3 tries in all) before the installed version is started.
+    fn default() -> Self {
+        Retry {
+            extra_attempts: 2,
+            pause: Duration::from_secs(2),
+        }
+    }
+}
+
 /// Updates the installation in `dir` (the launcher's own folder) when GitHub has a newer release
-/// than `installed`. Never leaves `dir` half switched: see [`switch`].
+/// than `installed`. Never leaves `dir` half switched: see [`switch`]. One try per download and
+/// nothing is reported along the way; the launcher itself uses [`update_logged`].
 pub fn update(src: &dyn Source, dir: &Path, installed: Version) -> Outcome {
+    update_logged(src, dir, installed, Retry::NONE, &mut |_| {})
+}
+
+/// Like [`update`], but a failed download is tried again as `retry` says, and `log` gets a line for
+/// every repeated try and one (`SHA-256 verified <hash>`) once the checksum matched, before
+/// anything is switched.
+pub fn update_logged(
+    src: &dyn Source,
+    dir: &Path,
+    installed: Version,
+    retry: Retry,
+    log: &mut dyn FnMut(&str),
+) -> Outcome {
     let tag = match src.latest_tag() {
         Ok(t) => t,
         Err(e) => return Outcome::NoCheck(e),
@@ -232,18 +272,53 @@ pub fn update(src: &dyn Source, dir: &Path, installed: Version) -> Outcome {
     if !is_newer(latest, installed) {
         return Outcome::UpToDate(installed);
     }
-    match install(src, dir, latest) {
+    match install(src, dir, latest, retry, log) {
         Ok(()) => Outcome::Updated(latest),
         Err(e) => Outcome::Failed(latest, e),
     }
 }
 
-fn install(src: &dyn Source, dir: &Path, v: Version) -> Result<(), String> {
+/// One download, tried again after a failure as `retry` says. The last error is returned.
+fn download_retrying(
+    src: &dyn Source,
+    url: &str,
+    retry: Retry,
+    log: &mut dyn FnMut(&str),
+) -> Result<Vec<u8>, String> {
+    let tries = retry.extra_attempts + 1;
+    let name = url.rsplit('/').next().unwrap_or(url);
+    let mut attempt = 1;
+    loop {
+        match src.download(url) {
+            Ok(bytes) => return Ok(bytes),
+            Err(e) if attempt < tries => {
+                log(&format!(
+                    "download of {name} failed (try {attempt} of {tries}): {e}; trying again in {} s",
+                    retry.pause.as_secs()
+                ));
+                if !retry.pause.is_zero() {
+                    std::thread::sleep(retry.pause);
+                }
+                attempt += 1;
+            }
+            Err(e) => return Err(e),
+        }
+    }
+}
+
+fn install(
+    src: &dyn Source,
+    dir: &Path,
+    v: Version,
+    retry: Retry,
+    log: &mut dyn FnMut(&str),
+) -> Result<(), String> {
     let (zip_name, zip_url, sums_url) = release_files(v);
-    let sums = src.download(&sums_url)?;
+    let sums = download_retrying(src, &sums_url, retry, log)?;
     let sums = String::from_utf8(sums).map_err(|_| "SHA256SUMS is not text".to_string())?;
-    let zip = src.download(&zip_url)?;
+    let zip = download_retrying(src, &zip_url, retry, log)?;
     verify(&zip, &sums, &zip_name)?;
+    log(&format!("SHA-256 verified {}", sha256_hex(&zip)));
 
     let stage = staging_dir(dir, v)?;
     if stage.exists() {

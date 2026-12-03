@@ -2,6 +2,12 @@
 
 Browser Forge was called browserutil up to 1.0.0.
 
+## 1.1.2 - 2026-12-03
+
+### Changed
+- **The launcher tries a failed download again.** A download of `SHA256SUMS` or of the zip that breaks off (for example "connection reset", os error 10054) is tried twice more, 2 s apart, before the installed version is started. A wrong checksum, a damaged zip and the check for the latest release are not repeated.
+- **`launcher.log` records the checksum:** a line `SHA-256 verified <hash>` is written once the zip matches `SHA256SUMS`, before anything is switched, and each repeated try gets a line of its own.
+
 ## 1.1.1 - 2026-12-03
 
 ### Changed

@@ -15,7 +15,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use launcher::{update, GitHub, Version, GUI_EXE};
+use launcher::{update_logged, GitHub, Retry, Version, GUI_EXE};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -139,7 +139,13 @@ fn main() {
     if gui_pids().is_empty() {
         match Version::parse(VERSION) {
             Some(installed) => {
-                let outcome = update(&GitHub::new(), &dir, installed);
+                let outcome = update_logged(
+                    &GitHub::new(),
+                    &dir,
+                    installed,
+                    Retry::default(),
+                    &mut |line| log.line(line),
+                );
                 log.line(&outcome.to_string());
             }
             None => log.line("own version is not a release version: no update"),
