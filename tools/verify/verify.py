@@ -1,4 +1,4 @@
-"""Verification campaign (task 0017): every feature on every browser, on the real machine.
+"""Verification campaign: every feature on every browser, on the real machine.
 
 For one Chromium browser:
   1. the browser must not run from its own executable (non-daily browsers are closed here; for a

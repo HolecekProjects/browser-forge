@@ -33,7 +33,7 @@ git clone --depth 1 https://codeberg.org/librewolf/settings librewolf-settings
 git clone --depth 1 --filter=blob:none --sparse https://github.com/zen-browser/desktop desktop-zen-browser
 git -C desktop-zen-browser sparse-checkout set prefs
 
-cd /path/to/browserutil
+cd /path/to/browser-forge
 python3 tools/inventory.py ~/src     # rebuild the CSVs (Edge's comes from research/msedge.admx)
 python3 tools/inventory.py edge-admx # rebuild only research/edge-policies.csv
 python3 tools/inventory.py chromium-policies ~/src   # rebuild only chromium-/brave-policies.csv
@@ -51,7 +51,7 @@ ungoogled-chromium: `git clone --depth 1 https://github.com/ungoogled-software/u
 profile roots, `profiles.ini` and shortcuts (icon, AUMID), and with `-CopyProfileFiles` copies
 `Local State` / `Preferences` / `prefs.js`. Run it before and after toggling a setting to find its key.
 
-`check` exits non-zero when the catalog uses a policy that is unknown, removed or obsolete upstream. It warns about deprecated policies, Firefox prefs that neither Firefox nor the reference configs define, and Chromium policies in a shared `chromium:` block that Edge does not implement. It errors when a Chromium policy is `cloud_only` (the browser ignores it in the registry), and when a deprecated Chromium policy is planned by a feature that plans none of its `replaced_by` policies (known cases are listed in `DEPRECATED_WITHOUT_REPLACEMENT` in `tools/inventory.py` and shown as warnings). It also errors when a value planned for Edge does not fit the type or range the Edge ADMX gives, and when an Edge policy exists only at the Recommended level (browserutil writes Mandatory).
+`check` exits non-zero when the catalog uses a policy that is unknown, removed or obsolete upstream. It warns about deprecated policies, Firefox prefs that neither Firefox nor the reference configs define, and Chromium policies in a shared `chromium:` block that Edge does not implement. It errors when a Chromium policy is `cloud_only` (the browser ignores it in the registry), and when a deprecated Chromium policy is planned by a feature that plans none of its `replaced_by` policies (known cases are listed in `DEPRECATED_WITHOUT_REPLACEMENT` in `tools/inventory.py` and shown as warnings). It also errors when a value planned for Edge does not fit the type or range the Edge ADMX gives, and when an Edge policy exists only at the Recommended level (Browser Forge writes Mandatory).
 
 ## Edge policy templates
 

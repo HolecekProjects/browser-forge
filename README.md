@@ -4,7 +4,7 @@
 
 **WinUtil for web browsers.** One tool that removes AI, ads, telemetry and clutter from Chrome, Edge, Brave, Firefox and its forks – using only the configuration mechanisms the browsers officially support. Every change is shown before it is applied and can be reverted with one click.
 
-> Status: **1.1.0, Windows.** A window (`browser-forge-gui.exe`) and a command line (`browser-forge.exe`) share one engine. See the browser table below for what is verified on a real machine, and [ROADMAP](docs/ROADMAP.md).
+> Status: **1.1.1, Windows.** A window (`browser-forge-gui.exe`) and a command line (`browser-forge.exe`) share one engine. See the browser table below for what is verified on a real machine, and [ROADMAP](docs/ROADMAP.md).
 
 | Dark | Light |
 |---|---|
@@ -65,7 +65,7 @@ Status in v1.1.0 (Windows):
 - **Close the browser** before writing its profile files (`Preferences`, `Local State`, `user.js`, `userChrome.css`); Browser Forge refuses while it runs.
 - **Everything can be reverted.** Each write is recorded with the value before it in `%LOCALAPPDATA%\browser-forge\state.json`, and the original files are copied there first. `revert` (or **Revert** in the window) puts the values back; a value someone changed since is left alone and reported.
 
-Known limitations: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#known-limitations-in-v044).
+Known limitations: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#known-limitations-in-v110).
 
 Full details: [docs/BROWSERS.md](docs/BROWSERS.md)
 

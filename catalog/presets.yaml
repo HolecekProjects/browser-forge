@@ -88,7 +88,7 @@ presets:
       - privacy.containers
       - security.https-only
       # Force-installed by policy: it cannot be removed in the browser until the feature is reverted,
-      # so it is not in balanced (task 0022).
+      # so it is not in balanced.
       - ext.adblock
 
   paranoid:

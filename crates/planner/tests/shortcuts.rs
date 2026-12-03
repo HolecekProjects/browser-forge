@@ -437,7 +437,7 @@ fn no_shortcut_feature_means_an_empty_plan() {
 
 #[test]
 fn a_launch_switch_of_another_feature_is_added_to_the_launcher_not_put_in_its_place() {
-    // Task 0021: `privacy.hyperlink-pings` adds `--no-pings`; the launcher must keep its
+    // `privacy.hyperlink-pings` adds `--no-pings`; the launcher must keep its
     // `--profile-directory`, whatever the order of the features.
     for features in [
         ["app.profile-launchers", "privacy.hyperlink-pings"],
