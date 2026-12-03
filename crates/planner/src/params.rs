@@ -32,7 +32,7 @@ pub fn resolve(value: &Json, params: &[Param]) -> Resolved {
             Some(Template::Plain(reference, filter)) => resolve_template(reference, filter, params),
             Some(Template::Arithmetic(id, op, factor)) => arithmetic(id, op, factor, params),
             Some(Template::Invalid) => {
-                Resolved::Unresolved(format!("'{s}' is not a template browserutil can read"))
+                Resolved::Unresolved(format!("'{s}' is not a template Browser Forge can read"))
             }
             None => Resolved::Value(value.clone()),
         },

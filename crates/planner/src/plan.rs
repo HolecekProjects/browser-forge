@@ -338,7 +338,7 @@ fn collect_feature(
 /// `ProfilePlan::file` of the `userChrome.css` plan of a Gecko profile.
 pub const USER_CHROME_FILE: &str = r"chrome\userChrome.css";
 
-/// `userChrome.css`: the chosen snippets go into a BrowserUtil block (between CSS comment
+/// `userChrome.css`: the chosen snippets go into a Browser Forge block (between CSS comment
 /// markers) of each chosen profile's `chrome\userChrome.css`; the rest of the file is kept. The
 /// browser reads the file at start only if `toolkit.legacyUserProfileCustomizations.stylesheets`
 /// is on, which the same feature sets in `user.js`. Written while the browser is closed.

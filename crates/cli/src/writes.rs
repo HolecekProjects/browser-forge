@@ -34,7 +34,7 @@ fn value_text(r: &Record, after: bool) -> String {
     } else if r.before.is_some() {
         "the original shortcut".into()
     } else {
-        "(not there: a launcher browserutil created)".into()
+        "(not there: a launcher Browser Forge created)".into()
     }
 }
 
@@ -105,14 +105,14 @@ fn confirm_everything(
     };
     io(writeln!(
         out,
-        "\nThis restores everything browserutil wrote for {scope}: {} value(s) from {} apply run(s), features: {}.",
+        "\nThis restores everything Browser Forge wrote for {scope}: {} value(s) from {} apply run(s), features: {}.",
         preview.chosen.len(),
         preview.runs,
         preview.features.join(", ")
     ))?;
     io(writeln!(
         out,
-        "To undo only some of them: browserutil revert{browser_arg} --feature <id>[,<id>...]"
+        "To undo only some of them: browser-forge revert{browser_arg} --feature <id>[,<id>...]"
     ))?;
     if args.everything_confirmed {
         return confirm(args.yes, console, out, "Restore all of them?");
@@ -233,7 +233,7 @@ pub(crate) fn apply_command(
         }) {
             io(writeln!(
                 out,
-                "\nThis will write {prefs} prefs to the browserutil block (// BEGIN browserutil ... // END browserutil) of {} for {}.",
+                "\nThis will write {prefs} prefs to the Browser Forge block (// BEGIN browser-forge ... // END browser-forge) of {} for {}.",
                 p.path.join("user.js").display(),
                 b.name
             ))?;
@@ -337,7 +337,7 @@ pub(crate) fn revert_command(
     } else {
         "key(s)"
     };
-    io(writeln!(out, "\nRestored {} value(s); {} were already original; removed {} {noun} created by browserutil.", done.restored, done.already_original, done.keys_removed))?;
+    io(writeln!(out, "\nRestored {} value(s); {} were already original; removed {} {noun} created by Browser Forge.", done.restored, done.already_original, done.keys_removed))?;
     for c in &done.changed_since {
         io(writeln!(
             out,
@@ -363,7 +363,7 @@ pub(crate) fn revert_command(
     for c in &done.still_present {
         io(writeln!(
             out,
-            "WARNING: {c} still holds browserutil's value after the revert; it stays applied (see `browserutil check`)."
+            "WARNING: {c} still holds Browser Forge's value after the revert; it stays applied (see `browser-forge check`)."
         ))?;
     }
     if !done.changed_since.is_empty()
@@ -462,14 +462,14 @@ pub(crate) fn check_command(
     if count(Drift::CameBack) > 0 {
         io(writeln!(
             out,
-            "{} reverted value(s) came back. Remove them by hand (see above); browserutil no longer tracks them as applied.",
+            "{} reverted value(s) came back. Remove them by hand (see above); Browser Forge no longer tracks them as applied.",
             count(Drift::CameBack)
         ))?;
     }
     if drifted > 0 {
         io(writeln!(
             out,
-            "To put it right, run `browserutil apply` again with the same selection (`browserutil export` lists the features); an unchanged value is skipped."
+            "To put it right, run `browser-forge apply` again with the same selection (`browser-forge export` lists the features); an unchanged value is skipped."
         ))?;
     }
     Ok(if drifted == 0 { 0 } else { 3 })

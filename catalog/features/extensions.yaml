@@ -63,7 +63,7 @@ features:
     apply:
       edge:
         policies:
-          # Edge defines this policy only at the Recommended level; browserutil writes Mandatory only.
+          # Edge defines this policy only at the Recommended level; Browser Forge writes Mandatory only.
           ControlDefaultStateOfAllowExtensionFromOtherStoresSettingEnabled: ~
 
   - id: ext.edge-manifest-v2

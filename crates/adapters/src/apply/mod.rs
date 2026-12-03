@@ -17,10 +17,11 @@
 //!   the apply with nothing written.
 //!
 //! `revert` restores the recorded `before` values (not the backup), skips values that someone
-//! changed since, and deletes a key only if browserutil created it and it is empty again.
+//! changed since, and deletes a key only if Browser Forge created it and it is empty again.
 
 mod backup;
 mod gecko;
+mod migrate;
 mod mock;
 mod prefs_file;
 mod shortcut;
@@ -30,6 +31,7 @@ mod user_files;
 #[cfg(windows)]
 mod windows;
 
+pub use migrate::{migrate_legacy_state, LEGACY_STATE_DIR, STATE_DIR};
 pub use mock::{FilesSnapshot, Log, MemFiles, MemRegistry, MemStorage, MockBackend, Snapshot};
 pub use time::{file_stamp, utc_iso};
 pub use traits::{Backend, Files, KeyContents, RawValue, ReadOnlyBackend, Registry, Storage};
@@ -50,7 +52,7 @@ use std::collections::BTreeSet;
 pub const WRITABLE_BROWSERS: [&str; 11] = ["chromium", "edge", "brave", "vivaldi", "chrome", "waterfox", "floorp", "zen", "librewolf", "firefox", "firefox-dev"];
 
 /// Chrome is most people's everyday browser, so writing to it needs this explicit flag on top of
-/// everything else (`revert` does not need it: it only puts back what browserutil wrote).
+/// everything else (`revert` does not need it: it only puts back what Browser Forge wrote).
 pub const CHROME_FLAG: &str = "--i-know-chrome-is-my-daily-browser";
 
 /// Firefox and Firefox Developer Edition are everyday browsers too: same rule as Chrome.
@@ -130,7 +132,7 @@ pub enum ApplyError {
     State(String),
     #[error("registry or file access failed: {0}")]
     Io(String),
-    #[error("HKLM\\{key}\\{name} holds a value of type {kind}, which browserutil does not handle; nothing was written")]
+    #[error("HKLM\\{key}\\{name} holds a value of type {kind}, which Browser Forge does not handle; nothing was written")]
     UnsupportedExisting {
         key: String,
         name: String,
@@ -165,10 +167,10 @@ pub fn undo_command(browser: &str, records: &[Record]) -> String {
         }
     }
     if features.is_empty() {
-        format!("browserutil revert --browser {browser}")
+        format!("browser-forge revert --browser {browser}")
     } else {
         format!(
-            "browserutil revert --browser {browser} --feature {}",
+            "browser-forge revert --browser {browser} --feature {}",
             features.join(",")
         )
     }
@@ -258,7 +260,7 @@ fn gate(browser: &Browser, opts: &ApplyOptions<'_>) -> Result<(), ApplyError> {
 }
 
 /// Changes the shortcuts of a browser as planned (see `shortcut.rs`). `icon` is the file the
-/// plan's icon was prepared from; it is copied under `%LOCALAPPDATA%\browserutil\icons`.
+/// plan's icon was prepared from; it is copied under `%LOCALAPPDATA%\browser-forge\icons`.
 pub fn apply_shortcuts(
     backend: &mut dyn Backend,
     browser: &Browser,
@@ -518,13 +520,13 @@ pub struct RevertOutcome {
     pub pref_warnings: Vec<String>,
     /// `key\name` of settings shared with a feature that was not selected; left alone.
     pub shared: Vec<String>,
-    /// `key\name` of settings that still hold browserutil's value after the revert wrote them
+    /// `key\name` of settings that still hold Browser Forge's value after the revert wrote them
     /// back; they stay applied, so a later `check` or `revert` sees them.
     pub still_present: Vec<String>,
     pub nothing_selected: bool,
 }
 
-/// Whether browserutil's value of a record is (still) on disk or in the registry. Used after a
+/// Whether Browser Forge's value of a record is (still) on disk or in the registry. Used after a
 /// revert, before a record is marked reverted: one that left our value in place must stay applied.
 fn still_ours(reg: &dyn Registry, files: &dyn Files, r: &Record) -> std::io::Result<bool> {
     if r.before.as_ref() == Some(&r.after) {
@@ -551,11 +553,11 @@ fn still_ours(reg: &dyn Registry, files: &dyn Files, r: &Record) -> std::io::Res
     };
     if r.name == gecko::USER_JS_BLOCK {
         let block = after.get("block").and_then(|v| v.as_str());
-        return Ok(block.is_some() && crate::current_block(&text) == block);
+        return Ok(block.is_some() && crate::same_block(crate::current_block(&text), block));
     }
     if r.name == gecko::USER_CHROME_BLOCK {
         let block = after.get("block").and_then(|v| v.as_str());
-        return Ok(block.is_some() && crate::current_css_block(&text) == block);
+        return Ok(block.is_some() && crate::same_block(crate::current_css_block(&text), block));
     }
     let Ok(root) = serde_json::from_str::<serde_json::Value>(text.trim_start_matches('\u{feff}'))
     else {
@@ -687,7 +689,7 @@ pub fn revert_with(
             }
         }
     }
-    // A record is reverted only if browserutil's value is really gone. Otherwise (something put
+    // A record is reverted only if Browser Forge's value is really gone. Otherwise (something put
     // it back while we wrote, or the write did not take) it stays applied and is reported.
     if failure.is_none() {
         let mut kept = Vec::new();
@@ -708,7 +710,7 @@ pub fn revert_with(
         }
         reverted = kept;
     }
-    // Remove keys browserutil created, deepest first, only if they are empty again. Keys are
+    // Remove keys Browser Forge created, deepest first, only if they are empty again. Keys are
     // taken from every record, not only the ones reverted now: the record that created a key may
     // have been reverted by an earlier, partial revert while other values still lived in it.
     // A deleted key is dropped from the records, so a key somebody else creates later is safe.

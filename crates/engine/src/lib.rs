@@ -1,4 +1,4 @@
-//! The part of browserutil that the CLI and the GUI share: turn a selection (preset, add-ons,
+//! The part of Browser Forge that the CLI and the GUI share: turn a selection (preset, add-ons,
 //! features, browsers) into a plan for the browsers on this machine. It only reads, through
 //! [`detect::System`]; writing stays in `adapters`.
 

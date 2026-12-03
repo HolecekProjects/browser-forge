@@ -604,7 +604,7 @@ fn the_host_sees_its_own_process() {
     let name = me.file_name().unwrap().to_string_lossy().into_owned();
     assert!(HostSystem.is_process_running(&name));
     assert!(HostSystem.is_process_running(&name.to_uppercase()));
-    assert!(!HostSystem.is_process_running("browserutil-no-such-program.exe"));
+    assert!(!HostSystem.is_process_running("browser-forge-no-such-program.exe"));
 }
 
 fn fork_machine(dir: &str, exe: &str, name: &str) -> FakeSystem {

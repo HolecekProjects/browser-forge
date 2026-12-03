@@ -1,4 +1,4 @@
-//! The `browserutil` command line.
+//! The `browser-forge` command line.
 //!
 //! Read-only commands: `list`, `validate`, `plan --dry-run`, `history`. Writing commands:
 //! `apply` and `revert`, which only work for the browser `chromium` (HKLM, mandatory level), only
@@ -20,7 +20,7 @@ use std::path::PathBuf;
 
 #[derive(Parser)]
 #[command(
-    name = "browserutil",
+    name = "browser-forge",
     version,
     about = "Configure browsers through their supported policy mechanisms (writes: chromium only for now)"
 )]
@@ -45,11 +45,11 @@ enum Command {
     Apply(ApplyArgs),
     /// Undo what `apply` wrote, restoring the original values recorded in state.json.
     Revert(RevertArgs),
-    /// Show what browserutil has written (state.json).
+    /// Show what Browser Forge has written (state.json).
     History(HistoryArgs),
-    /// Compare what browserutil applied with the machine: what a browser update brought back or removed. Reads only.
+    /// Compare what Browser Forge applied with the machine: what a browser update brought back or removed. Reads only.
     Check(CheckArgs),
-    /// Print the features applied on this machine as a profile (browserutil.yaml). Reads only.
+    /// Print the features applied on this machine as a profile (browser-forge.yaml). Reads only.
     Export(ExportArgs),
     /// Plan (or with --apply, apply) the browsers listed in a profile file.
     Import(ImportArgs),
@@ -138,7 +138,7 @@ struct RevertArgs {
     /// Revert everything written for this browser.
     #[arg(long)]
     browser: Option<String>,
-    /// Revert everything browserutil wrote.
+    /// Revert everything Browser Forge wrote.
     #[arg(long)]
     all: bool,
     /// Do not ask for confirmation.

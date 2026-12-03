@@ -1,5 +1,5 @@
 //! The two files the GUI writes that are not a browser's: the profile the person saves
-//! (`browserutil.yaml`) and the GUI log next to the state file. They live here so that every
+//! (`browser-forge.yaml`) and the GUI log next to the state file. They live here so that every
 //! write of the workspace stays in this module (see the no-writes guard).
 
 use std::io::{self, Write};
@@ -27,11 +27,11 @@ pub fn save_profile(path: &Path, text: &str) -> io::Result<()> {
     std::fs::write(path, text)
 }
 
-/// `%LOCALAPPDATA%\browserutil\gui.log`.
+/// `%LOCALAPPDATA%\browser-forge\gui.log`.
 pub fn log_path() -> Option<PathBuf> {
     std::env::var_os("LOCALAPPDATA")
         .filter(|v| !v.is_empty())
-        .map(|v| PathBuf::from(v).join("browserutil").join("gui.log"))
+        .map(|v| PathBuf::from(v).join("browser-forge").join("gui.log"))
 }
 
 /// Appends one line, with the time, to the GUI log. A log that cannot be written is not an error

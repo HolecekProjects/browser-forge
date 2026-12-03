@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the browserutil icon and writes crates/gui/assets/browserutil.ico.
+"""Draws the Browser Forge icon and writes crates/gui/assets/browser-forge.ico.
 
 The picture: a browser window (title bar with three dots) holding two setting sliders, white on
 a rounded square in the app's accent blue. Every size is drawn at 16x and scaled down; the small
@@ -20,7 +20,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "crates" / "gui" / "assets" / "browserutil.ico"
+OUT = ROOT / "crates" / "gui" / "assets" / "browser-forge.ico"
 SIZES = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256]
 
 TOP = (0x4C, 0xC2, 0xFF)  # the dark theme's accent

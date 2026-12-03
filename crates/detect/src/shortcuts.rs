@@ -51,7 +51,7 @@ pub struct ShortcutFile {
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct ShortcutScan {
     pub files: Vec<ShortcutFile>,
-    /// The `Browserutil` folder of the user's Start menu, where launchers are created.
+    /// The `Browser Forge` folder of the user's Start menu, where launchers are created.
     pub launcher_dir: Option<PathBuf>,
 }
 
@@ -121,7 +121,9 @@ pub fn find_shortcuts(
     }
     if let Some(d) = &start_user {
         places.push((d.clone(), Place::StartMenu, false, true));
-        // Launchers made by browserutil.
+        // Launchers made by Browser Forge.
+        places.push((d.join("Browser Forge"), Place::StartMenu, false, false));
+        // ... and the folder they went to before the rename (browserutil 1.0.0 and older).
         places.push((d.join("Browserutil"), Place::StartMenu, false, false));
     }
     if let Some(d) = &start_common {
@@ -191,7 +193,7 @@ pub fn find_shortcuts(
     }
     ShortcutScan {
         files,
-        launcher_dir: start_user.map(|d| d.join("Browserutil")),
+        launcher_dir: start_user.map(|d| d.join("Browser Forge")),
     }
 }
 
@@ -204,7 +206,7 @@ pub struct PreparedIcon {
     #[serde(skip)]
     pub bytes: Vec<u8>,
     pub sha256: String,
-    /// `%LOCALAPPDATA%\browserutil\icons\<hash>.ico`: outside the browser's folders, stable.
+    /// `%LOCALAPPDATA%\browser-forge\icons\<hash>.ico`: outside the browser's folders, stable.
     pub dest: PathBuf,
     pub sizes: Vec<(u32, u32)>,
     pub warnings: Vec<String>,
@@ -237,7 +239,7 @@ pub fn prepare_icon(sys: &dyn System, source: &str) -> Result<PreparedIcon, Stri
         .env_var("LOCALAPPDATA")
         .ok_or("%LOCALAPPDATA% is not set")?;
     let dest = PathBuf::from(base)
-        .join("browserutil")
+        .join("browser-forge")
         .join("icons")
         .join(format!("{}.ico", &sha[..16]));
     let missing = info.missing_common_sizes();

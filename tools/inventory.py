@@ -23,7 +23,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "research"
-# The only OS browserutil plans for today (Windows registry policies); a policy that does not exist
+# The only OS browser-forge plans for today (Windows registry policies); a policy that does not exist
 # there must not be planned. Firefox/Gecko policies are not platform-tagged in the inventory.
 TARGET_OS = "win"
 

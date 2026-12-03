@@ -1,6 +1,6 @@
 //! View-model: detected browsers and a plan from `engine` become the rows the window shows.
 
-use browserutil_gui::vm::{self, Availability};
+use browser_forge_gui::vm::{self, Availability};
 use catalog::Catalog;
 use detect::testing::FakeSystem;
 use state::{Record, State, Status, StoredValue};
@@ -348,7 +348,7 @@ fn a_profile_round_trips_through_the_yaml_file_format() {
 
 #[test]
 fn only_a_yaml_profile_is_saved() {
-    let dir = std::env::temp_dir().join(format!("browserutil-gui-test-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("browser-forge-gui-test-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let ok = dir.join("p.yaml");
     adapters::apply::save_profile(&ok, "version: 1\nbrowsers: {}\n").unwrap();
@@ -462,7 +462,7 @@ fn applied_features_start_switched_on_and_switching_one_off_reverts_it() {
         applied: 2,
         verified: true,
     };
-    let mut app = browserutil_gui::app::App::with_data(cat(), vec![row], None, Vec::new(), &[]);
+    let mut app = browser_forge_gui::app::App::with_data(cat(), vec![row], None, Vec::new(), &[]);
     app.with_state(&State {
         version: 1,
         records: vec![
@@ -494,13 +494,13 @@ fn extension_features_carry_the_uninstall_warning_in_both_languages() {
         "a policy, not an install"
     );
     assert!(!vm::installs_extension(&cat, "ai.devtools"));
-    use browserutil_gui::i18n::{t, Lang};
+    use browser_forge_gui::i18n::{t, Lang};
     assert_eq!(
         t(Lang::Cs, "ext_policy_warning"),
         "Rozšíření nainstalované politikou nejde odinstalovat, dokud se funkce nevrátí."
     );
     assert_eq!(
-        browserutil_gui::tr::message(Lang::Cs, &planner::policy_extension_warning("ext.adblock")),
+        browser_forge_gui::tr::message(Lang::Cs, &planner::policy_extension_warning("ext.adblock")),
         "ext.adblock: rozšíření nainstalované politikou nejde odinstalovat, dokud se funkce nevrátí"
     );
 }

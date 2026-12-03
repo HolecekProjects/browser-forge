@@ -125,7 +125,7 @@ fn empty_selector_selects_nothing() {
     assert_eq!(s.active().count(), 1);
 }
 
-/// Six records copied from the real `%LOCALAPPDATA%\browserutil\state.json` of the machine this
+/// Six records copied from the real `%LOCALAPPDATA%\browser-forge\state.json` of the machine this
 /// was developed on (version 1, written before file records and JSON values existed).
 const REAL_V1_STATE: &str = include_str!("fixtures/state-v1-real.json");
 

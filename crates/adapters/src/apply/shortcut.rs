@@ -1,5 +1,5 @@
 //! The shortcut writer: changes the icon and description of existing `.lnk` files and creates
-//! launchers (copies of the browser's own shortcut) in the `Browserutil` folder of the user's
+//! launchers (copies of the browser's own shortcut) in the `Browser Forge` folder of the user's
 //! Start menu. Same rules as the other writers:
 //!
 //! * everything is read and checked first; a shortcut that is no longer the one that was planned
@@ -13,7 +13,7 @@
 //!   deletes a launcher that is still as created, and removes an icon file nothing refers to.
 //!
 //! No executable and no file of the browser's installation is touched: the icon is a copy under
-//! `%LOCALAPPDATA%\browserutil\icons`.
+//! `%LOCALAPPDATA%\browser-forge\icons`.
 
 use super::traits::{Backend, Files, Storage};
 use super::{file_stamp, gate, io_err, load_state, ApplyError, ApplyOptions, ApplyOutcome, Step};
@@ -28,7 +28,7 @@ use std::path::{Path, PathBuf};
 /// `Record::name` of a shortcut record.
 pub(super) const SHORTCUT: &str = "shortcut";
 /// The folder of the Start menu where launchers are created.
-const LAUNCHER_FOLDER: &str = "Browserutil";
+const LAUNCHER_FOLDER: &str = "Browser Forge";
 
 struct Job<'a> {
     op: &'a ShortcutOp,
@@ -416,7 +416,7 @@ fn json_of(v: &StoredValue) -> Option<&Json> {
     }
 }
 
-/// Undoes one shortcut record. `Changed` means the shortcut is no longer what browserutil wrote
+/// Undoes one shortcut record. `Changed` means the shortcut is no longer what Browser Forge wrote
 /// (or what it started from); it is left alone.
 pub(super) fn revert_record(files: &mut dyn Files, r: &Record) -> io::Result<Step> {
     let path = Path::new(&r.key);
@@ -427,7 +427,7 @@ pub(super) fn revert_record(files: &mut dyn Files, r: &Record) -> io::Result<Ste
     let current = files.read_bytes(path)?;
     let current_sha = current.as_deref().map(sha256_hex);
     match r.before.as_ref().and_then(json_of) {
-        // A launcher browserutil created.
+        // A launcher Browser Forge created.
         None => match current_sha {
             None => Ok(Step::Original),
             Some(sha) if sha == after_sha => {
@@ -436,7 +436,7 @@ pub(super) fn revert_record(files: &mut dyn Files, r: &Record) -> io::Result<Ste
             }
             Some(_) => Ok(Step::Changed),
         },
-        // A shortcut browserutil changed: put the original bytes back.
+        // A shortcut Browser Forge changed: put the original bytes back.
         Some(before) => {
             let original = before
                 .get("bytes_hex")

@@ -6,8 +6,10 @@
 //! The scan reads `crates/*/src/**/*.rs` and `crates/*/build.rs` (comment lines are ignored) and is
 //! deliberately blunt. The only other exception is the catalog `build.rs`, which writes the
 //! embedded-catalog glue into cargo's `OUT_DIR` at compile time and never touches a browser, the
-//! registry or the user's files. Changing this list is a conscious act that belongs in the commit
-//! introducing the new writer.
+//! registry or the user's files. The launcher (`crates/launcher/src`) is the third: it replaces
+//! the app's own files in its installation folder after a checked update and writes its log, and
+//! [`the_launcher_never_touches_browsers`] holds it to that. Changing this list is a conscious act
+//! that belongs in the commit introducing the new writer.
 
 use std::path::{Path, PathBuf};
 
@@ -39,6 +41,8 @@ const FORBIDDEN: &[&str] = &[
 const WRITER_DIR: &str = "crates/adapters/src/apply";
 /// The one build script that writes (to `OUT_DIR` only).
 const BUILD_SCRIPT: &str = "crates/catalog/build.rs";
+/// The launcher: writes only its own installation folder and its log (see the module comment).
+const LAUNCHER_DIR: &str = "crates/launcher/src";
 
 fn violations(text: &str) -> Vec<(usize, &'static str)> {
     let mut found = Vec::new();
@@ -116,7 +120,10 @@ fn only_the_apply_module_may_write() {
     let mut problems = Vec::new();
     for file in &files {
         let rel = relative(file);
-        if rel.starts_with(&format!("{WRITER_DIR}/")) || rel == BUILD_SCRIPT {
+        if rel.starts_with(&format!("{WRITER_DIR}/"))
+            || rel.starts_with(&format!("{LAUNCHER_DIR}/"))
+            || rel == BUILD_SCRIPT
+        {
             continue;
         }
         let text = std::fs::read_to_string(file).unwrap();
@@ -241,6 +248,36 @@ fn the_shortcut_crate_is_pure_data() {
                     i + 1
                 );
             }
+        }
+    }
+}
+
+/// The launcher may write, but only the app's own files: it knows nothing of browsers, their
+/// profiles, policies or the registry, and uses none of the crates that do.
+#[test]
+fn the_launcher_never_touches_browsers() {
+    let mut found = Vec::new();
+    rust_files(&root().join(LAUNCHER_DIR), &mut found);
+    assert!(!found.is_empty(), "no launcher sources found");
+    for file in found {
+        let text = std::fs::read_to_string(&file).unwrap();
+        for token in [
+            "winreg",
+            "adapters::",
+            "engine::",
+            "state::",
+            "prefs.js",
+            "user.js",
+            "policies",
+            "Preferences",
+            "HKEY",
+            "Registry",
+        ] {
+            assert!(
+                !text.contains(token),
+                "{} mentions {token}",
+                relative(&file)
+            );
         }
     }
 }

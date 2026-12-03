@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
-description = "Loading and validation of the BrowserUtil YAML catalog (same rules as tools/catalog.py)"
+description = "Loading and validation of the Browser Forge YAML catalog (same rules as tools/catalog.py)"
 
 [dependencies]
 indexmap.workspace = true

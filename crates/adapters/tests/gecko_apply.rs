@@ -14,8 +14,8 @@ use serde_json::json;
 use state::{Selector, Status, StoredValue};
 use std::path::PathBuf;
 
-const BLOCK_BEGIN: &str = "// BEGIN browserutil";
-const BLOCK_END: &str = "// END browserutil";
+const BLOCK_BEGIN: &str = "// BEGIN browser-forge";
+const BLOCK_END: &str = "// END browser-forge";
 
 fn waterfox() -> Browser {
     Catalog::embedded()
@@ -1149,7 +1149,7 @@ fn a_running_firefox_blocks_user_js_for_firefox_and_the_developer_edition_alike(
 
 #[test]
 fn a_pref_the_browser_dropped_is_put_back_with_its_original_value() {
-    // Firefox Developer Edition, 2026-11-29: prefs.js had uploadEnabled = false; browserutil wrote
+    // Firefox Developer Edition, 2026-11-29: prefs.js had uploadEnabled = false; Browser Forge wrote
     // the same false to user.js and DisableTelemetry to policies.json. The policy makes false the
     // locked default, so the browser dropped the now redundant user value from prefs.js; the
     // revert found no line and left telemetry at the default, true.
@@ -1201,7 +1201,7 @@ fn a_pref_that_was_not_set_before_is_not_added_by_the_revert() {
 //
 // Firefox keeps a user value in prefs.js only while it differs from the default. A policy
 // (DisableTelemetry, LibreWolf's own policies.json) or an autoconfig file (librewolf.cfg) can
-// change or lock the default, so after a start the browser may have dropped a line browserutil
+// change or lock the default, so after a start the browser may have dropped a line Browser Forge
 // relies on. The prefs.js revert is the same for every Gecko browser; these run it for each.
 
 const GECKO_WRITABLE: [&str; 6] = [
@@ -1296,9 +1296,9 @@ fn a_dropped_pref_after_the_last_line_is_appended_with_the_files_line_ending() {
 
 #[test]
 fn a_pref_a_policy_changed_to_another_value_is_reported_and_left() {
-    // Developer Edition, 2026-11-29: dataSubmissionEnabled was not set, browserutil wrote false,
+    // Developer Edition, 2026-11-29: dataSubmissionEnabled was not set, Browser Forge wrote false,
     // and after a start with DisableTelemetry prefs.js held true. That may be the user or the
-    // browser; browserutil cannot tell, so it leaves the value and says so.
+    // browser; Browser Forge cannot tell, so it leaves the value and says so.
     for id in GECKO_WRITABLE {
         let mut b = with_prefs_js(PREFS_ORIGINAL);
         run_for(
@@ -1314,7 +1314,7 @@ fn a_pref_a_policy_changed_to_another_value_is_reported_and_left() {
         assert_eq!(r.prefs_restored, 0, "{id}");
         assert_eq!(r.pref_warnings.len(), 1, "{id}");
         assert!(
-            r.pref_warnings[0].contains("browser.zzz.new is true now (browserutil wrote false)"),
+            r.pref_warnings[0].contains("browser.zzz.new is true now (Browser Forge wrote false)"),
             "{id}: {:?}",
             r.pref_warnings
         );
@@ -1371,7 +1371,7 @@ fn user_chrome_css_is_created_with_its_folder_and_removed_again() {
     let css = b.files.text(&user_chrome_path()).unwrap();
     assert_eq!(
         css,
-        "/* BEGIN browserutil */\n#firefox-view-button { display: none !important; }\n/* END browserutil */\n"
+        "/* BEGIN browser-forge */\n#firefox-view-button { display: none !important; }\n/* END browser-forge */\n"
     );
     assert!(
         b.files.text(&user_js_path()).is_none(),
@@ -1396,7 +1396,7 @@ fn the_users_own_css_is_kept_and_restored_byte_for_byte() {
     let css = b.files.text(&user_chrome_path()).unwrap();
     assert!(css.starts_with(own), "{css}");
     assert!(
-        css.ends_with("/* END browserutil */\r\n"),
+        css.ends_with("/* END browser-forge */\r\n"),
         "the file's own line ends: {css:?}"
     );
     undo(&mut b, &idle()).unwrap();
