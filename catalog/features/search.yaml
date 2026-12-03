@@ -1,0 +1,113 @@
+category: search
+title: Search
+cs:
+  title: "Vyhledávání"
+features:
+
+  - id: search.default-engine
+    title: Set default search engine
+    cs:
+      title: "Nastavit výchozí vyhledávač"
+    risk: changes-behavior
+    notes:
+      - "Windows: Chromium browsers (Chrome, Edge, Brave) apply this policy only on a computer joined to a domain or enrolled in MDM; on a home PC the policy page shows it as blocked and it has no effect (verified 2026-12-01 on Edge 158 and Brave 1.100). Firefox-based browsers are not affected."
+      - Chrome and Edge may ignore default-search policies on Windows PCs that are not domain-joined / cloud-managed. Verify per OS edition.
+    params:
+      - id: engine
+        type: choice
+        default: duckduckgo
+        choices:
+          duckduckgo: { name: DuckDuckGo, url: "https://duckduckgo.com/?q={searchTerms}", suggest: "https://duckduckgo.com/ac/?q={searchTerms}&type=list", firefox: ~ }
+          brave: { name: Brave Search, url: "https://search.brave.com/search?q={searchTerms}", suggest: "https://search.brave.com/api/suggest?q={searchTerms}", firefox: { Name: Brave Search, URLTemplate: "https://search.brave.com/search?q={searchTerms}", SuggestURLTemplate: "https://search.brave.com/api/suggest?q={searchTerms}" } }
+          startpage: { name: Startpage, url: "https://www.startpage.com/sp/search?query={searchTerms}", firefox: { Name: Startpage, URLTemplate: "https://www.startpage.com/sp/search?query={searchTerms}" } }
+          ecosia: { name: Ecosia, url: "https://www.ecosia.org/search?q={searchTerms}", firefox: { Name: Ecosia, URLTemplate: "https://www.ecosia.org/search?q={searchTerms}" } }
+          qwant: { name: Qwant, url: "https://www.qwant.com/?q={searchTerms}", firefox: { Name: Qwant, URLTemplate: "https://www.qwant.com/?q={searchTerms}" } }
+          kagi: { name: Kagi, url: "https://kagi.com/search?q={searchTerms}", firefox: { Name: Kagi, URLTemplate: "https://kagi.com/search?q={searchTerms}" } }
+          google: { name: Google, url: "https://www.google.com/search?q={searchTerms}", firefox: ~ }
+          bing: { name: Bing, url: "https://www.bing.com/search?q={searchTerms}", firefox: ~ }
+          custom: { name: "{custom_name}", url: "{custom_url}", firefox: { Name: "{custom_name}", URLTemplate: "{custom_url}" } }
+    apply:
+      chromium:
+        policies:
+          DefaultSearchProviderEnabled: true
+          DefaultSearchProviderName: "{engine.name}"
+          DefaultSearchProviderSearchURL: "{engine.url}"
+          DefaultSearchProviderSuggestURL: "{engine.suggest}"
+      gecko:
+        policies:
+          SearchEngines:
+            Default: "{engine.name}"
+            # Built-in engines (Google, Bing, DuckDuckGo) are not added again (firefox: ~).
+            Add: ["{engine.firefox}"]
+      safari:
+        defaults:
+          verify: "Safari only allows a fixed list (Google, Bing, Yahoo, DuckDuckGo, Ecosia). Key: SearchProviderShortName?"
+
+  - id: search.remove-commercial-engines
+    title: Remove shopping / AI engines from the engine list
+    cs:
+      title: "Odstranit nákupní / AI vyhledávače ze seznamu"
+      description: "Odstraní Amazon, eBay a Perplexity z vestavěných vyhledávačů Firefoxu."
+    description: Removes Amazon, eBay and Perplexity from Firefox's built-in search engines.
+    risk: safe
+    apply:
+      gecko:
+        policies:
+          SearchEngines:
+            Remove: [Amazon.com, eBay, Perplexity]
+
+  - id: search.firefox-urlbar
+    title: Firefox address bar tweaks
+    cs:
+      title: "Úpravy adresního řádku Firefoxu"
+      description: "Možnost samostatného vyhledávače pro anonymní okna, bez popisků skupin v nabídce. (Zobrazení celé adresy je look.full-urls.)"
+    description: Separate private-window engine option, no group labels in the dropdown. (Full URL display is look.full-urls.)
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          browser.search.separatePrivateDefault.ui.enabled: true
+          browser.urlbar.groupLabels.enabled: false
+
+  - id: search.site-shortcuts
+    title: Search shortcuts (@yt, @w, @gh ...)
+    cs:
+      title: "Zkratky vyhledávání (@yt, @w, @gh ...)"
+      description: "Napište do adresního řádku klíčové slovo a hledejte přímo na konkrétním webu."
+    description: Type a keyword in the address bar to search a specific site directly.
+    risk: safe
+    params:
+      - id: shortcuts
+        type: list
+        default:
+          - { keyword: "@yt", name: YouTube, url: "https://www.youtube.com/results?search_query={searchTerms}" }
+          - { keyword: "@w", name: Wikipedia, url: "https://en.wikipedia.org/w/index.php?search={searchTerms}" }
+          - { keyword: "@gh", name: GitHub, url: "https://github.com/search?q={searchTerms}" }
+          - { keyword: "@m", name: Maps (OpenStreetMap), url: "https://www.openstreetmap.org/search?query={searchTerms}" }
+    apply:
+      chrome:
+        policies:
+          SiteSearchSettings: "{shortcuts|chromium_site_search}"
+      gecko:
+        policies:
+          SearchEngines: { Add: "{shortcuts|firefox_engines}" }
+    notes:
+      - "Windows: Chrome applies SiteSearchSettings only on a computer joined to a domain or enrolled in MDM; on a home PC chrome://policy shows it as blocked (verified 2026-12-01, Chrome 158). The Firefox SearchEngines policy is not affected."
+      - SiteSearchSettings is Chrome 128+ and generic Chromium code, so Brave / Chromium honour it too; Edge does not list it.
+
+  - id: search.private-engine
+    title: Separate search engine for private windows
+    cs:
+      title: "Samostatný vyhledávač pro anonymní okna"
+    risk: safe
+    params:
+      - id: engine
+        type: string
+        default: DuckDuckGo
+    apply:
+      gecko:
+        prefs:
+          browser.search.separatePrivateDefault: true
+          browser.search.separatePrivateDefault.ui.enabled: true
+    notes:
+      - The engine itself is stored in search.json.mozlz4 (mozlz4-compressed JSON), not in a pref; the gecko adapter needs a small search-settings writer (Phase 2).

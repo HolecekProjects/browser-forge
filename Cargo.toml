@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = ["crates/catalog", "crates/detect", "crates/planner", "crates/state", "crates/adapters", "crates/cli", "crates/shortcut", "crates/engine", "crates/gui"]
+
+[workspace.package]
+version = "0.4.2"
+edition = "2021"
+rust-version = "1.82"
+publish = false
+
+[workspace.dependencies]
+catalog = { path = "crates/catalog" }
+detect = { path = "crates/detect" }
+planner = { path = "crates/planner" }
+adapters = { path = "crates/adapters" }
+state = { path = "crates/state" }
+shortcut = { path = "crates/shortcut" }
+engine = { path = "crates/engine" }
+indexmap = { version = "2", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+thiserror = "2"
+regex = "1"
+csv = "1"
+clap = { version = "4", features = ["derive"] }
+winreg = "0.55"
+sha2 = "0.10"
+# Process list (read-only); the only safe-Rust way to enumerate processes without spawning one.
+sysinfo = { version = "0.35", default-features = false, features = ["system"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

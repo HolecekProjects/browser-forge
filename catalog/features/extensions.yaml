@@ -1,0 +1,117 @@
+category: extensions
+title: Extensions
+cs:
+  title: "Rozšíření"
+# Each feature installs extensions listed in catalog/extensions.yaml.
+# Install mode is "normal_installed": installed automatically, user can disable it but not uninstall it.
+# (Chromium ExtensionSettings / Firefox ExtensionSettings). The planner builds the policy objects.
+features:
+
+  - id: ext.adblock
+    title: Install uBlock Origin
+    cs:
+      title: "Nainstalovat uBlock Origin"
+      description: "uBlock Origin ve Firefoxu a Edge; uBlock Origin Lite (Manifest V3) v Chrome/Chromiu."
+    description: uBlock Origin on Firefox and Edge; uBlock Origin Lite (Manifest V3) on Chrome/Chromium.
+    risk: safe
+    skip_for: [brave, librewolf]
+    extensions: [ublock-origin]
+
+  - id: ext.cookie-banners
+    title: Hide cookie banners
+    cs:
+      title: "Skrýt lišty s cookies"
+      description: "Nainstaluje „I still don't care about cookies“."
+    description: Installs "I still don't care about cookies".
+    risk: changes-behavior
+    notes:
+      - Auto-accepts some banners where hiding is impossible. Brave has built-in cookie-notice blocking.
+    skip_for: [brave]
+    extensions: [istilldontcareaboutcookies]
+
+  - id: ext.password-manager
+    title: Install Bitwarden
+    cs:
+      title: "Nainstalovat Bitwarden"
+    risk: safe
+    extensions: [bitwarden]
+
+  - id: ext.sponsorblock
+    title: Install SponsorBlock (YouTube)
+    cs:
+      title: "Nainstalovat SponsorBlock (YouTube)"
+    risk: safe
+    extensions: [sponsorblock]
+
+  - id: ext.custom
+    title: Install custom extensions
+    cs:
+      title: "Nainstalovat vlastní rozšíření"
+      description: "ID z obchodu nebo adresy XPI zadané uživatelem."
+    description: User-supplied store IDs / XPI URLs.
+    risk: safe
+    params:
+      - id: list
+        type: list
+        default: []
+
+  - id: ext.edge-chrome-store
+    title: Allow Chrome Web Store extensions in Edge
+    cs:
+      title: "Povolit v Edge rozšíření z Chrome Web Store"
+    risk: safe
+    apply:
+      edge:
+        policies:
+          # Edge defines this policy only at the Recommended level; browserutil writes Mandatory only.
+          ControlDefaultStateOfAllowExtensionFromOtherStoresSettingEnabled: ~
+
+  - id: ext.edge-manifest-v2
+    title: Keep Manifest V2 extensions working in Edge
+    cs:
+      title: "Zachovat v Edge funkční rozšíření Manifest V2"
+      description: "Potřeba pro plný uBlock Origin v Edge, dokud Edge MV2 podporuje."
+    description: Needed for full uBlock Origin in Edge while Edge still supports MV2.
+    risk: changes-behavior
+    apply:
+      edge:
+        policies:
+          ExtensionManifestV2Availability: 2
+    notes:
+      - Chrome removed this policy in 138; Edge still lists it as live (Edge 159). inventory.py check flags it the day Edge marks it obsolete.
+
+  - id: ext.dark-reader
+    title: Install Dark Reader
+    cs:
+      title: "Nainstalovat Dark Reader"
+      description: "Tmavý režim pro každý web."
+    description: Dark mode for every website.
+    risk: safe
+    extensions: [dark-reader]
+
+  - id: ext.containers
+    title: Install Firefox Multi-Account Containers
+    cs:
+      title: "Nainstalovat Firefox Multi-Account Containers"
+    risk: safe
+    skip_for: [chrome, edge, brave, chromium, ungoogled-chromium]
+    extensions: [multi-account-containers]
+
+  - id: ext.keepassxc
+    title: Install KeePassXC-Browser
+    cs:
+      title: "Nainstalovat KeePassXC-Browser"
+      description: "Pro uživatele desktopového správce hesel KeePassXC."
+    description: For people using the KeePassXC desktop password manager.
+    risk: safe
+    extensions: [keepassxc-browser]
+
+  - id: ext.consent-o-matic
+    title: Install Consent-O-Matic
+    cs:
+      title: "Nainstalovat Consent-O-Matic"
+      description: "Odpovídá na lišty s cookies volbou „odmítnout vše“ místo jejich skrytí (alternativa k ext.cookie-banners)."
+    description: Answers cookie banners with "reject all" instead of hiding them (alternative to ext.cookie-banners).
+    risk: safe
+    skip_for: [brave]
+    extensions: [consent-o-matic]

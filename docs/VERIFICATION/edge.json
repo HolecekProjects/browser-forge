@@ -1,0 +1,874 @@
+{
+ "browser": "Edg/158.0.4370.45",
+ "date": "2026-12-01",
+ "features": {
+  "accounts.no-implicit-signin": {
+   "result": "ok",
+   "why": []
+  },
+  "accounts.disable-signin": {
+   "result": "ok",
+   "why": []
+  },
+  "accounts.disable-sync": {
+   "result": "ok",
+   "why": []
+  },
+  "ai.block-new-by-default": {
+   "result": "none",
+   "why": []
+  },
+  "ai.assistant": {
+   "result": "ok",
+   "why": []
+  },
+  "ai.address-bar": {
+   "result": "ok",
+   "why": []
+  },
+  "ai.writing": {
+   "result": "ok",
+   "why": []
+  },
+  "ai.history-search": {
+   "result": "ok",
+   "why": []
+  },
+  "ai.tabs": {
+   "result": "none",
+   "why": []
+  },
+  "ai.link-previews": {
+   "result": "none",
+   "why": []
+  },
+  "ai.themes": {
+   "result": "ok",
+   "why": []
+  },
+  "ai.devtools": {
+   "result": "na",
+   "why": [
+    "not meaningful for Microsoft Edge"
+   ]
+  },
+  "ai.autofill": {
+   "result": "ok",
+   "why": []
+  },
+  "ai.on-device-model": {
+   "result": "ok",
+   "why": []
+  },
+  "ai.voice-typing": {
+   "result": "none",
+   "why": []
+  },
+  "ai.visual-search": {
+   "result": "ok",
+   "why": []
+  },
+  "app.firefox-native-icon": {
+   "result": "none",
+   "why": []
+  },
+  "look.theme-color": {
+   "result": "na",
+   "why": [
+    "not meaningful for Microsoft Edge"
+   ]
+  },
+  "look.dark-mode": {
+   "result": "ok",
+   "why": []
+  },
+  "look.web-dark-mode": {
+   "result": "none",
+   "why": []
+  },
+  "look.force-dark-web": {
+   "result": "na",
+   "why": [
+    "not implemented: 'flags' is not planned in this phase"
+   ]
+  },
+  "look.vertical-tabs": {
+   "result": "ok",
+   "why": []
+  },
+  "look.compact-ui": {
+   "result": "none",
+   "why": []
+  },
+  "look.bookmarks-bar": {
+   "result": "ok",
+   "why": []
+  },
+  "look.home-button": {
+   "result": "ok",
+   "why": []
+  },
+  "look.full-urls": {
+   "result": "none",
+   "why": []
+  },
+  "look.menu-bar": {
+   "result": "none",
+   "why": []
+  },
+  "look.system-titlebar": {
+   "result": "none",
+   "why": []
+  },
+  "look.tab-previews": {
+   "result": "ok",
+   "why": []
+  },
+  "look.ui-scale": {
+   "result": "na",
+   "why": [
+    "not implemented: 'shortcut' is not planned in this phase"
+   ]
+  },
+  "look.scrollbars": {
+   "result": "na",
+   "why": [
+    "not implemented: 'flags' is not planned in this phase"
+   ]
+  },
+  "look.reduced-motion": {
+   "result": "na",
+   "why": [
+    "not implemented: 'shortcut' is not planned in this phase"
+   ]
+  },
+  "look.newtab-page": {
+   "result": "fail",
+   "why": [
+    "NewTabPageLocation: Tato zásada je blokovaná, její hodnota se bude ignorovat."
+   ]
+  },
+  "look.homepage": {
+   "result": "fail",
+   "why": [
+    "HomepageLocation: Tato zásada je blokovaná, její hodnota se bude ignorovat.",
+    "HomepageIsNewTabPage: Tato zásada je blokovaná, její hodnota se bude ignorovat."
+   ]
+  },
+  "look.newtab-background": {
+   "result": "ok",
+   "why": []
+  },
+  "look.newtab-top-sites": {
+   "result": "ok",
+   "why": []
+  },
+  "look.firefox-newtab-widgets": {
+   "result": "none",
+   "why": []
+  },
+  "look.firefox-css": {
+   "result": "none",
+   "why": []
+  },
+  "look.zen-layout": {
+   "result": "none",
+   "why": []
+  },
+  "look.ungoogled-ui": {
+   "result": "none",
+   "why": []
+  },
+  "look.safari-layout": {
+   "result": "none",
+   "why": []
+  },
+  "behave.startup": {
+   "result": "fail",
+   "why": [
+    "RestoreOnStartup: Tato zásada je blokovaná, její hodnota se bude ignorovat."
+   ]
+  },
+  "behave.no-restore-bubble": {
+   "result": "ok",
+   "why": []
+  },
+  "behave.ask-download-location": {
+   "result": "ok",
+   "why": []
+  },
+  "behave.download-dir": {
+   "result": "na",
+   "why": [
+    "DefaultDownloadDirectory does not exist in Microsoft Edge"
+   ]
+  },
+  "behave.download-ui": {
+   "result": "ok",
+   "why": []
+  },
+  "behave.pdf": {
+   "result": "ok",
+   "why": []
+  },
+  "behave.close-confirmation": {
+   "result": "ok",
+   "why": []
+  },
+  "behave.keep-window-last-tab": {
+   "result": "none",
+   "why": []
+  },
+  "behave.new-tab-position": {
+   "result": "none",
+   "why": []
+  },
+  "behave.ctrl-tab-recent": {
+   "result": "none",
+   "why": []
+  },
+  "behave.popups-to-tabs": {
+   "result": "none",
+   "why": []
+  },
+  "behave.search-new-tab": {
+   "result": "none",
+   "why": []
+  },
+  "behave.bookmarks-new-tab": {
+   "result": "none",
+   "why": []
+  },
+  "behave.scroll-tabs": {
+   "result": "none",
+   "why": []
+  },
+  "behave.middle-click": {
+   "result": "none",
+   "why": []
+  },
+  "behave.backspace-back": {
+   "result": "none",
+   "why": []
+  },
+  "behave.alt-no-menu": {
+   "result": "none",
+   "why": []
+  },
+  "behave.edge-power-features": {
+   "result": "ok",
+   "why": []
+  },
+  "behave.autoplay": {
+   "result": "ok",
+   "why": []
+  },
+  "behave.pip-button": {
+   "result": "ok",
+   "why": []
+  },
+  "behave.spellcheck": {
+   "result": "ok",
+   "why": []
+  },
+  "behave.page-languages": {
+   "result": "ok",
+   "why": []
+  },
+  "behave.firefox-qol": {
+   "result": "none",
+   "why": []
+  },
+  "ext.adblock": {
+   "result": "na",
+   "why": [
+    "not implemented: extension installs are not planned yet"
+   ]
+  },
+  "ext.cookie-banners": {
+   "result": "na",
+   "why": [
+    "not implemented: extension installs are not planned yet"
+   ]
+  },
+  "ext.password-manager": {
+   "result": "na",
+   "why": [
+    "not implemented: extension installs are not planned yet"
+   ]
+  },
+  "ext.sponsorblock": {
+   "result": "na",
+   "why": [
+    "not implemented: extension installs are not planned yet"
+   ]
+  },
+  "ext.custom": {
+   "result": "none",
+   "why": []
+  },
+  "ext.edge-chrome-store": {
+   "result": "na",
+   "why": [
+    "ControlDefaultStateOfAllowExtensionFromOtherStoresSettingEnabled does not exist in Microsoft Edge"
+   ]
+  },
+  "ext.edge-manifest-v2": {
+   "result": "ok",
+   "why": []
+  },
+  "ext.dark-reader": {
+   "result": "na",
+   "why": [
+    "not implemented: extension installs are not planned yet"
+   ]
+  },
+  "ext.containers": {
+   "result": "na",
+   "why": [
+    "not meaningful for Microsoft Edge"
+   ]
+  },
+  "ext.keepassxc": {
+   "result": "na",
+   "why": [
+    "not implemented: extension installs are not planned yet"
+   ]
+  },
+  "ext.consent-o-matic": {
+   "result": "na",
+   "why": [
+    "not implemented: extension installs are not planned yet"
+   ]
+  },
+  "hard.rfp": {
+   "result": "none",
+   "why": []
+  },
+  "hard.webgpu-off": {
+   "result": "none",
+   "why": []
+  },
+  "hard.webgl-off": {
+   "result": "ok",
+   "why": []
+  },
+  "hard.jit-off": {
+   "result": "ok",
+   "why": []
+  },
+  "hard.wasm-off": {
+   "result": "none",
+   "why": []
+  },
+  "hard.reduce-attack-surface": {
+   "result": "none",
+   "why": []
+  },
+  "hard.https-strict": {
+   "result": "ok",
+   "why": []
+  },
+  "hard.mixed-content": {
+   "result": "ok",
+   "why": []
+  },
+  "hard.tls-strict": {
+   "result": "ok",
+   "why": []
+  },
+  "hard.cert-revocation": {
+   "result": "none",
+   "why": []
+  },
+  "hard.cert-pinning-strict": {
+   "result": "none",
+   "why": []
+  },
+  "hard.sandbox-enforce": {
+   "result": "ok",
+   "why": []
+  },
+  "hard.edge-enhanced-security": {
+   "result": "ok",
+   "why": []
+  },
+  "hard.proxy-leaks": {
+   "result": "none",
+   "why": []
+  },
+  "hard.webrtc-off": {
+   "result": "na",
+   "why": [
+    "not meaningful for Microsoft Edge"
+   ]
+  },
+  "hard.drm-off": {
+   "result": "none",
+   "why": []
+  },
+  "hard.deny-powerful-apis": {
+   "result": "ok",
+   "why": []
+  },
+  "hard.site-shortcuts": {
+   "result": "none",
+   "why": []
+  },
+  "hard.window-manipulation": {
+   "result": "none",
+   "why": []
+  },
+  "hard.extensions-lockdown": {
+   "result": "ok",
+   "why": []
+  },
+  "hard.no-history": {
+   "result": "ok",
+   "why": []
+  },
+  "hard.brave-forget-storage": {
+   "result": "none",
+   "why": []
+  },
+  "hard.ungoogled-anti-fingerprinting": {
+   "result": "none",
+   "why": []
+  },
+  "ui.first-run": {
+   "result": "ok",
+   "why": []
+  },
+  "ui.default-browser-nag": {
+   "result": "ok",
+   "why": []
+  },
+  "ui.sidebar": {
+   "result": "ok",
+   "why": []
+  },
+  "ui.edge-extras": {
+   "result": "warn",
+   "why": [
+    "AllowGamesMenu: deprecated"
+   ]
+  },
+  "ui.edge-windows-integration": {
+   "result": "ok",
+   "why": []
+  },
+  "ui.edge-newtab-searchbox": {
+   "result": "ok",
+   "why": []
+  },
+  "ui.chrome-labs": {
+   "result": "na",
+   "why": [
+    "not meaningful for Microsoft Edge"
+   ]
+  },
+  "ui.brave-wallet": {
+   "result": "none",
+   "why": []
+  },
+  "ui.brave-vpn": {
+   "result": "none",
+   "why": []
+  },
+  "ui.brave-talk": {
+   "result": "none",
+   "why": []
+  },
+  "ui.brave-misc": {
+   "result": "none",
+   "why": []
+  },
+  "ui.brave-speedreader": {
+   "result": "none",
+   "why": []
+  },
+  "ui.brave-tor": {
+   "result": "none",
+   "why": []
+  },
+  "ui.firefox-clean": {
+   "result": "none",
+   "why": []
+  },
+  "ui.firefox-customization": {
+   "result": "none",
+   "why": []
+  },
+  "ui.safari-full-url": {
+   "result": "none",
+   "why": []
+  },
+  "ui.safari-safe-downloads": {
+   "result": "none",
+   "why": []
+  },
+  "ui.edge-toolbar": {
+   "result": "ok",
+   "why": []
+  },
+  "ui.chrome-clutter": {
+   "result": "na",
+   "why": [
+    "not meaningful for Microsoft Edge"
+   ]
+  },
+  "ui.firefox-urlbar-extras": {
+   "result": "none",
+   "why": []
+  },
+  "perf.background": {
+   "result": "ok",
+   "why": []
+  },
+  "perf.firefox-tuning": {
+   "result": "none",
+   "why": []
+  },
+  "perf.firefox-smooth-scroll": {
+   "result": "none",
+   "why": []
+  },
+  "perf.memory-saver": {
+   "result": "ok",
+   "why": []
+  },
+  "perf.energy-saver": {
+   "result": "ok",
+   "why": []
+  },
+  "perf.tab-freezing": {
+   "result": "none",
+   "why": []
+  },
+  "perf.hardware-acceleration": {
+   "result": "ok",
+   "why": []
+  },
+  "perf.firefox-session-writes": {
+   "result": "none",
+   "why": []
+  },
+  "perf.cache-size": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.ad-topics": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.gpc": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.brave-hardening": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.tracking-protection-strict": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.third-party-cookies": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.search-suggestions": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.network-prediction": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.error-page-services": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.cloud-spellcheck": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.site-permissions": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.device-apis": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.webrtc-ip": {
+   "result": "na",
+   "why": [
+    "not meaningful for Microsoft Edge"
+   ]
+  },
+  "privacy.form-history": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.remote-download-check": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.referrer-trim": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.windows-data-sharing": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.clear-on-exit": {
+   "result": "na",
+   "why": [
+    "ClearBrowsingDataOnExitList does not exist in Microsoft Edge"
+   ]
+  },
+  "privacy.disk-cache": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.google-services": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.cloud-translate": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.edge-online-services": {
+   "result": "ok",
+   "why": []
+  },
+  "privacy.sessionstore": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.disk-traces": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.csp-reports": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.connectivity-checks": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.os-geolocation": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.region-lookup": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.visited-links": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.containers": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.passkey-attestation": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.hyperlink-pings": {
+   "result": "na",
+   "why": [
+    "not implemented: 'shortcut' is not planned in this phase"
+   ]
+  },
+  "privacy.brave-referrers": {
+   "result": "none",
+   "why": []
+  },
+  "privacy.safari": {
+   "result": "none",
+   "why": []
+  },
+  "promo.newtab-sponsored": {
+   "result": "ok",
+   "why": []
+  },
+  "promo.newtab-stories": {
+   "result": "none",
+   "why": []
+  },
+  "promo.urlbar-sponsored": {
+   "result": "ok",
+   "why": []
+  },
+  "promo.browser-promotions": {
+   "result": "ok",
+   "why": []
+  },
+  "promo.rewards": {
+   "result": "ok",
+   "why": []
+  },
+  "promo.shopping": {
+   "result": "warn",
+   "why": [
+    "EdgeWalletCheckoutEnabled: deprecated"
+   ]
+  },
+  "promo.media-recommendations": {
+   "result": "none",
+   "why": []
+  },
+  "promo.firefox-mozilla-products": {
+   "result": "none",
+   "why": []
+  },
+  "search.default-engine": {
+   "result": "fail",
+   "why": [
+    "DefaultSearchProviderEnabled: Tato zásada je blokovaná, její hodnota se bude ignorovat.",
+    "DefaultSearchProviderName: Ignoruje se, protože výchozí hledání není povoleno.",
+    "DefaultSearchProviderSearchURL: Ignoruje se, protože výchozí hledání není povoleno.",
+    "DefaultSearchProviderSuggestURL: Ignoruje se, protože výchozí hledání není povoleno."
+   ]
+  },
+  "search.remove-commercial-engines": {
+   "result": "none",
+   "why": []
+  },
+  "search.firefox-urlbar": {
+   "result": "none",
+   "why": []
+  },
+  "search.site-shortcuts": {
+   "result": "none",
+   "why": []
+  },
+  "search.private-engine": {
+   "result": "none",
+   "why": []
+  },
+  "security.https-only": {
+   "result": "ok",
+   "why": []
+  },
+  "security.dns-over-https": {
+   "result": "ok",
+   "why": []
+  },
+  "security.idn-punycode": {
+   "result": "none",
+   "why": []
+  },
+  "security.pdf-scripting": {
+   "result": "none",
+   "why": []
+  },
+  "security.tls-hardening": {
+   "result": "none",
+   "why": []
+  },
+  "security.safe-browsing-enhanced": {
+   "result": "none",
+   "why": []
+  },
+  "security.password-manager-off": {
+   "result": "ok",
+   "why": []
+  },
+  "security.download-protection": {
+   "result": "ok",
+   "why": []
+  },
+  "security.edge-scam-protection": {
+   "result": "ok",
+   "why": []
+  },
+  "security.ech": {
+   "result": "ok",
+   "why": []
+  },
+  "security.mozilla-privileges": {
+   "result": "none",
+   "why": []
+  },
+  "telemetry.usage-stats": {
+   "result": "ok",
+   "why": []
+  },
+  "telemetry.url-keyed-data": {
+   "result": "ok",
+   "why": []
+  },
+  "telemetry.feedback-surveys": {
+   "result": "ok",
+   "why": []
+  },
+  "telemetry.experiments": {
+   "result": "ok",
+   "why": []
+  },
+  "telemetry.security-reporting": {
+   "result": "na",
+   "why": [
+    "not meaningful for Microsoft Edge"
+   ]
+  },
+  "telemetry.brave-web-discovery": {
+   "result": "none",
+   "why": []
+  },
+  "telemetry.firefox-extra": {
+   "result": "none",
+   "why": []
+  },
+  "telemetry.chrome-variations": {
+   "result": "none",
+   "why": []
+  },
+  "hard.fpp": {
+   "result": "none",
+   "why": []
+  },
+  "security.system-dns": {
+   "result": "ok",
+   "why": []
+  },
+  "perf.edge-asset-delivery": {
+   "result": "ok",
+   "why": []
+  },
+  "hard.always-private": {
+   "result": "ok",
+   "why": []
+  },
+  "app.custom-icon": {
+   "result": "ok",
+   "why": []
+  },
+  "app.custom-name": {
+   "result": "warn",
+   "why": [
+    "an existing shortcut keeps its file name, which is the name Windows shows; only its description (tooltip) changes. New per-profile launchers get the name."
+   ]
+  },
+  "app.profile-launchers": {
+   "result": "ok",
+   "why": []
+  }
+ },
+ "counts": {
+  "ok": 83,
+  "none": 86,
+  "na": 23,
+  "warn": 3,
+  "fail": 4,
+  "todo": 1
+ }
+}

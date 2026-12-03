@@ -1,0 +1,14 @@
+[package]
+name = "shortcut"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Windows shortcuts (.lnk) and icons (.ico) as plain data: parse, edit, validate (no I/O)"
+
+[dependencies]
+sha2.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

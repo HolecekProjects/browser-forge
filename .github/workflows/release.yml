@@ -1,0 +1,108 @@
+name: release
+
+# Builds the Windows release, packs it with a SHA256SUMS file, and proves that install.ps1
+# accepts it and refuses a wrong checksum. A tag `vX.Y.Z` (which must match the version in
+# Cargo.toml) also publishes the files as a GitHub release. Pull requests and manual runs only
+# build and test: nothing is published.
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - install.ps1
+      - tools/package-release.ps1
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # The C runtime is linked in, so the executable runs without the Visual C++ redistributable.
+  RUSTFLAGS: -C target-feature=+crt-static
+
+jobs:
+  package:
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Version (and the tag, if there is one)
+        id: v
+        shell: pwsh
+        run: |
+          $m = Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1
+          $version = $m.Matches[0].Groups[1].Value
+          if ($env:GITHUB_REF -like 'refs/tags/v*') {
+            $tag = $env:GITHUB_REF.Substring('refs/tags/'.Length)
+            if ($tag -ne "v$version") { throw "Tag $tag does not match the version $version in Cargo.toml" }
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Version $version"
+
+      - name: Build
+        run: cargo build --release --locked -p browserutil-cli -p browserutil-gui
+
+      - name: Pack
+        shell: pwsh
+        run: ./tools/package-release.ps1 -Version '${{ steps.v.outputs.version }}'
+
+      - name: install.ps1 accepts the package, and refuses a wrong checksum
+        shell: powershell
+        run: |
+          $v = '${{ steps.v.outputs.version }}'
+          $zip = "dist\browserutil-$v-windows-x64.zip"
+          $dir = Join-Path $env:RUNNER_TEMP 'bu-install'
+          .\install.ps1 -ZipPath $zip -SumsPath dist\SHA256SUMS -InstallDir $dir -NoStartMenu
+          if (-not (Test-Path "$dir\browserutil.exe")) { throw 'not installed' }
+          if (-not (Test-Path "$dir\browserutil-gui.exe")) { throw 'the GUI was not installed' }
+          & "$dir\browserutil.exe" --version
+          # A checksum that does not match must stop the installation and leave nothing behind.
+          $bad = Join-Path $env:RUNNER_TEMP 'SHA256SUMS.bad'
+          $good = (Get-Content dist\SHA256SUMS -Raw)
+          $first = if ($good[0] -eq '0') { '1' } else { '0' }
+          [IO.File]::WriteAllText($bad, $first + $good.Substring(1))
+          $dir2 = Join-Path $env:RUNNER_TEMP 'bu-install-bad'
+          $refused = $false
+          try { .\install.ps1 -ZipPath $zip -SumsPath $bad -InstallDir $dir2 } catch { $refused = $true }
+          if (-not $refused) { throw 'a wrong checksum was accepted' }
+          if (Test-Path $dir2) { throw 'a refused install left files behind' }
+          .\install.ps1 -Uninstall -InstallDir $dir
+          if (Test-Path $dir) { throw 'uninstall left the folder' }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browserutil-${{ steps.v.outputs.version }}-windows-x64
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: browserutil-${{ needs.package.outputs.version }}-windows-x64
+          path: dist
+      - name: Check the checksum again, then create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS
+          cd ..
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "browserutil ${GITHUB_REF_NAME#v}" \
+            --notes "SHA-256 of the zip: $(cut -d' ' -f1 dist/SHA256SUMS)"$'\n\n'"Install: download install.ps1 from the repository and run it (it checks this checksum), or unpack the zip yourself."

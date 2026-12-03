@@ -1,0 +1,392 @@
+category: behavior
+title: Tabs, windows & downloads
+cs:
+  title: "Karty, okna a stahování"
+# Everyday behaviour. Mostly user choices (params) or quality-of-life defaults
+# collected from Betterfox Peskyfox, arkenfox, LibreWolf and ungoogled-chromium flags.
+features:
+
+  # ------------------------------------------------------------------ startup
+  - id: behave.startup
+    title: What opens on start
+    cs:
+      title: "Co se otevře po spuštění"
+    risk: changes-behavior
+    params:
+      - id: mode
+        type: choice
+        default: restore
+        choices:
+          newtab: { chromium: 5, gecko: 0, safari: false }
+          restore: { chromium: 1, gecko: 3, safari: true }
+          homepage: { chromium: 4, gecko: 1, safari: false }
+    apply:
+      chromium:
+        policies:
+          RestoreOnStartup: "{mode.chromium}"
+      gecko:
+        prefs:
+          browser.startup.page: "{mode.gecko}"
+      safari:
+        defaults:
+          AlwaysRestoreSessionAtLaunch: "{mode.safari}"
+        verify: "Key name and whether Safari still reads it."
+    notes:
+      - "Windows: Chromium browsers (Chrome, Edge, Brave) apply this policy only on a computer joined to a domain or enrolled in MDM; on a home PC the policy page shows it as blocked and it has no effect (verified 2026-12-01 on Edge 158 and Brave 1.100). Firefox-based browsers are not affected."
+      - Chrome ignores RestoreOnStartup=4 (URLs) on unmanaged Windows - restore and new tab work everywhere.
+
+  - id: behave.no-restore-bubble
+    title: No "Restore pages?" prompt after a crash
+    cs:
+      title: "Bez výzvy „Obnovit stránky?“ po pádu"
+    risk: safe
+    apply:
+      edge:
+        policies:
+          HideRestoreDialogEnabled: true
+      ungoogled:
+        flags:
+          hide-crashed-bubble: true
+
+  # ------------------------------------------------------------------ downloads
+  - id: behave.ask-download-location
+    title: Ask where to save every download
+    cs:
+      title: "Ptát se, kam uložit každé stažení"
+    risk: changes-behavior
+    apply:
+      chromium:
+        policies:
+          PromptForDownloadLocation: true
+      gecko:
+        prefs:
+          browser.download.useDownloadDir: false
+          browser.download.always_ask_before_handling_new_types: true
+
+  - id: behave.download-dir
+    title: Default download folder
+    cs:
+      title: "Výchozí složka pro stahování"
+    risk: safe
+    params:
+      - id: path
+        type: path
+        default: "${home}/Downloads"
+    apply:
+      chromium:
+        policies:
+          DefaultDownloadDirectory: "{path}"
+      edge:
+        policies:
+          DefaultDownloadDirectory: ~  # Edge has it only as a Recommended policy; DownloadDirectory would force it
+      gecko:
+        policies:
+          DefaultDownloadDirectory: "{path}"
+
+  - id: behave.download-ui
+    title: Calmer download UI
+    cs:
+      title: "Klidnější rozhraní stahování"
+      description: "Tlačítko stahování zůstane viditelné, panel se neotevírá při každém stažení a soubory se nepřidávají do „posledních dokumentů“ systému."
+    description: Keep the downloads button visible, do not pop the panel open on every download, do not add files to the OS "recent documents".
+    risk: safe
+    apply:
+      edge:
+        policies:
+          ShowDownloadsToolbarButton: true
+      gecko:
+        prefs:
+          browser.download.autohideButton: false
+          browser.download.alwaysOpenPanel: false
+          browser.download.manager.addToRecentDocs: false
+
+  - id: behave.pdf
+    title: How PDFs open
+    cs:
+      title: "Jak se otevírají PDF"
+    risk: changes-behavior
+    params:
+      - id: mode
+        type: choice
+        default: browser
+        choices:
+          browser: { external: false }
+          external: { external: true }
+    apply:
+      chromium:
+        policies:
+          AlwaysOpenPdfExternally: "{mode.external}"
+      gecko:
+        prefs:
+          pdfjs.disabled: "{mode.external}"
+          browser.download.open_pdf_attachments_inline: true
+
+  # ------------------------------------------------------------------ tabs & windows
+  - id: behave.close-confirmation
+    title: Confirm before closing a window with many tabs
+    cs:
+      title: "Potvrdit zavření okna s mnoha kartami"
+    risk: safe
+    apply:
+      edge:
+        policies:
+          AskBeforeCloseEnabled: true
+      ungoogled:
+        flags:
+          close-confirmation: multiple
+      gecko:
+        prefs:
+          browser.tabs.warnOnClose: true
+    notes:
+      - "Chrome's WarnBeforeQuittingEnabled (true) exists on macOS only, so it is not planned (browserutil plans Windows only); inventory.py check rejects policies that do not exist on Windows."
+
+  - id: behave.keep-window-last-tab
+    title: Keep the window open when closing the last tab
+    cs:
+      title: "Nechat okno otevřené po zavření poslední karty"
+    risk: safe
+    apply:
+      ungoogled:
+        flags:
+          close-window-with-last-tab: never
+      gecko:
+        prefs:
+          browser.tabs.closeWindowWithLastTab: false
+
+  - id: behave.new-tab-position
+    title: Open new tabs next to the current one
+    cs:
+      title: "Otevírat nové karty vedle aktuální"
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          browser.tabs.insertAfterCurrent: true
+          browser.tabs.insertRelatedAfterCurrent: true
+    notes:
+      - Chromium already does this for links; there is no setting for Ctrl+T tabs.
+
+  - id: behave.ctrl-tab-recent
+    title: Ctrl+Tab switches to the most recently used tab
+    cs:
+      title: "Ctrl+Tab přepíná na naposledy použitou kartu"
+    risk: changes-behavior
+    apply:
+      gecko:
+        prefs:
+          browser.ctrlTab.sortByRecentlyUsed: true
+
+  - id: behave.popups-to-tabs
+    title: Open pop-up windows as tabs
+    cs:
+      title: "Otevírat vyskakovací okna jako karty"
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          browser.link.open_newwindow: 3
+          browser.link.open_newwindow.restriction: 0
+      ungoogled:
+        flags:
+          popups-to-tabs: true
+
+  - id: behave.search-new-tab
+    title: Searches from the address bar open in a new tab
+    cs:
+      title: "Hledání z adresního řádku v nové kartě"
+    risk: changes-behavior
+    apply:
+      gecko:
+        prefs:
+          browser.search.openintab: true
+          browser.urlbar.openintab: true
+
+  - id: behave.bookmarks-new-tab
+    title: Bookmarks open in a new tab
+    cs:
+      title: "Záložky se otevírají v nové kartě"
+    risk: changes-behavior
+    apply:
+      gecko:
+        prefs:
+          browser.tabs.loadBookmarksInTabs: true
+          browser.bookmarks.openInTabClosesMenu: false
+
+  - id: behave.scroll-tabs
+    title: Mouse wheel over the tab strip switches tabs
+    cs:
+      title: "Kolečko myši nad lištou karet přepíná karty"
+    risk: changes-behavior
+    notes:
+      - "Floorp: resets toolkit.tabbox.switchByScrolling at start, so user.js has no effect there (verified 2026-12-01, Floorp 12.21)."
+    apply:
+      ungoogled:
+        flags:
+          scroll-tabs: always
+      gecko:
+        prefs:
+          toolkit.tabbox.switchByScrolling: true
+      floorp:
+        # Floorp resets this at start (verified 2026-12-01, Floorp 12.21).
+        prefs:
+          toolkit.tabbox.switchByScrolling: ~
+
+  # ------------------------------------------------------------------ input
+  - id: behave.middle-click
+    title: Middle click scrolls, never pastes or navigates
+    cs:
+      title: "Prostřední tlačítko posouvá, nikdy nevkládá ani nenaviguje"
+      description: "Automatické posouvání prostředním tlačítkem; žádné nechtěné vložení a otevření adresy ze schránky (Linux)."
+    description: Autoscroll on middle click; no accidental paste-and-go from the clipboard (Linux).
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          general.autoScroll: true
+          middlemouse.paste: false
+          middlemouse.contentLoadURL: false
+          browser.tabs.searchclipboardfor.middleclick: false
+
+  - id: behave.backspace-back
+    title: Backspace goes back
+    cs:
+      title: "Backspace jde zpět"
+    risk: changes-behavior
+    apply:
+      gecko:
+        prefs:
+          browser.backspace_action: 0
+
+  - id: behave.alt-no-menu
+    title: Alt key does not open the menu bar
+    cs:
+      title: "Klávesa Alt neotevírá lištu nabídek"
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          ui.key.menuAccessKeyFocuses: false
+
+  - id: behave.edge-power-features
+    title: Edge mouse gestures, split screen and super drag-drop
+    cs:
+      title: "Gesta myší, rozdělená obrazovka a super přetahování v Edge"
+      description: "Zapne vestavěné funkce Edge pro pokročilé uživatele."
+    description: Turns on Edge's built-in power-user features.
+    risk: safe
+    apply:
+      edge:
+        policies:
+          MouseGestureEnabled: true
+          SplitScreenEnabled: true
+          SuperDragDropEnabled: true
+
+  # ------------------------------------------------------------------ media
+  - id: behave.autoplay
+    title: Block autoplaying media
+    cs:
+      title: "Blokovat automatické přehrávání médií"
+    risk: changes-behavior
+    params:
+      - id: level
+        type: choice
+        default: audible
+        choices:
+          audible: { gecko: 1 }
+          all: { gecko: 5 }
+    apply:
+      chromium:
+        policies:
+          AutoplayAllowed: false
+      gecko:
+        prefs:
+          media.autoplay.default: "{level.gecko}"
+          media.autoplay.blocking_policy: 2
+      safari:
+        verify: "Safari autoplay is per-site (WebKit setting); look for a global key."
+    notes:
+      - Chromium's policy blocks all autoplay with sound; muted autoplay (most video previews) still plays.
+
+  - id: behave.pip-button
+    title: Hide the Picture-in-Picture button on videos
+    cs:
+      title: "Skrýt tlačítko Obraz v obraze na videích"
+    risk: safe
+    apply:
+      edge:
+        policies:
+          PictureInPictureOverlayEnabled: false
+      gecko:
+        prefs:
+          media.videocontrols.picture-in-picture.video-toggle.enabled: false
+
+  # ------------------------------------------------------------------ language
+  - id: behave.spellcheck
+    title: Spell-check languages
+    cs:
+      title: "Jazyky kontroly pravopisu"
+      description: "Zapne kontrolu pravopisu pro zvolené jazyky (např. čeština + angličtina)."
+    description: Enable spell checking for the chosen languages (e.g. Czech + English).
+    risk: safe
+    params:
+      - id: languages
+        type: list
+        default: [cs, en-US]
+    apply:
+      chromium:
+        policies:
+          SpellcheckEnabled: true
+          SpellcheckLanguage: "{languages}"
+      gecko:
+        prefs:
+          layout.spellcheckDefault: 1
+    notes:
+      - Firefox needs a dictionary add-on per language (e.g. the Czech dictionary on AMO); the planner adds it via ext.custom.
+
+  - id: behave.page-languages
+    title: Preferred languages for websites
+    cs:
+      title: "Preferované jazyky webů"
+      description: "Ve kterých jazycích mají weby obsah nabízet, v daném pořadí."
+    description: Which languages websites should serve, in order.
+    risk: changes-behavior
+    notes:
+      - A rare language list is a fingerprinting signal. hard.rfp overrides this with en-US.
+      - Chromium - intl.accept_languages in Preferences (not MAC-protected) keeps the list user-editable; the ForcedLanguages policy would lock it.
+    params:
+      - id: languages
+        type: list
+        default: [cs-CZ, cs, en-US, en]
+    apply:
+      edge:
+        policies:
+          DefinePreferredLanguages: "{languages|join(',')}"
+      gecko:
+        prefs:
+          intl.accept_languages: "{languages|join(',')}"
+      chromium:
+        prefs_file:
+          # Current Chromium keeps the list in selected_languages and rebuilds accept_languages
+          # from it at start (verified 2026-12-01: accept_languages alone was reset to the locale).
+          intl.selected_languages: "{languages|join(',')}"
+          intl.accept_languages: "{languages|join(',')}"
+
+
+  # ------------------------------------------------------------------ Firefox niceties
+  - id: behave.firefox-qol
+    title: Firefox quality-of-life defaults (Betterfox Peskyfox)
+    cs:
+      title: "Pohodlnější výchozí nastavení Firefoxu (Betterfox Peskyfox)"
+      description: "Bez prodlevy oznámení celé obrazovky, bez „otevřít pomocí“ v dialogu stahování, zvýraznit všechny výsledky hledání, bez varování about:config, automatické posouvání prostředním tlačítkem."
+    description: No full-screen notice delay, no "open with" in download dialog, highlight all find results, no about:config warning, middle-click autoscroll.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          findbar.highlightAll: true
+          browser.aboutConfig.showWarning: false
+          full-screen-api.transition-duration.enter: "0 0"
+          full-screen-api.transition-duration.leave: "0 0"
+          browser.menu.showViewImageInfo: true
+          layout.word_select.eat_space_to_next_word: false
+          browser.privateWindowSeparation.enabled: false

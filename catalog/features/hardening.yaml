@@ -1,0 +1,491 @@
+category: hardening
+title: Hardening (LibreWolf / arkenfox level)
+cs:
+  title: "Zabezpečení na úrovni LibreWolf / arkenfox"
+# High-end hardening. Used by the `hardened` (≈ LibreWolf defaults) and `fortress`
+# (≈ arkenfox + its optional hardening sections) presets. Everything here trades
+# convenience or compatibility for security / anti-fingerprinting.
+# Sources: research/gecko-prefs.csv (arkenfox user.js, LibreWolf librewolf.cfg, Betterfox
+# Securefox), research/chromium-policies.csv, research/brave-policies.csv, research/edge-policies.csv.
+features:
+
+  # ------------------------------------------------------------------ fingerprinting
+  - id: hard.rfp
+    title: Resist fingerprinting (Tor-style)
+    cs:
+      title: "Odolnost proti otiskům prohlížeče (jako Tor)"
+      description: "Nejsilnější ochrana Firefoxu proti otiskům prohlížeče, jakou používají LibreWolf a Tor Browser. Podvrhuje časové pásmo (UTC), velikost obrazovky, písma, podrobnosti user agentu a další."
+    description: Firefox's strongest anti-fingerprinting mode, as used by LibreWolf and Tor Browser. Spoofs time zone (UTC), screen size, fonts, user agent details and more.
+    risk: may-break
+    notes:
+      - Time zone shows UTC, websites see a light colour scheme and English locale prompts, canvas reads may prompt.
+      - Some sites (banking, captchas, maps) misbehave. Per-site exceptions via privacy.resistFingerprinting.exemptedDomains.
+      - Replaces the weaker fingerprintingProtection (hard.fpp) – do not combine.
+    conflicts_with: [hard.fpp]
+    params:
+      - id: letterboxing
+        type: bool
+        default: false
+    apply:
+      gecko:
+        prefs:
+          privacy.resistFingerprinting: true
+          privacy.resistFingerprinting.pbmode: true
+          privacy.resistFingerprinting.block_mozAddonManager: true
+          privacy.window.maxInnerWidth: 1600
+          privacy.window.maxInnerHeight: 900
+          privacy.resistFingerprinting.letterboxing: "{letterboxing}"
+          privacy.spoof_english: 1
+          browser.display.use_system_colors: false
+
+  - id: hard.fpp
+    title: Fingerprinting protection in all windows
+    cs:
+      title: "Ochrana proti otiskům ve všech oknech"
+      description: "Novější, lehčí ochrana Firefoxu proti otiskům (náhodný šum v canvasu, skrývá některé údaje o hardwaru) i v běžných oknech, nejen v anonymních."
+    description: Firefox's newer, lighter fingerprinting protection (randomises canvas, hides some hardware details) in normal windows, not only private ones.
+    risk: changes-behavior
+    notes:
+      - "Firefox 160 and later (verified 2026-12-01 on Firefox 161, Floorp 12.21 and Zen 1.24) clears privacy.fingerprintingProtection from user.js at start, even alone; Waterfox 153 keeps it. The other prefs of this feature stay."
+    conflicts_with: [hard.rfp]
+    apply:
+      gecko:
+        prefs:
+          privacy.fingerprintingProtection: true
+          privacy.fingerprintingProtection.pbmode: true
+          privacy.fingerprintingProtection.remoteOverrides.enabled: false
+      brave:
+        policies:
+          DefaultBraveFingerprintingV2Setting: 3
+      safari:
+        defaults:
+          verify: "Key for 'Use advanced tracking and fingerprinting protection: in all browsing' (default on since macOS 26)."
+      zen:
+        # Zen clears this user.js value at start (verified 2026-12-01, Zen 1.24).
+        prefs:
+          privacy.fingerprintingProtection: ~
+      floorp:
+        # Floorp clears this user.js value at start (verified 2026-12-01, Floorp 12.21).
+        prefs:
+          privacy.fingerprintingProtection: ~
+
+
+  - id: hard.webgpu-off
+    title: Disable WebGPU
+    cs:
+      title: "Vypnout WebGPU"
+      description: "Nová, rozsáhlá plocha pro útoky přes GPU, kterou potřebuje jen málo webů. Výchozí v LibreWolf."
+    description: New, large GPU attack surface that few sites need. LibreWolf default.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          dom.webgpu.enabled: false
+          pdfjs.enableWebGPU: false
+    notes:
+      - Chromium has neither a policy nor a flag that turns WebGPU off (about_flags only has opt-in WebGPU flags). Use hard.webgl-off (Disable3DAPIs) there.
+
+  - id: hard.webgl-off
+    title: Disable WebGL (3D graphics)
+    cs:
+      title: "Vypnout WebGL (3D grafika)"
+      description: "Odstraní významný zdroj otisků prohlížeče a cestu útoku přes GPU."
+    description: Removes a major fingerprinting and GPU attack vector.
+    risk: may-break
+    notes:
+      - "LibreWolf: librewolf.cfg sets webgl.disabled at every start, which wins over user.js; it needs librewolf.overrides.cfg, which browserutil does not write yet (verified 2026-12-01, LibreWolf 160)."
+      - Breaks Google Maps 3D, browser games, Figma, some video players.
+    apply:
+      chromium:
+        policies:
+          Disable3DAPIs: true
+      gecko:
+        prefs:
+          webgl.disabled: true
+          dom.webgpu.enabled: false
+
+  # ------------------------------------------------------------------ JavaScript engine
+  - id: hard.jit-off
+    title: Disable the JavaScript JIT compiler
+    cs:
+      title: "Vypnout JIT překladač JavaScriptu"
+      description: "Většina exploitů prohlížečů míří na JIT. Jeho vypnutí (jako „přísný“ režim Edge nebo Lockdown Mode v iOS) tuto plochu útoku odstraní za cenu pomalejšího JavaScriptu."
+    description: Most browser exploits target the JIT. Turning it off (like Edge "strict" or iOS Lockdown Mode) removes that attack surface at the cost of slower JavaScript.
+    risk: may-break
+    notes:
+      - Heavy web apps (Google Docs, Figma, games) become noticeably slower. Per-site exceptions via JavaScriptJitAllowedForSites / a site allow list.
+    apply:
+      chromium:
+        policies:
+          DefaultJavaScriptJitSetting: 2
+          DefaultJavaScriptOptimizerSetting: 2
+      gecko:
+        prefs:
+          javascript.options.ion: false
+          javascript.options.baselinejit: false
+          javascript.options.jit_trustedprincipals: true
+      ungoogled:
+        flags:
+          disabling-javascript-optimization-disables-jit: true
+
+  - id: hard.wasm-off
+    title: Disable WebAssembly
+    cs:
+      title: "Vypnout WebAssembly"
+      description: "Odstraní WebAssembly, další cestu kódu překládaného JIT. Volitelné zocelení podle arkenfox."
+    description: Removes WebAssembly, another JIT-compiled code path. arkenfox optional hardening.
+    risk: may-break
+    notes:
+      - Breaks sites that ship WebAssembly (some games, Figma, Photopea, video editors, crypto libraries).
+    apply:
+      gecko:
+        prefs:
+          javascript.options.wasm: false
+          javascript.options.asmjs: false
+
+  - id: hard.reduce-attack-surface
+    title: Disable rarely used parsers (MathML, Graphite, SVG fonts)
+    cs:
+      title: "Vypnout málo používané parsery (MathML, Graphite, SVG písma)"
+      description: "Volitelné zocelení podle arkenfox – vypne části s historií zranitelností, které skoro žádný web nepotřebuje."
+    description: arkenfox optional hardening - turns off engines with a history of vulnerabilities that almost no site needs.
+    risk: may-break
+    notes:
+      - Math formulas on Wikipedia fall back to images / plain text.
+    apply:
+      gecko:
+        prefs:
+          mathml.disabled: true
+          gfx.font_rendering.graphite.enabled: false
+          gfx.font_rendering.opentype_svg.enabled: false
+
+  # ------------------------------------------------------------------ TLS / certificates
+  - id: hard.https-strict
+    title: Strict HTTPS-only mode
+    cs:
+      title: "Přísný režim jen HTTPS"
+      description: "Nikdy nenačte čisté HTTP bez výslovného proklepnutí, ani místní síťové adresy a požadavky na pozadí."
+    description: Never load plain HTTP without an explicit click-through, including local network addresses and background requests.
+    risk: changes-behavior
+    supersedes: [security.https-only]
+    notes:
+      - Router admin pages and other LAN devices on http:// show a warning first.
+    apply:
+      chromium:
+        policies:
+          HttpsOnlyMode: force_enabled
+      brave:
+        policies:
+          DefaultBraveHttpsUpgradeSetting: 2
+      gecko:
+        policies:
+          HttpsOnlyMode: enabled
+        prefs:
+          dom.security.https_only_mode: true
+          dom.security.https_only_mode.upgrade_local: true
+          dom.security.https_only_mode_send_http_background_request: false
+
+  - id: hard.mixed-content
+    title: Block all mixed content
+    cs:
+      title: "Blokovat veškerý smíšený obsah"
+      description: "Blokuje obrázky a média načítané přes HTTP na stránkách HTTPS (aktivní smíšený obsah je blokován už teď)."
+    description: Blocks images and media loaded over HTTP on HTTPS pages (active mixed content is already blocked).
+    risk: changes-behavior
+    apply:
+      chromium:
+        policies:
+          DefaultInsecureContentSetting: 2
+      gecko:
+        prefs:
+          security.mixed_content.block_display_content: true
+
+  - id: hard.tls-strict
+    title: Strict TLS
+    cs:
+      title: "Přísné TLS"
+      description: "Odmítne servery bez bezpečného znovuvyjednání, žádný ústup na TLS 1.0/1.1, žádné 0-RTT přes HTTP/3."
+    description: Refuse servers without safe renegotiation, no TLS 1.0/1.1 fallback, no 0-RTT over HTTP/3.
+    risk: changes-behavior
+    notes:
+      - A handful of very old servers stop working.
+    apply:
+      chromium:
+        policies:
+          TLS13EarlyDataEnabled: false
+          EncryptedClientHelloEnabled: true
+      gecko:
+        prefs:
+          security.ssl.require_safe_negotiation: true
+          security.tls.version.enable-deprecated: false
+          network.http.http3.enable_0rtt: false
+          security.tls.enable_0rtt_data: false
+
+  - id: hard.cert-revocation
+    title: CRLite certificate revocation
+    cs:
+      title: "Odvolávání certifikátů přes CRLite"
+      description: "Kontroluje odvolané certifikáty proti seznamu CRLite staženému od Mozilly místo dotazování každé certifikační autority přes OCSP (rychlejší a prozradí méně o prohlížení)."
+    description: Checks revoked certificates against Mozilla's locally downloaded CRLite list instead of contacting each CA via OCSP (faster and leaks less browsing data).
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          security.pki.crlite_mode: 2
+          security.remote_settings.crlite_filters.enabled: true
+          security.OCSP.enabled: 0
+          security.OCSP.require: false
+    notes:
+      - Same as LibreWolf. Chromium uses CRLSets automatically; nothing to set.
+
+  - id: hard.cert-pinning-strict
+    title: Strict certificate pinning
+    cs:
+      title: "Přísné připínání certifikátů"
+      description: "Vynutí vestavěné připnuté klíče i pro certifikáty vydané místně nainstalovanými kořenovými autoritami."
+    description: Enforce built-in key pins even for certificates issued by locally installed roots.
+    risk: may-break
+    notes:
+      - Breaks HTTPS inspection by antivirus software, corporate proxies and debugging proxies (Fiddler, Burp, mitmproxy).
+    apply:
+      gecko:
+        prefs:
+          security.cert_pinning.enforcement_level: 2
+          security.enterprise_roots.enabled: false
+          security.certerrors.mitm.auto_enable_enterprise_roots: false
+
+  # ------------------------------------------------------------------ process & sandbox
+  - id: hard.sandbox-enforce
+    title: Enforce sandbox and site isolation
+    cs:
+      title: "Vynutit sandbox a izolaci webů"
+      description: "Uzamkne výchozí sandbox a izolaci, aby je jiný software nemohl oslabit, a zapne volitelné ochrany Windows."
+    description: Locks the default-on sandbox / isolation features so other software cannot weaken them, and turns on the optional Windows mitigations.
+    risk: changes-behavior
+    notes:
+      - Code-integrity / legacy-extension-point blocking stops third-party DLL injection (some antivirus, screen readers, IMEs). Revert if something stops working.
+    apply:
+      chromium:
+        policies:
+          SitePerProcess: true
+          RendererAppContainerEnabled: true
+          BrowserLegacyExtensionPointsBlocked: true
+          ApplicationBoundEncryptionEnabled: true
+          AudioSandboxEnabled: true
+          NetworkServiceSandboxEnabled: true
+          DynamicCodeSettings: 1
+      edge:
+        policies:
+          BrowserLegacyExtensionPointsBlockingEnabled: true
+          BrowserCodeIntegritySetting: 2
+          BrowserLegacyExtensionPointsBlocked: ~  # Edge does not have this policy
+      gecko:
+        prefs:
+          fission.autostart: true
+
+  - id: hard.edge-enhanced-security
+    title: Edge enhanced security mode
+    cs:
+      title: "Režim rozšířeného zabezpečení Edge"
+      description: "Vestavěné zocelení Edge – vypne JIT a přidá ochrany systému na webech, které navštěvujete zřídka (vyvážený) nebo na všech (přísný)."
+    description: Edge's built-in hardening - disables the JIT and adds OS mitigations on sites you rarely visit (balanced) or all sites (strict).
+    risk: may-break
+    params:
+      - id: level
+        type: choice
+        default: balanced
+        choices: { balanced: 1, strict: 2 }
+    apply:
+      edge:
+        policies:
+          EnhanceSecurityMode: "{level}"
+
+  # ------------------------------------------------------------------ network leaks
+  - id: hard.proxy-leaks
+    title: Proxy / VPN leak protection
+    cs:
+      title: "Ochrana proti únikům mimo proxy / VPN"
+      description: "DNS jde přes proxy SOCKS, žádné přímé spojení při selhání proxy, WebRTC zůstane uvnitř proxy, žádné obcházení přes UNC/GIO."
+    description: DNS goes through the SOCKS proxy, no direct fallback when the proxy fails, WebRTC stays inside the proxy, no UNC/GIO bypasses.
+    risk: changes-behavior
+    notes:
+      - With a proxy configured, the browser goes offline instead of connecting directly when the proxy is down - that is the point.
+    apply:
+      gecko:
+        prefs:
+          network.proxy.socks_remote_dns: true
+          network.proxy.failover_direct: false
+          network.proxy.allow_bypass: false
+          network.file.disable_unc_paths: true
+          network.gio.supported-protocols: ""
+          media.peerconnection.ice.proxy_only_if_behind_proxy: true
+
+  - id: hard.webrtc-off
+    title: Disable WebRTC completely
+    cs:
+      title: "Úplně vypnout WebRTC"
+      description: "Odstraní WebRTC (zdroj většiny úniků IP adresy za VPN)."
+    description: Removes WebRTC (the source of most IP leaks behind VPNs).
+    risk: may-break
+    notes:
+      - Video calls in the browser (Meet, Teams, Discord, Jitsi) stop working.
+      - Chromium cannot remove WebRTC; the strictest WebRtcIPHandling value is used instead.
+    skip_for: [edge]
+    apply:
+      gecko:
+        prefs:
+          media.peerconnection.enabled: false
+      chromium:
+        policies:
+          WebRtcIPHandling: disable_non_proxied_udp
+
+  # ------------------------------------------------------------------ media / plugins
+  - id: hard.drm-off
+    title: Disable DRM (Widevine)
+    cs:
+      title: "Vypnout DRM (Widevine)"
+      description: "Vypne uzavřený modul DRM. Výchozí v LibreWolf."
+    description: Turns off the closed-source DRM module. LibreWolf default.
+    risk: may-break
+    notes:
+      - Netflix, Spotify Web, Disney+, Prime Video stop playing.
+    apply:
+      gecko:
+        policies:
+          EncryptedMediaExtensions: { Enabled: false, Locked: false }
+        prefs:
+          media.eme.enabled: false
+          media.gmp-widevinecdm.enabled: false
+
+  # ------------------------------------------------------------------ permissions
+  - id: hard.deny-powerful-apis
+    title: Deny powerful web APIs by default
+    cs:
+      title: "Ve výchozím stavu zakázat silná webová rozhraní"
+      description: "Weby nemohou ani požádat o čtení schránky, přístup k souborům nebo rozmístění více oken. Výjimky pro jednotlivé weby."
+    description: Websites cannot even ask for clipboard reading, file-system access or multi-window placement. Exceptions per site.
+    risk: changes-behavior
+    apply:
+      chromium:
+        policies:
+          DefaultClipboardSetting: 2
+          DefaultFileSystemReadGuardSetting: 2
+          DefaultFileSystemWriteGuardSetting: 2
+          DefaultWindowManagementSetting: 2
+      gecko:
+        prefs:
+          permissions.default.xr: 2
+          dom.webserial.enabled: false
+
+  - id: hard.site-shortcuts
+    title: Do not let sites override keyboard shortcuts
+    cs:
+      title: "Nedovolit webům přepsat klávesové zkratky"
+    risk: changes-behavior
+    notes:
+      - Web apps with their own shortcuts (Google Docs, Figma) lose them.
+    apply:
+      gecko:
+        prefs:
+          permissions.default.shortcuts: 2
+
+  - id: hard.window-manipulation
+    title: Stop scripts moving, resizing and spawning windows
+    cs:
+      title: "Zabránit skriptům v přesouvání, změně velikosti a otevírání oken"
+      description: "Skripty nemohou přesouvat ani měnit velikost oken a vyskakovací okna jsou povolena jen po kliknutí."
+    description: Scripts cannot move/resize windows and pop-ups are only allowed after a click.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          dom.disable_window_move_resize: true
+          dom.popup_allowed_events: "click dblclick mousedown pointerdown"
+
+  # ------------------------------------------------------------------ extensions
+  - id: hard.extensions-lockdown
+    title: Only allow extensions you install yourself
+    cs:
+      title: "Povolit jen rozšíření, která nainstalujete sami"
+      description: "Blokuje rozšíření podstrčená jinými programy (častá cesta adwaru) a omezí zdroje instalace na oficiální obchody."
+    description: Blocks extensions side-loaded by other programs (a common adware vector) and restricts install sources to the official stores.
+    risk: changes-behavior
+    apply:
+      chromium:
+        policies:
+          BlockExternalExtensions: true
+          ExtensionAllowedTypes: [extension, theme]
+      gecko:
+        prefs:
+          extensions.enabledScopes: 5
+          extensions.postDownloadThirdPartyPrompt: false
+          extensions.autoDisableScopes: 15
+
+  # ------------------------------------------------------------------ opsec (fortress)
+  - id: hard.always-private
+    title: Always start in private mode
+    cs:
+      title: "Vždy spouštět v anonymním režimu"
+      description: "Každé okno je anonymní – po zavření se nic neuchová."
+    description: Every window is private/incognito - nothing is kept after closing.
+    risk: may-break
+    notes:
+      - "LibreWolf: librewolf.cfg sets browser.privatebrowsing.autostart at every start, which wins over user.js; it needs librewolf.overrides.cfg, which browserutil does not write yet (verified 2026-12-01, LibreWolf 160)."
+      - No history, no persistent logins, no session restore.
+    apply:
+      chromium:
+        policies:
+          IncognitoModeAvailability: 2
+      edge:
+        policies:
+          IncognitoModeAvailability: ~  # Edge does not have this policy
+          InPrivateModeAvailability: 2  # Edge's name for IncognitoModeAvailability; 0 / 1 / 2 (forced) mean the same
+      gecko:
+        prefs:
+          browser.privatebrowsing.autostart: true
+
+  - id: hard.no-history
+    title: Do not save browsing history
+    cs:
+      title: "Neukládat historii prohlížení"
+    risk: may-break
+    notes:
+      - Address bar suggestions from history and "recently closed" stop working.
+    apply:
+      chromium:
+        policies:
+          SavingBrowserHistoryDisabled: true
+      gecko:
+        prefs:
+          places.history.enabled: false
+
+  - id: hard.brave-forget-storage
+    title: Brave - forget site data when you leave a site
+    cs:
+      title: "Brave – zapomenout data webu po jeho opuštění"
+      description: "Funkce Brave „zapomeň mě, když web zavřu“ pro všechny weby."
+    description: Brave's "forget me when I close this site" for all sites.
+    risk: may-break
+    notes:
+      - You are logged out of a site as soon as its last tab closes.
+    apply:
+      brave:
+        policies:
+          DefaultBraveRemember1PStorageSetting: 2
+
+  - id: hard.ungoogled-anti-fingerprinting
+    title: ungoogled-chromium fingerprinting noise
+    cs:
+      title: "ungoogled-chromium – šum proti otiskům"
+      description: "Zapne šum v canvasu a client rects a omezené systémové údaje, které ungoogled-chromium dodává vypnuté."
+    description: Enables the canvas / client-rects noise and reduced system-info features that ungoogled-chromium ships disabled.
+    risk: may-break
+    apply:
+      ungoogled:
+        flags:
+          fingerprinting-canvas-image-data-noise: true
+          fingerprinting-canvas-measuretext-noise: true
+          fingerprinting-client-rects-noise: true
+          reduced-system-info: true
+          remove-client-hints: true
+          spoof-webgl-info: true

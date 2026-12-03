@@ -1,0 +1,33 @@
+[package]
+name = "browserutil-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "browserutil command line: list, validate, plan, history; apply and revert for chromium only"
+
+[lib]
+name = "browserutil_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "browserutil"
+path = "src/main.rs"
+
+[dependencies]
+adapters.workspace = true
+catalog.workspace = true
+clap.workspace = true
+detect.workspace = true
+engine.workspace = true
+planner.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+state.workspace = true
+
+[dev-dependencies]
+shortcut.workspace = true
+
+[lints]
+workspace = true

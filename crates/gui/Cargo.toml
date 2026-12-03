@@ -1,0 +1,41 @@
+[package]
+name = "browserutil-gui"
+description = "Window for browserutil: pick features per browser, see the plan, apply and revert."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "browserutil_gui"
+path = "src/lib.rs"
+
+[[bin]]
+name = "browserutil-gui"
+path = "src/main.rs"
+
+[dependencies]
+catalog.workspace = true
+detect.workspace = true
+planner.workspace = true
+state.workspace = true
+adapters.workspace = true
+engine.workspace = true
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "x11"] }
+pelite = "0.10"
+image = { version = "0.25", default-features = false, features = ["ico", "png"] }
+
+# Screen readers and UI Automation see the controls. Windows only: on Linux it pulls in Wayland
+# system libraries that the CI image does not have.
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["accesskit"] }
+
+# The version, name and copyright in the executable's properties (Windows only).
+[build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[lints]
+workspace = true

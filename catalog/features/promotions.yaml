@@ -1,0 +1,166 @@
+category: promotions
+title: Ads, sponsored content & promotions
+cs:
+  title: "Reklamy, sponzorovaný obsah a propagace"
+features:
+
+  - id: promo.newtab-sponsored
+    title: Remove sponsored content from the new tab page
+    cs:
+      title: "Odstranit sponzorovaný obsah z nové karty"
+      description: "Odstraní sponzorované zkratky, sponzorované články a obsah partnerů na stránce nové karty."
+    description: Removes sponsored shortcuts, sponsored stories and partner content on the new tab page.
+    risk: safe
+    notes:
+      - "Floorp: its own new tab page (Floorp Start) ignores this and still shows its tiles, a sponsored tile and widgets; it applies only when Floorp shows Firefox's new tab (verified 2026-12-01, Floorp 12.21)."
+    apply:
+      chrome:
+        policies:
+          NTPCardsVisible: false
+      edge:
+        policies:
+          NewTabPageContentEnabled: false
+          NewTabPageHideDefaultTopSites: true
+      gecko:
+        policies:
+          FirefoxHome: { SponsoredTopSites: false, SponsoredStories: false }
+        prefs:
+          browser.newtabpage.activity-stream.showSponsoredTopSites: false
+          browser.newtabpage.activity-stream.showSponsored: false
+          browser.newtabpage.activity-stream.showSponsoredCheckboxes: false
+          browser.newtabpage.activity-stream.default.sites: ""
+      brave:
+        prefs_file:
+          brave.brave_ads.sponsored.enabled: false
+          brave.new_tab_page.show_rewards: false
+          brave.new_tab_page.show_brave_vpn: false
+
+  - id: promo.newtab-stories
+    title: Remove news feed from the new tab page
+    cs:
+      title: "Odstranit zprávy z nové karty"
+      description: "Skryje doporučené články / zpravodajské kanály (články ve Firefoxu, Brave News, kanál Edge)."
+    description: Hides recommended stories / news feeds (Firefox stories, Brave News, Edge feed).
+    risk: safe
+    apply:
+      gecko:
+        policies:
+          FirefoxHome: { Stories: false }
+        prefs:
+          browser.newtabpage.activity-stream.feeds.section.topstories: false
+      brave:
+        policies:
+          BraveNewsDisabled: true
+
+  - id: promo.urlbar-sponsored
+    title: Remove sponsored and trending suggestions in the address bar
+    cs:
+      title: "Odstranit sponzorované a trendy návrhy v adresním řádku"
+    risk: safe
+    apply:
+      edge:
+        policies:
+          AddressBarTrendingSuggestEnabled: false
+      gecko:
+        policies:
+          FirefoxSuggest: { SponsoredSuggestions: false }
+        prefs:
+          browser.urlbar.quicksuggest.enabled: false
+          browser.urlbar.trending.featureGate: false
+
+  - id: promo.browser-promotions
+    title: Disable browser promotions and recommendations
+    cs:
+      title: "Vypnout propagaci a doporučení prohlížeče"
+      description: "Odstraní propagační karty, vyskakovací okna „doporučeno pro vás“ a doporučení rozšíření a funkcí."
+    description: Removes promotional tabs, "recommended for you" pop-ups, extension and feature recommendations.
+    risk: safe
+    apply:
+      chromium:
+        policies:
+          PromotionsEnabled: false
+      edge:
+        policies:
+          ShowRecommendationsEnabled: false
+          SpotlightExperiencesAndRecommendationsEnabled: false
+          MicrosoftEdgeInsiderPromotionEnabled: false
+          ShowPDFDefaultRecommendationsEnabled: false
+          ShowAcrobatSubscriptionButton: false
+          PromotionsEnabled: ~  # Edge does not have this policy
+      gecko:
+        policies:
+          UserMessaging:
+            ExtensionRecommendations: false
+            FeatureRecommendations: false
+            MoreFromMozilla: false
+            Locked: false
+        prefs:
+          extensions.getAddons.showPane: false
+          extensions.htmlaboutaddons.recommendations.enabled: false
+          browser.discovery.enabled: false
+          browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons: false
+          browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features: false
+          browser.preferences.moreFromMozilla: false
+
+  - id: promo.rewards
+    title: Disable rewards programs
+    cs:
+      title: "Vypnout věrnostní programy"
+      description: "Odstraní Microsoft Rewards (Edge) a Brave Rewards / reklamy BAT."
+    description: Removes Microsoft Rewards (Edge) and Brave Rewards / BAT ads.
+    risk: safe
+    apply:
+      edge:
+        policies:
+          ShowMicrosoftRewards: false
+      brave:
+        policies:
+          BraveRewardsDisabled: true
+
+  - id: promo.shopping
+    title: Disable shopping features
+    cs:
+      title: "Vypnout nákupní funkce"
+      description: "Odstraní sledování cen, kupóny, virtuální zkoušení a nákupní asistenty."
+    description: Removes price tracking, coupons, virtual try-on and shopping assistants.
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          ShoppingListEnabled: false
+          TryOnYouSettings: 2
+      edge:
+        policies:
+          EdgeShoppingAssistantEnabled: false
+          EdgeWalletCheckoutEnabled: false
+
+  - id: promo.media-recommendations
+    title: No media recommendations
+    cs:
+      title: "Bez doporučení médií"
+      description: "„Pokračovat ve sledování“ / návrhy médií na nové kartě v Chrome."
+    description: Chrome's "continue watching" / media suggestions on the new tab page.
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          MediaRecommendationsEnabled: false
+
+  - id: promo.firefox-mozilla-products
+    title: Firefox - no VPN, Relay, Focus or mobile-app promos
+    cs:
+      title: "Firefox – bez propagace VPN, Relay, Focus a mobilních aplikací"
+    risk: safe
+    apply:
+      gecko:
+        policies:
+          IPProtectionAvailable: false
+        prefs:
+          browser.vpn_promo.enabled: false
+          browser.promo.focus.enabled: false
+          browser.contentblocking.report.hide_vpn_banner: true
+          browser.contentblocking.report.show_mobile_app: false
+          browser.preferences.moreFromMozilla: false
+          identity.fxaccounts.toolbar.pxiToolbarEnabled: false
+    notes:
+      - IPProtectionAvailable=false removes Firefox's built-in VPN. Leave this feature off if you use it.
