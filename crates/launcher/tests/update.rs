@@ -377,3 +377,134 @@ fn real_release_is_downloaded_and_checked() {
     assert_eq!(snapshot(&dir), before);
     only_install_dir(tmp.path());
 }
+
+/// A source whose first `fail_first` downloads of every address break off, like a connection that
+/// the server resets.
+struct Flaky {
+    inner: Fake,
+    fail_first: u32,
+    calls: RefCell<HashMap<String, u32>>,
+}
+
+impl Source for Flaky {
+    fn latest_tag(&self) -> Result<String, String> {
+        self.inner.latest_tag()
+    }
+    fn download(&self, url: &str) -> Result<Vec<u8>, String> {
+        let n = {
+            let mut c = self.calls.borrow_mut();
+            let n = c.entry(url.to_string()).or_insert(0);
+            *n += 1;
+            *n
+        };
+        if n <= self.fail_first {
+            return Err("os error 10054".to_string());
+        }
+        self.inner.download(url)
+    }
+}
+
+fn flaky(zip: &[u8], sums: String, fail_first: u32) -> Flaky {
+    Flaky {
+        inner: Fake::release(V110, zip.to_vec(), sums),
+        fail_first,
+        calls: RefCell::new(HashMap::new()),
+    }
+}
+
+const QUICK: Retry = Retry {
+    extra_attempts: 2,
+    pause: std::time::Duration::ZERO,
+};
+
+#[test]
+fn default_retry_is_two_more_tries() {
+    assert_eq!(Retry::default().extra_attempts, 2);
+    assert!(!Retry::default().pause.is_zero());
+    assert_eq!(Retry::NONE.extra_attempts, 0);
+}
+
+#[test]
+fn failed_download_is_tried_again_and_the_checksum_is_logged() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = installed(tmp.path());
+    let zip = release_zip("1.1.0");
+    let src = flaky(&zip, sums_for(V110, &zip), 2);
+    let mut lines: Vec<String> = Vec::new();
+    let out = update_logged(&src, &dir, V100, QUICK, &mut |l| lines.push(l.to_string()));
+    assert_eq!(out, Outcome::Updated(V110), "{lines:?}");
+    // SHA256SUMS and the zip each failed twice and worked on the third try.
+    assert_eq!(lines.len(), 5, "{lines:?}");
+    assert!(
+        lines[0].contains("SHA256SUMS") && lines[0].contains("try 1 of 3"),
+        "{lines:?}"
+    );
+    assert!(lines[1].contains("try 2 of 3"), "{lines:?}");
+    assert!(
+        lines[2].contains(".zip") && lines[2].contains("try 1 of 3"),
+        "{lines:?}"
+    );
+    assert_eq!(
+        lines[4],
+        format!("SHA-256 verified {}", sha256_hex(&zip)),
+        "{lines:?}"
+    );
+    assert_eq!(
+        fs::read_to_string(dir.join("browser-forge-gui.exe")).unwrap(),
+        "gui 1.1.0"
+    );
+    only_install_dir(tmp.path());
+}
+
+#[test]
+fn download_that_keeps_failing_stops_after_three_tries_and_changes_nothing() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = installed(tmp.path());
+    let before = snapshot(&dir);
+    let zip = release_zip("1.1.0");
+    let src = flaky(&zip, sums_for(V110, &zip), 99);
+    let mut lines: Vec<String> = Vec::new();
+    let out = update_logged(&src, &dir, V100, QUICK, &mut |l| lines.push(l.to_string()));
+    assert!(
+        matches!(out, Outcome::Failed(V110, ref e) if e.contains("10054")),
+        "{out:?}"
+    );
+    let (_, _, sums_url) = release_files(V110);
+    assert_eq!(src.calls.borrow()[&sums_url], 3);
+    assert_eq!(src.calls.borrow().len(), 1, "the zip is not asked for");
+    assert_eq!(lines.len(), 2, "{lines:?}");
+    assert!(!lines.iter().any(|l| l.contains("SHA-256 verified")));
+    assert_eq!(snapshot(&dir), before);
+    only_install_dir(tmp.path());
+}
+
+#[test]
+fn single_try_without_retry() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = installed(tmp.path());
+    let zip = release_zip("1.1.0");
+    let src = flaky(&zip, sums_for(V110, &zip), 1);
+    assert!(matches!(update(&src, &dir, V100), Outcome::Failed(..)));
+    let (_, _, sums_url) = release_files(V110);
+    assert_eq!(src.calls.borrow()[&sums_url], 1);
+}
+
+#[test]
+fn wrong_checksum_is_not_retried_and_not_logged_as_verified() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = installed(tmp.path());
+    let before = snapshot(&dir);
+    let zip = release_zip("1.1.0");
+    let other = release_zip("tampered");
+    let src = flaky(&zip, sums_for(V110, &other), 0);
+    let mut lines: Vec<String> = Vec::new();
+    let out = update_logged(&src, &dir, V100, QUICK, &mut |l| lines.push(l.to_string()));
+    assert!(
+        matches!(out, Outcome::Failed(_, ref e) if e.contains("mismatch")),
+        "{out:?}"
+    );
+    assert!(lines.is_empty(), "{lines:?}");
+    assert!(src.calls.borrow().values().all(|n| *n == 1));
+    assert_eq!(snapshot(&dir), before);
+    only_install_dir(tmp.path());
+}
