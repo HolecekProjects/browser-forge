@@ -118,7 +118,7 @@ fn places_scope_and_admin_need_are_told_apart() {
     assert!(s.launcher_dir.as_ref().is_some_and(|d| d
         .to_string_lossy()
         .replace('\\', "/")
-        .ends_with("Programs/Browserutil")));
+        .ends_with("Programs/Browser Forge")));
 }
 
 #[test]
@@ -172,7 +172,7 @@ fn an_ico_is_prepared_and_stored_under_its_hash() {
     assert!(icon.warnings.is_empty());
     let dest = icon.dest.to_string_lossy().replace('\\', "/");
     assert!(
-        dest.contains("AppData/Local/browserutil/icons/") && dest.ends_with(".ico"),
+        dest.contains("AppData/Local/browser-forge/icons/") && dest.ends_with(".ico"),
         "{dest}"
     );
     assert!(dest.contains(&icon.sha256[..16]));

@@ -1,4 +1,4 @@
-//! The record of everything browserutil wrote, as plain data.
+//! The record of everything Browser Forge wrote, as plain data.
 //!
 //! This crate does no I/O: it parses and renders `state.json` text and decides which records a
 //! `revert` selection covers. Reading and writing the file is done by the `apply` module of the

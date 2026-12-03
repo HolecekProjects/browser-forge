@@ -640,7 +640,7 @@ fn invalid_existing_policies_json_is_reported() {
 #[test]
 fn user_js_prefs_respect_the_managed_block() {
     let managed = |v: &str| {
-        format!("user_pref(\"keep.me\", 1);\n// BEGIN browserutil\nuser_pref(\"browser.ml.chat.enabled\", {v});\n// END browserutil\n")
+        format!("user_pref(\"keep.me\", 1);\n// BEGIN browser-forge\nuser_pref(\"browser.ml.chat.enabled\", {v});\n// END browser-forge\n")
     };
     let outside = "user_pref(\"browser.ml.chat.enabled\", true);\n";
     let profiles = [

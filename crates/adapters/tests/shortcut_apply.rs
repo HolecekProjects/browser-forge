@@ -63,7 +63,7 @@ fn machine() -> Machine {
     let mut backend = MockBackend::new();
     // the folders that exist on a real machine
     for dir in [
-        r"C:\Users\tester\AppData\Local\browserutil",
+        r"C:\Users\tester\AppData\Local\browser-forge",
         r"C:\Users\tester\AppData\Roaming\Microsoft\Windows\Start Menu\Programs",
     ] {
         backend.files.seed_dir(Path::new(dir));
@@ -313,7 +313,7 @@ fn an_unchanged_plan_writes_nothing() {
 // ---------------------------------------------------------------- launchers
 
 #[test]
-fn launchers_are_created_in_the_browserutil_folder_and_removed_with_it() {
+fn launchers_are_created_in_the_browser_forge_folder_and_removed_with_it() {
     let mut m = machine();
     let original = files(&m);
     let (plan, icon) = plan(
@@ -329,7 +329,7 @@ fn launchers_are_created_in_the_browserutil_folder_and_removed_with_it() {
         .collect();
     assert_eq!(launchers.len(), 2);
     apply(&mut m, "floorp", &plan, icon.as_ref()).unwrap();
-    let folder = format!(r"{START}\Browserutil");
+    let folder = format!(r"{START}\Browser Forge");
     assert!(m.backend.files.dir_exists(Path::new(&folder)));
     let made = bytes(&m, &format!(r"{folder}\Floorp - default-release.lnk"));
     let lnk = Lnk::parse(&made).unwrap();
@@ -342,12 +342,12 @@ fn launchers_are_created_in_the_browserutil_folder_and_removed_with_it() {
     ))
     .unwrap();
     assert_eq!(work.arguments(), Some(r#"-P "Work (private)" --no-remote"#));
-    // The folder is recorded as created by browserutil.
+    // The folder is recorded as created by Browser Forge.
     let (st, _) = read_state(&mut m.backend).unwrap();
     assert!(st
         .records
         .iter()
-        .any(|r| r.created_keys.iter().any(|k| k.ends_with("Browserutil"))));
+        .any(|r| r.created_keys.iter().any(|k| k.ends_with("Browser Forge"))));
 
     let r = revert(&mut m, "floorp").unwrap();
     assert!(r.keys_removed >= 1, "the folder is removed again");
@@ -359,7 +359,7 @@ fn a_folder_with_something_else_in_it_is_kept() {
     let mut m = machine();
     let (plan, icon) = plan(&m, "floorp", &["app.profile-launchers"], &[], false);
     apply(&mut m, "floorp", &plan, icon.as_ref()).unwrap();
-    let folder = format!(r"{START}\Browserutil");
+    let folder = format!(r"{START}\Browser Forge");
     m.backend
         .files
         .seed_bytes(Path::new(&format!(r"{folder}\Mine.lnk")), &floorp_lnk());
@@ -400,7 +400,7 @@ fn a_shortcut_that_changed_since_the_plan_stops_everything() {
 fn an_existing_launcher_is_never_overwritten() {
     let mut m = machine();
     let (plan, icon) = plan(&m, "floorp", &["app.profile-launchers"], &[], false);
-    let target = format!(r"{START}\Browserutil\Floorp - default-release.lnk");
+    let target = format!(r"{START}\Browser Forge\Floorp - default-release.lnk");
     m.backend.files.seed_bytes(Path::new(&target), b"mine");
     let before = files(&m);
     let e = apply(&mut m, "floorp", &plan, icon.as_ref()).unwrap_err();

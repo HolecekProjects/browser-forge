@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
-description = "What browserutil wrote: the state.json model (pure data, no I/O)"
+description = "What Browser Forge wrote: the state.json model (pure data, no I/O)"
 
 [dependencies]
 serde.workspace = true

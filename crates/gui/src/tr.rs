@@ -82,8 +82,8 @@ const MESSAGES: &[(&str, &str)] = &[
         "{0}: rozšíření nainstalované politikou nejde odinstalovat, dokud se funkce nevrátí",
     ),
     (
-        "{} {}: another value is already set ({}); it is kept, browserutil's {} is not written",
-        "{0} {1}: už je nastavena jiná hodnota ({2}); zůstane, hodnota {3} od browserutil se nezapíše",
+        "{} {}: another value is already set ({}); it is kept, Browser Forge's {} is not written",
+        "{0} {1}: už je nastavena jiná hodnota ({2}); zůstane, hodnota {3} od Browser Forge se nezapíše",
     ),
     (
         "{} is running ({}): close it before applying, its profile files are refused while it runs",
@@ -250,9 +250,9 @@ mod tests {
         assert_eq!(
             message(
                 Lang::Cs,
-                r"C:\Program Files\X Name: another value is already set (1); it is kept, browserutil's 0 is not written"
+                r"C:\Program Files\X Name: another value is already set (1); it is kept, Browser Forge's 0 is not written"
             ),
-            r"C:\Program Files\X Name: už je nastavena jiná hodnota (1); zůstane, hodnota 0 od browserutil se nezapíše"
+            r"C:\Program Files\X Name: už je nastavena jiná hodnota (1); zůstane, hodnota 0 od Browser Forge se nezapíše"
         );
     }
 

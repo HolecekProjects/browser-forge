@@ -3,15 +3,19 @@
 use catalog::Json;
 use indexmap::IndexMap;
 
-/// The lines that enclose the block browserutil manages in a profile's `user.js`.
-pub const BEGIN: &str = "// BEGIN browserutil";
-pub const END: &str = "// END browserutil";
+/// The lines that enclose the block Browser Forge manages in a profile's `user.js`.
+pub const BEGIN: &str = "// BEGIN browser-forge";
+pub const END: &str = "// END browser-forge";
+/// The markers written before the rename (browserutil 1.0.0 and older). They are still read, so
+/// revert and check find a block written then; the next write replaces them with the new ones.
+pub const LEGACY_BEGIN: &str = "// BEGIN browserutil";
+pub const LEGACY_END: &str = "// END browserutil";
 
 #[derive(Debug, Default, Clone)]
 pub struct UserJs {
-    /// `user_pref` lines outside the BrowserUtil block (the user's own).
+    /// `user_pref` lines outside the Browser Forge block (the user's own).
     pub outside: IndexMap<String, Json>,
-    /// `user_pref` lines inside the BrowserUtil block (ours).
+    /// `user_pref` lines inside the Browser Forge block (ours).
     pub inside: IndexMap<String, Json>,
 }
 
@@ -19,9 +23,9 @@ pub fn parse(text: &str) -> UserJs {
     let mut out = UserJs::default();
     let mut in_block = false;
     for line in text.lines().map(str::trim) {
-        if line == BEGIN {
+        if line == BEGIN || line == LEGACY_BEGIN {
             in_block = true;
-        } else if line == END {
+        } else if line == END || line == LEGACY_END {
             in_block = false;
         } else if let Some((name, value)) = parse_pref(line) {
             let target = if in_block {

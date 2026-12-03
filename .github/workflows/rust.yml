@@ -38,4 +38,4 @@ jobs:
       - name: Test
         run: cargo test --workspace
       - name: Catalog validates (Rust, same rules as tools/catalog.py)
-        run: cargo run --quiet -p browserutil-cli -- validate
+        run: cargo run --quiet -p browser-forge-cli -- validate

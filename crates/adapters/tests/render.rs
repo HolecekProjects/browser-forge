@@ -193,7 +193,9 @@ fn user_js_block_and_replacement() {
         pref("e.f", json!(3), false),
     ];
     let block = render_user_js_block(&ops).unwrap();
-    assert!(block.starts_with("// BEGIN browserutil\n") && block.ends_with("// END browserutil\n"));
+    assert!(
+        block.starts_with("// BEGIN browser-forge\n") && block.ends_with("// END browser-forge\n")
+    );
     assert!(
         block.contains("user_pref(\"a.b\", false);\nuser_pref(\"c.d\", \"x\\\"y\");\n")
             && !block.contains("e.f")
@@ -202,7 +204,7 @@ fn user_js_block_and_replacement() {
     let fresh = render_user_js(None, &ops);
     assert_eq!(fresh, block);
     let appended = render_user_js(Some("user_pref(\"mine\", 1);"), &ops);
-    assert!(appended.starts_with("user_pref(\"mine\", 1);\n// BEGIN browserutil\n"));
+    assert!(appended.starts_with("user_pref(\"mine\", 1);\n// BEGIN browser-forge\n"));
 
     let old = format!(
         "before();\n{}after();\n",
@@ -210,8 +212,8 @@ fn user_js_block_and_replacement() {
     );
     let replaced = render_user_js(Some(&old), &ops);
     assert!(
-        replaced.starts_with("before();\n// BEGIN browserutil\n")
-            && replaced.ends_with("// END browserutil\nafter();\n")
+        replaced.starts_with("before();\n// BEGIN browser-forge\n")
+            && replaced.ends_with("// END browser-forge\nafter();\n")
     );
     assert!(!replaced.contains("old.pref") && replaced.contains("a.b"));
     assert_eq!(

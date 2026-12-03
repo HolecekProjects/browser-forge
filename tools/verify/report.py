@@ -2,7 +2,7 @@
 docs/VERIFICATION/index.html from every browser done so far.
 
 Result per feature and browser:
-  ok       every setting browserutil writes is loaded by the browser without error or warning
+  ok       every setting Browser Forge writes is loaded by the browser without error or warning
            (level 1: its policy page / Preferences), plus level-2 evidence where listed
   warn     loaded, but something is not fully right (deprecated policy, part of the feature
            does not exist in this browser)
@@ -242,7 +242,7 @@ def browser_page(browser: str, work: Path) -> dict:
     body = (
         f"<p><a href='index.html'>← all browsers</a></p><h1>{html.escape(browser)}: verification</h1>"
         f"<p class='dim'>{html.escape(meta.get('browser') or '')} · Windows 11 · {when} · throwaway profile, headless, "
-        "every write by browserutil and reverted afterwards (registry compared byte for byte with the backup).</p>"
+        "every write by Browser Forge and reverted afterwards (registry compared byte for byte with the backup).</p>"
         "<p class='dim'>Level 1: the browser's own policy page (value, source, errors) and the profile's Preferences after "
         "the browser ran. Level 2: screenshots of what changed, listed per feature. Method: <a href='index.html#method'>index</a>.</p>"
         f"<div class='sum'>{summary}</div><h2>Features</h2><div class='wrap'><table><tr><th>Feature</th><th>Written</th>"
@@ -276,16 +276,16 @@ def index_page() -> None:
         for b in order
     )
     body = (
-        "<h1>browserutil: verification on a real machine</h1>"
+        "<h1>Browser Forge: verification on a real machine</h1>"
         "<p>Every feature on every browser where the catalog offers it, checked in the browser itself. "
         f"Legend: {' · '.join(ICON[k] + ' ' + LABEL[k] for k in ICON)}. Hover a cell for the reason.</p>"
         "<h2>Summary</h2><table><tr><th>Browser</th><th>Version</th>"
         + "".join(f"<th>{ICON[k]}</th>" for k in ICON) + f"</tr>{sums}</table>"
         f"<h2>All features</h2><div class='wrap'><table><tr><th>Feature</th>{head}</tr>{''.join(rows)}</table></div>"
         "<h2 id='method'>Method</h2><ol>"
-        "<li>The browser is closed. The vendor's policy keys, browserutil's state and the features already applied are backed up.</li>"
+        "<li>The browser is closed. The vendor's policy keys, Browser Forge's state and the features already applied are backed up.</li>"
         "<li>A throwaway profile is created by starting the browser once on it; no real profile is ever opened.</li>"
-        "<li>Every feature is applied with <code>browserutil apply --profile-dir &lt;throwaway&gt;</code>, in two batches "
+        "<li>Every feature is applied with <code>browser-forge apply --profile-dir &lt;throwaway&gt;</code>, in two batches "
         "(features that conflict, or that would hide the others' effect, go in the second).</li>"
         "<li>The browser runs headless (no window takes the focus) on the throwaway profile and is driven through its "
         "debugging protocol: the policy page's own data (value, source, error, deprecated), the profile's Preferences after "

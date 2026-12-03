@@ -1,12 +1,12 @@
 //! `export` and `import` end to end, with a mock registry. Nothing touches the real machine.
 
 use adapters::apply::MockBackend;
-use browserutil_cli::run_with;
+use browser_forge_cli::run_with;
 use detect::testing::FakeSystem;
 use std::io::Cursor;
 
 const EXE: &str = r"C:\Users\tester\AppData\Local\Chromium\Application\chrome.exe";
-const PROFILE: &str = r"C:\Users\tester\browserutil.yaml";
+const PROFILE: &str = r"C:\Users\tester\browser-forge.yaml";
 
 fn machine() -> FakeSystem {
     FakeSystem::windows().file(EXE, "")
@@ -23,7 +23,7 @@ fn cli(
     input: &str,
 ) -> (i32, String, String) {
     let (mut out, mut err) = (Vec::new(), Vec::new());
-    let mut argv = vec!["browserutil"];
+    let mut argv = vec!["browser-forge"];
     argv.extend_from_slice(args);
     let mut stdin = Cursor::new(input.as_bytes().to_vec());
     let code = run_with(argv, sys, backend, &mut stdin, false, &mut out, &mut err);
@@ -59,7 +59,7 @@ fn applied_and_exported() -> (MockBackend, String) {
 #[test]
 fn export_lists_the_applied_features_and_reads_only() {
     let (mut b, yaml) = applied_and_exported();
-    assert!(yaml.starts_with("# browserutil profile"), "{yaml}");
+    assert!(yaml.starts_with("# browser-forge profile"), "{yaml}");
     assert!(yaml.contains("version: 1"), "{yaml}");
     assert!(yaml.contains("chromium:"), "{yaml}");
     assert!(yaml.contains("preset: none"), "{yaml}");
@@ -120,7 +120,7 @@ fn a_profile_cannot_carry_permissions_or_unknown_things() {
         ),
         // Wrong version.
         ("version: 2\nbrowsers: {}\n", "not understood"),
-        ("just text", "not a browserutil profile"),
+        ("just text", "not a browser-forge profile"),
     ];
     for (text, want) in cases {
         let mut b = MockBackend::new();
@@ -138,7 +138,7 @@ fn a_profile_cannot_carry_permissions_or_unknown_things() {
     let mut b = MockBackend::new();
     let (code, _, err) = cli(&["import", PROFILE], &machine(), &mut b, "");
     assert_eq!(code, 1);
-    assert!(err.contains("browserutil.yaml"), "{err}");
+    assert!(err.contains("browser-forge.yaml"), "{err}");
 }
 
 #[test]

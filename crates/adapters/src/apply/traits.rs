@@ -4,7 +4,7 @@ use state::StoredValue;
 use std::io;
 use std::path::Path;
 
-/// A registry value as found on the machine. Types browserutil never writes are `Other`; seeing one
+/// A registry value as found on the machine. Types Browser Forge never writes are `Other`; seeing one
 /// where a write is planned aborts the apply instead of overwriting something unknown.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum RawValue {
@@ -56,7 +56,7 @@ pub trait Registry {
     }
 }
 
-/// Where `state.json` and the backups live (`%LOCALAPPDATA%\browserutil`).
+/// Where `state.json` and the backups live (`%LOCALAPPDATA%\browser-forge`).
 pub trait Storage {
     fn read_state(&self) -> io::Result<Option<String>>;
     fn write_state(&mut self, text: &str) -> io::Result<()>;

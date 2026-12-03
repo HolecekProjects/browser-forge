@@ -17,7 +17,7 @@ pub struct BrowserRow {
     /// `per-user` or `machine-wide`.
     pub scope: &'static str,
     pub running: bool,
-    /// Settings browserutil wrote for this browser and has not reverted.
+    /// Settings Browser Forge wrote for this browser and has not reverted.
     pub applied: usize,
     /// Tested on a real machine (catalog `verified`), or only catalog + adapter.
     pub verified: bool,
@@ -407,7 +407,7 @@ pub fn plan_views(
             let mut warnings = Vec::new();
             for l in lines.iter().filter(|l| l.action == Action::KeepExisting) {
                 warnings.push(format!(
-                    "{} {}: another value is already set ({}); it is kept, browserutil's {} is not written",
+                    "{} {}: another value is already set ({}); it is kept, Browser Forge's {} is not written",
                     l.place, l.name, l.old, l.new
                 ));
             }
@@ -450,7 +450,7 @@ pub fn plan_views(
 
 // ------------------------------------------------------- applied, history, check (stage C)
 
-/// What browserutil applied for one browser, by feature: the revert panel.
+/// What Browser Forge applied for one browser, by feature: the revert panel.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct AppliedBrowser {
     pub browser: String,
@@ -483,7 +483,7 @@ pub fn applied(st: &State) -> Vec<AppliedBrowser> {
     out
 }
 
-/// One line of the history: one setting browserutil wrote, latest first.
+/// One line of the history: one setting Browser Forge wrote, latest first.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct HistoryRow {
     pub time: String,

@@ -7,7 +7,7 @@ use planner::{plan_shortcuts, Action, ParamOverride, ShortcutInput, ShortcutKind
 use std::path::PathBuf;
 
 const EXE: &str = r"C:\Program Files\Ablaze Floorp\floorp.exe";
-const ICON_DEST: &str = r"C:\Users\tester\AppData\Local\browserutil\icons\0123456789abcdef.ico";
+const ICON_DEST: &str = r"C:\Users\tester\AppData\Local\browser-forge\icons\0123456789abcdef.ico";
 
 fn installed(id: &str) -> InstalledBrowser {
     InstalledBrowser {
@@ -55,7 +55,7 @@ fn scan() -> ShortcutScan {
             ),
         ],
         launcher_dir: Some(PathBuf::from(
-            r"C:\Users\tester\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Browserutil",
+            r"C:\Users\tester\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Browser Forge",
         )),
     }
 }
@@ -305,7 +305,7 @@ fn built_in_icons_and_bad_icons_are_reported_not_applied() {
 }
 
 #[test]
-fn gecko_launchers_use_the_profile_name_and_are_created_in_the_browserutil_folder() {
+fn gecko_launchers_use_the_profile_name_and_are_created_in_the_browser_forge_folder() {
     let icon = icon();
     let profiles = [
         profile("abc.default-release", Some("default-release")),
@@ -327,7 +327,7 @@ fn gecko_launchers_use_the_profile_name_and_are_created_in_the_browserutil_folde
         .collect();
     assert_eq!(created.len(), 2);
     let dir = PathBuf::from(
-        r"C:\Users\tester\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Browserutil",
+        r"C:\Users\tester\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Browser Forge",
     );
     for op in &created {
         assert_eq!(op.path.parent().unwrap(), dir);
@@ -355,7 +355,7 @@ fn gecko_launchers_use_the_profile_name_and_are_created_in_the_browserutil_folde
         .path
         .to_string_lossy()
         .replace('\\', "/")
-        .ends_with("Browserutil/Floorp - Work (private).lnk"));
+        .ends_with("Browser Forge/Floorp - Work (private).lnk"));
 }
 
 #[test]
@@ -385,7 +385,7 @@ fn chromium_launchers_use_the_profile_folder_and_keep_the_existing_arguments() {
         .path
         .to_string_lossy()
         .replace('\\', "/")
-        .ends_with("Browserutil/Mail - Profile 1.lnk"));
+        .ends_with("Browser Forge/Mail - Profile 1.lnk"));
 }
 
 #[test]
@@ -393,7 +393,7 @@ fn an_existing_launcher_is_not_created_again_and_no_base_means_no_launchers() {
     let profiles = [profile("abc.default-release", Some("default-release"))];
     let mut s = scan();
     s.files.push(file(
-        r"C:\Users\tester\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Browserutil\Floorp - default-release.lnk",
+        r"C:\Users\tester\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Browser Forge\Floorp - default-release.lnk",
         Place::StartMenu,
         false,
     ));

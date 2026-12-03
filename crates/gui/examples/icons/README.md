@@ -5,7 +5,7 @@ in `docs/screenshots/`. They are not part of the application: the window reads e
 icon from its own executable.
 
 The logos are trademarks of their owners. They are shown only to identify the browsers that
-browserutil works with; no endorsement is implied. The images were taken unchanged (apart from
+Browser Forge works with; no endorsement is implied. The images were taken unchanged (apart from
 scaling to 64 x 64 and removing metadata) from these sources:
 
 | File | Browser | Source | License of the source |

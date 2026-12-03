@@ -1,14 +1,21 @@
 # Changelog
 
+Browser Forge was called browserutil up to 1.0.0.
+
 ## 1.1.0 - 2026-12-03
 
+### Renamed: browserutil is now Browser Forge
+- The name shown everywhere is **Browser Forge**; the programs are `browser-forge.exe`, `browser-forge-gui.exe` and `browser-forge-launcher.exe`, the release zip `browser-forge-X.Y.Z-windows-x64.zip`, the repository `HolecekProjects/browser-forge` (GitHub redirects the old address). Entries below 1.1.0 keep the old name.
+- **What browserutil wrote stays revertable:** the first time Browser Forge runs it copies the state and backups from `%LOCALAPPDATA%\browserutil` to `%LOCALAPPDATA%\browser-forge` (the old folder is kept). `revert` and `check` recognise the old `user.js` and `userChrome.css` markers (`// BEGIN browserutil` ... `// END browserutil`) and the records of the old `state.json`; the next write replaces the old markers with `// BEGIN browser-forge` ... `// END browser-forge`. Profile launchers made before stay in the `Browserutil` Start menu folder and are still found; new ones go to `Browser Forge`.
+- **`install.ps1`** removes the old browserutil installation (its programs in `%LOCALAPPDATA%\Programs\browserutil`, its `browserutil` shortcuts, its PATH entry, which the new folder replaces) and installs Browser Forge.
+
 ### Added
-- **Launcher with automatic updates:** `browserutil-launcher.exe` (no window, the app's icon). It asks GitHub for the latest release (3 s), and when it is newer than the installed one downloads the zip and `SHA256SUMS` of that release (HTTPS, this repository only), checks the SHA-256, unpacks it into a new folder next to the installation and only then switches the files; the previous ones stay as `*.old`. Offline, at the API limit or on any error it changes nothing. Then it starts `browserutil-gui.exe` as administrator and ends; it never starts anything else. Log: `%LOCALAPPDATA%\browserutil\launcher.log`.
+- **Launcher with automatic updates:** `browser-forge-launcher.exe` (no window, the app's icon). It asks GitHub for the latest release (3 s), and when it is newer than the installed one downloads the zip and `SHA256SUMS` of that release (HTTPS, this repository only), checks the SHA-256, unpacks it into a new folder next to the installation and only then switches the files; the previous ones stay as `*.old`. Offline, at the API limit or on any error it changes nothing. Then it starts `browser-forge-gui.exe` as administrator and ends; it never starts anything else. Log: `%LOCALAPPDATA%\browser-forge\launcher.log`.
 - Tests for the update step: version comparison, the checksum, a failed download (the old version stays), a damaged zip or unsafe paths in it (nothing is switched), undoing a half-done switch.
 
 ### Changed
-- **`install.ps1`** installs the launcher too; the **browserutil** shortcuts in the Start menu and (new) on the desktop start it, with its icon. `-NoDesktopShortcut` leaves the desktop one out; `-Uninstall` removes the launcher and the shortcuts that point into the installation.
-- The release zip contains `browserutil-launcher.exe`.
+- **`install.ps1`** installs the launcher too; the **Browser Forge** shortcuts in the Start menu and (new) on the desktop start it, with its icon. `-NoDesktopShortcut` leaves the desktop one out; `-Uninstall` removes the launcher and the shortcuts that point into the installation.
+- The release zip contains `browser-forge-launcher.exe`.
 
 ## 1.0.0 - 2026-12-03
 

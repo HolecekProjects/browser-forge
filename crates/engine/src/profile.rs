@@ -1,4 +1,4 @@
-//! A personal profile as a small YAML file (`browserutil.yaml`), shared by `export` / `import` in
+//! A personal profile as a small YAML file (`browser-forge.yaml`), shared by `export` / `import` in
 //! the CLI and Save / Load in the GUI.
 //!
 //! The file only names what to select, per browser: a preset (default `none`: no preset, only the
@@ -74,7 +74,7 @@ impl Entry {
     }
 }
 
-/// The features browserutil has applied (and not reverted) per browser, as a profile.
+/// The features Browser Forge has applied (and not reverted) per browser, as a profile.
 pub fn from_state(st: &state::State, only: &[String]) -> ProfileDoc {
     let mut per: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     for r in st.records.iter().filter(|r| r.status == Status::Applied) {
@@ -103,7 +103,7 @@ pub fn from_state(st: &state::State, only: &[String]) -> ProfileDoc {
 pub fn to_text(doc: &ProfileDoc) -> Result<String, String> {
     let yaml = serde_yaml::to_string(doc).map_err(|e| e.to_string())?;
     Ok(format!(
-        "# browserutil profile. Use it with: browserutil import browserutil.yaml [--apply]\n\
+        "# browser-forge profile. Use it with: browser-forge import browser-forge.yaml [--apply]\n\
          # It lists the features applied on this machine. Parameters you chose (a name, an icon\n\
          # file, ...) are not recorded: add them as `params: {{ FEATURE.PARAM: value }}`.\n{yaml}"
     ))
@@ -113,7 +113,7 @@ pub fn to_text(doc: &ProfileDoc) -> Result<String, String> {
 /// features, browsers, presets and parameters are errors.
 pub fn parse(cat: &Catalog, text: &str) -> Result<ProfileDoc, String> {
     let doc: ProfileDoc =
-        serde_yaml::from_str(text).map_err(|e| format!("not a browserutil profile: {e}"))?;
+        serde_yaml::from_str(text).map_err(|e| format!("not a browser-forge profile: {e}"))?;
     if doc.version != VERSION {
         return Err(format!(
             "profile version {} is not understood (this build reads version {VERSION})",

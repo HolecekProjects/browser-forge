@@ -2,7 +2,7 @@
 //! machine.
 
 use adapters::apply::{MockBackend, RawValue};
-use browserutil_cli::{run, run_with};
+use browser_forge_cli::{run, run_with};
 use detect::testing::FakeSystem;
 use std::io::Cursor;
 
@@ -23,7 +23,7 @@ fn cli(
     interactive: bool,
 ) -> (i32, String, String) {
     let (mut out, mut err) = (Vec::new(), Vec::new());
-    let mut argv = vec!["browserutil"];
+    let mut argv = vec!["browser-forge"];
     argv.extend_from_slice(args);
     let mut stdin = Cursor::new(input.as_bytes().to_vec());
     let code = run_with(
@@ -147,7 +147,7 @@ fn administrator_rights_are_checked_first() {
 
     // The plain `run` entry point has a backend that can never write.
     let (mut out, mut err) = (Vec::new(), Vec::new());
-    let argv = [&["browserutil"][..], &APPLY[..], &["--yes"]].concat();
+    let argv = [&["browser-forge"][..], &APPLY[..], &["--yes"]].concat();
     assert_eq!(run(argv, &chromium_machine(), &mut out, &mut err), 1);
     assert!(String::from_utf8(err).unwrap().contains("administrator"));
 }
@@ -218,7 +218,7 @@ fn apply_history_revert_round_trip() {
         "{out}"
     );
     assert!(
-        out.contains("Undo:   browserutil revert --browser chromium"),
+        out.contains("Undo:   browser-forge revert --browser chromium"),
         "{out}"
     );
     let written = b.registry.snapshot();
@@ -245,7 +245,7 @@ fn apply_history_revert_round_trip() {
         "{out}"
     );
     assert!(
-        out.contains("removed 1 key(s) created by browserutil"),
+        out.contains("removed 1 key(s) created by Browser Forge"),
         "{out}"
     );
     assert_eq!(
@@ -411,7 +411,7 @@ fn every_writable_browser_goes_through_the_whole_cli() {
             "{id}: {out}"
         );
         assert!(
-            out.contains(&format!("Undo:   browserutil revert --browser {id}")),
+            out.contains(&format!("Undo:   browser-forge revert --browser {id}")),
             "{id}: {out}"
         );
         assert!(
@@ -690,7 +690,7 @@ fn waterfox_apply_history_revert_round_trip() {
     assert!(
         out.contains("This will merge ")
             && out.contains("policies.json")
-            && out.contains("// BEGIN browserutil")
+            && out.contains("// BEGIN browser-forge")
             && out.contains("must be closed while user.js is changed"),
         "{out}"
     );
@@ -699,7 +699,7 @@ fn waterfox_apply_history_revert_round_trip() {
         "{out}"
     );
     assert!(
-        out.contains("Undo:   browserutil revert --browser waterfox"),
+        out.contains("Undo:   browser-forge revert --browser waterfox"),
         "{out}"
     );
     assert_ne!(b.files.snapshot(), original);
@@ -746,7 +746,7 @@ fn waterfox_apply_history_revert_round_trip() {
         false,
     );
     assert_eq!(code, 0, "{err}\n{out}");
-    assert!(out.contains("file(s) created by browserutil"), "{out}");
+    assert!(out.contains("file(s) created by Browser Forge"), "{out}");
     assert_eq!(b.files.snapshot(), original);
 }
 
@@ -835,7 +835,7 @@ fn shortcut_machine() -> (FakeSystem, MockBackend) {
         b.files.seed_bytes(std::path::Path::new(p), &lnk);
     }
     b.files.seed_dir(std::path::Path::new(
-        r"C:\Users\tester\AppData\Local\browserutil",
+        r"C:\Users\tester\AppData\Local\browser-forge",
     ));
     (sys, b)
 }
@@ -895,7 +895,7 @@ fn apply_changes_only_the_shortcuts_and_revert_restores_them() {
     assert!(
         out.contains("This will change or create 2 shortcut(s) for Waterfox")
             && out.contains("Changed 2 shortcut(s) for Waterfox")
-            && out.contains("Undo:   browserutil revert --browser waterfox"),
+            && out.contains("Undo:   browser-forge revert --browser waterfox"),
         "{out}"
     );
     let changed = b.files.snapshot();
@@ -1035,13 +1035,13 @@ fn the_undo_line_reverts_only_what_this_apply_wrote() {
     assert!(
         first
             .lines()
-            .any(|l| l == "Undo:   browserutil revert --browser chromium --feature ai.devtools"),
+            .any(|l| l == "Undo:   browser-forge revert --browser chromium --feature ai.devtools"),
         "{first}"
     );
     let second = apply_one(&sys, &mut b, "look.newtab-background");
     let undo = second
         .lines()
-        .find_map(|l| l.strip_prefix("Undo:   browserutil "))
+        .find_map(|l| l.strip_prefix("Undo:   browser-forge "))
         .expect("an undo line");
     assert_eq!(
         undo,
@@ -1095,7 +1095,7 @@ fn reverting_a_whole_browser_needs_more_than_yes() {
         out.contains("from 2 apply run(s)")
             && out.contains("ai.devtools")
             && out.contains("look.newtab-background")
-            && out.contains("browserutil revert --browser chromium --feature <id>"),
+            && out.contains("browser-forge revert --browser chromium --feature <id>"),
         "the refusal says what would be undone and how to undo less: {out}"
     );
     assert_eq!(b.registry.snapshot(), applied);

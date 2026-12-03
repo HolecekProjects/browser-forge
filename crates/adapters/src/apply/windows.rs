@@ -1,5 +1,5 @@
 //! The real backend: `HKEY_LOCAL_MACHINE` through `winreg`, and files in
-//! `%LOCALAPPDATA%\browserutil`. Built only on Windows; never constructed by tests.
+//! `%LOCALAPPDATA%\browser-forge`. Built only on Windows; never constructed by tests.
 
 use super::time::utc_iso;
 use super::traits::{Backend, Files, KeyContents, RawValue, Registry, Storage};
@@ -181,7 +181,7 @@ impl Files for StdFiles {
 
     fn write_bytes(&mut self, path: &Path, bytes: &[u8]) -> io::Result<()> {
         let mut tmp = path.as_os_str().to_owned();
-        tmp.push(".browserutil.tmp");
+        tmp.push(".browser-forge.tmp");
         let tmp = PathBuf::from(tmp);
         fs::write(&tmp, bytes)?;
         fs::rename(&tmp, path).inspect_err(|_| {
@@ -217,10 +217,13 @@ impl WindowsBackend {
         let base = std::env::var_os("LOCALAPPDATA")
             .filter(|v| !v.is_empty())
             .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "%LOCALAPPDATA% is not set"))?;
+        let base = PathBuf::from(base);
+        // The state of browserutil (before the rename) is copied over once; see `migrate`.
+        super::migrate_legacy_state(&base)?;
         Ok(Self {
             registry: WinRegistry,
             storage: FileStorage {
-                dir: PathBuf::from(base).join("browserutil"),
+                dir: base.join(super::STATE_DIR),
             },
             files: StdFiles,
         })

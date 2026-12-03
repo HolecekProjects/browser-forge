@@ -1,7 +1,7 @@
 // A minimal Chrome DevTools Protocol client (Node 22+, global WebSocket and fetch), for the
 // verification campaign (docs/VERIFICATION). It starts a Chromium browser on a throwaway
 // profile (--user-data-dir), so no real profile is ever opened, runs a list of steps and saves
-// screenshots and JSON. It never writes browser settings itself: browserutil does that.
+// screenshots and JSON. It never writes browser settings itself: Browser Forge does that.
 //
 //   node tools/verify/cdp.mjs <exe> <user-data-dir> <out-dir> <steps.json>
 //

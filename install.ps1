@@ -1,19 +1,19 @@
 <#
 .SYNOPSIS
-  Installs browserutil for the current user: downloads a release, checks its SHA-256, copies it.
+  Installs Browser Forge for the current user: downloads a release, checks its SHA-256, copies it.
 
 .DESCRIPTION
   No administrator rights needed. Steps:
     1. get the release zip and its SHA256SUMS (from GitHub Releases, or from -ZipPath / -SumsPath),
     2. refuse to go on unless the zip's SHA-256 is the one listed in SHA256SUMS,
     3. unpack it into a temporary folder and check that the executable runs,
-    4. copy browserutil.exe, the window browserutil-gui.exe and the launcher browserutil-launcher.exe
-       to -InstallDir (existing ones are kept as .old), and add a "browserutil" shortcut to the Start
+    4. copy browser-forge.exe, the window browser-forge-gui.exe and the launcher browser-forge-launcher.exe
+       to -InstallDir (existing ones are kept as .old), and add a "Browser Forge" shortcut to the Start
        menu and the desktop (not with -NoStartMenu / -NoDesktopShortcut).
-  The shortcuts start the launcher: it updates browserutil from GitHub Releases when a newer
+  The shortcuts start the launcher: it updates Browser Forge from GitHub Releases when a newer
   release exists (checking its SHA-256 the same way), then opens the window as administrator.
   The user PATH is changed only with -AddToPath. Nothing else on the machine is touched; the
-  settings browserutil writes later are recorded in %LOCALAPPDATA%\browserutil and can be reverted.
+  settings Browser Forge writes later are recorded in %LOCALAPPDATA%\browser-forge and can be reverted.
 
   The checksum file comes from the same place as the zip, so it protects against a damaged or
   mismatched download, not against someone who controls the release. To be sure, compare the SHA-256
@@ -22,9 +22,9 @@
 .PARAMETER Version
   Release to install, like 0.1.0. Default: the latest release.
 .PARAMETER Repo
-  GitHub repository (owner/name). Default: HolecekProjects/browserutil.
+  GitHub repository (owner/name). Default: HolecekProjects/browser-forge.
 .PARAMETER InstallDir
-  Default: %LOCALAPPDATA%\Programs\browserutil.
+  Default: %LOCALAPPDATA%\Programs\browser-forge.
 .PARAMETER ZipPath
   Use this zip instead of downloading (together with -SumsPath).
 .PARAMETER SumsPath
@@ -40,18 +40,18 @@
 .PARAMETER Uninstall
   Remove the programs (and their .old copies) from -InstallDir, the shortcuts that point there,
   and the folder's entry in the user PATH.
-  The state and backups in %LOCALAPPDATA%\browserutil stay: revert your changes first.
+  The state and backups in %LOCALAPPDATA%\browser-forge stay: revert your changes first.
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File install.ps1 -AddToPath
 .EXAMPLE
-  powershell -File install.ps1 -ZipPath .\browserutil-0.1.0-windows-x64.zip -SumsPath .\SHA256SUMS
+  powershell -File install.ps1 -ZipPath .\browser-forge-0.1.0-windows-x64.zip -SumsPath .\SHA256SUMS
 #>
 [CmdletBinding()]
 param(
     [string]$Version,
-    [string]$Repo = 'HolecekProjects/browserutil',
-    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\browserutil'),
+    [string]$Repo = 'HolecekProjects/browser-forge',
+    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\browser-forge'),
     [string]$ZipPath,
     [string]$SumsPath,
     [switch]$AddToPath,
@@ -87,9 +87,46 @@ function Set-UserPathEntries([string[]]$entries) {
     finally { $k.Close() }
 }
 
-$StartMenuLink = Join-Path ([Environment]::GetFolderPath('Programs')) 'browserutil.lnk'
-$DesktopLink = Join-Path ([Environment]::GetFolderPath('Desktop')) 'browserutil.lnk'
-$Programs = 'browserutil.exe', 'browserutil-gui.exe', 'browserutil-launcher.exe'
+$StartMenuLink = Join-Path ([Environment]::GetFolderPath('Programs')) 'Browser Forge.lnk'
+$DesktopLink = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Browser Forge.lnk'
+
+# Before the rename (1.0.0 and older) the app was browserutil, installed here.
+$LegacyDir = Join-Path $env:LOCALAPPDATA 'Programs\browserutil'
+
+# Removes the old browserutil installation: its programs, its shortcuts and its PATH entry. Its
+# state and backups in %LOCALAPPDATA%\browserutil stay: Browser Forge copies them to
+# %LOCALAPPDATA%\browser-forge the first time it runs and can still revert what browserutil wrote.
+function Remove-LegacyInstall {
+    if (Test-SamePath $LegacyDir $InstallDir) { return }
+    foreach ($name in 'browserutil.exe', 'browserutil-gui.exe') {
+        foreach ($f in (Join-Path $LegacyDir $name), (Join-Path $LegacyDir "$name.old")) {
+            if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force; Write-Host "Removed the old $f" }
+        }
+    }
+    if ((Test-Path -LiteralPath $LegacyDir) -and -not (Get-ChildItem -LiteralPath $LegacyDir -Force)) {
+        Remove-Item -LiteralPath $LegacyDir -Force
+    }
+    # The old shortcuts: those named browserutil that start something of browserutil.
+    $shell = New-Object -ComObject WScript.Shell
+    foreach ($folder in [Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('Desktop')) {
+        $l = Join-Path $folder 'browserutil.lnk'
+        if (-not (Test-Path -LiteralPath $l)) { continue }
+        $s = $shell.CreateShortcut($l)
+        if ("$($s.TargetPath) $($s.Arguments)" -match '\\browserutil(\\|-gui\.exe|\.exe)') {
+            Remove-Item -LiteralPath $l -Force
+            Write-Host "Removed the old shortcut $l"
+        }
+    }
+    # The old PATH entry; the new folder takes its place.
+    $entries = @(Get-UserPathEntries)
+    if ($entries | Where-Object { Test-SamePath $_ $LegacyDir }) {
+        $kept = @($entries | Where-Object { -not (Test-SamePath $_ $LegacyDir) })
+        if (-not ($kept | Where-Object { Test-SamePath $_ $InstallDir })) { $kept += $InstallDir }
+        Set-UserPathEntries $kept
+        Write-Host "Replaced the old folder $LegacyDir with $InstallDir in the user PATH."
+    }
+}
+$Programs = 'browser-forge.exe', 'browser-forge-gui.exe', 'browser-forge-launcher.exe'
 
 # A shortcut that starts $target, with that program's own icon (the app icon).
 function Set-Shortcut([string]$path, [string]$target) {
@@ -99,7 +136,7 @@ function Set-Shortcut([string]$path, [string]$target) {
     $link.Arguments = ''
     $link.WorkingDirectory = Split-Path -Parent $target
     $link.IconLocation = "$target,0"
-    $link.Description = 'browserutil: browser settings'
+    $link.Description = 'Browser Forge: browser settings'
     $link.Save()
 }
 
@@ -130,13 +167,13 @@ if ($Uninstall) {
         Set-UserPathEntries $kept
         Write-Host 'Removed the folder from the user PATH.'
     }
-    Write-Host 'Done. The state and backups in %LOCALAPPDATA%\browserutil were left alone.'
+    Write-Host 'Done. The state and backups in %LOCALAPPDATA%\browser-forge were left alone.'
     return
 }
 
 if ([bool]$ZipPath -ne [bool]$SumsPath) { throw 'Give both -ZipPath and -SumsPath, or neither.' }
 
-$work = Join-Path ([IO.Path]::GetTempPath()) ('browserutil-install-' + [guid]::NewGuid().ToString('N'))
+$work = Join-Path ([IO.Path]::GetTempPath()) ('browser-forge-install-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work | Out-Null
 try {
     if ($ZipPath) {
@@ -146,17 +183,17 @@ try {
     else {
         if (-not $Version) {
             Write-Host "Looking up the latest release of $Repo ..."
-            $latest = Invoke-RestMethod -UseBasicParsing -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ 'User-Agent' = 'browserutil-install' }
+            $latest = Invoke-RestMethod -UseBasicParsing -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ 'User-Agent' = 'browser-forge-install' }
             $Version = ([string]$latest.tag_name).TrimStart('v')
         }
         if ($Version -notmatch '^\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?$') { throw "'$Version' is not a version number like 0.1.0" }
-        $zipName = "browserutil-$Version-windows-x64.zip"
+        $zipName = "browser-forge-$Version-windows-x64.zip"
         $base = "https://github.com/$Repo/releases/download/v$Version"
         $zip = Join-Path $work $zipName
         $sums = Join-Path $work 'SHA256SUMS'
         Write-Host "Downloading $zipName ..."
-        Invoke-WebRequest -UseBasicParsing -Uri "$base/$zipName" -OutFile $zip -Headers @{ 'User-Agent' = 'browserutil-install' }
-        Invoke-WebRequest -UseBasicParsing -Uri "$base/SHA256SUMS" -OutFile $sums -Headers @{ 'User-Agent' = 'browserutil-install' }
+        Invoke-WebRequest -UseBasicParsing -Uri "$base/$zipName" -OutFile $zip -Headers @{ 'User-Agent' = 'browser-forge-install' }
+        Invoke-WebRequest -UseBasicParsing -Uri "$base/SHA256SUMS" -OutFile $sums -Headers @{ 'User-Agent' = 'browser-forge-install' }
     }
 
     # 2. The checksum: the line of SHA256SUMS that names this zip must match its real SHA-256.
@@ -179,14 +216,14 @@ try {
     # 3. Unpack somewhere private and check that it runs.
     $unpacked = Join-Path $work 'unpacked'
     Expand-Archive -LiteralPath $zip -DestinationPath $unpacked
-    $exe = Join-Path $unpacked 'browserutil.exe'
-    if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'The zip has no browserutil.exe. Nothing was installed.' }
+    $exe = Join-Path $unpacked 'browser-forge.exe'
+    if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'The zip has no browser-forge.exe. Nothing was installed.' }
     $says = (& $exe --version) -join ' '
-    if ($LASTEXITCODE -ne 0 -or $says -notmatch 'browserutil') { throw "The executable does not run as expected ('$says'). Nothing was installed." }
+    if ($LASTEXITCODE -ne 0 -or $says -notmatch 'browser-forge') { throw "The executable does not run as expected ('$says'). Nothing was installed." }
 
     # 4. Install.
     New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
-    $target = Join-Path $InstallDir 'browserutil.exe'
+    $target = Join-Path $InstallDir 'browser-forge.exe'
     if (Test-Path -LiteralPath $target) {
         Copy-Item -LiteralPath $target -Destination ($target + '.old') -Force
     }
@@ -194,9 +231,9 @@ try {
     Write-Host "Installed $says to $target"
 
     # The window, when the release has it (0.2.0 and later).
-    $gui = Join-Path $unpacked 'browserutil-gui.exe'
+    $gui = Join-Path $unpacked 'browser-forge-gui.exe'
     if (Test-Path -LiteralPath $gui -PathType Leaf) {
-        $guiTarget = Join-Path $InstallDir 'browserutil-gui.exe'
+        $guiTarget = Join-Path $InstallDir 'browser-forge-gui.exe'
         if (Test-Path -LiteralPath $guiTarget) {
             Copy-Item -LiteralPath $guiTarget -Destination ($guiTarget + '.old') -Force
         }
@@ -206,10 +243,10 @@ try {
 
     # The launcher, when the release has it (1.1.0 and later). The shortcuts start it; with an
     # older release they start the window directly.
-    $launcher = Join-Path $unpacked 'browserutil-launcher.exe'
+    $launcher = Join-Path $unpacked 'browser-forge-launcher.exe'
     $start = $null
     if (Test-Path -LiteralPath $launcher -PathType Leaf) {
-        $launcherTarget = Join-Path $InstallDir 'browserutil-launcher.exe'
+        $launcherTarget = Join-Path $InstallDir 'browser-forge-launcher.exe'
         if (Test-Path -LiteralPath $launcherTarget) {
             Copy-Item -LiteralPath $launcherTarget -Destination ($launcherTarget + '.old') -Force
         }
@@ -218,7 +255,7 @@ try {
         $start = $launcherTarget
     }
     elseif (Test-Path -LiteralPath $gui -PathType Leaf) {
-        $start = Join-Path $InstallDir 'browserutil-gui.exe'
+        $start = Join-Path $InstallDir 'browser-forge-gui.exe'
     }
     if ($start) {
         if (-not $NoStartMenu) {
@@ -230,6 +267,8 @@ try {
             Write-Host "Added the desktop shortcut $DesktopLink -> $start"
         }
     }
+
+    Remove-LegacyInstall
 
     if ($AddToPath) {
         $entries = @(Get-UserPathEntries)

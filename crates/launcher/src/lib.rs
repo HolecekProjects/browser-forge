@@ -1,4 +1,4 @@
-//! The update step of `browserutil-launcher.exe`: asks GitHub for the latest release, and when it
+//! The update step of `browser-forge-launcher.exe`: asks GitHub for the latest release, and when it
 //! is newer than the installed one, downloads it, checks its SHA-256 against the release's
 //! `SHA256SUMS`, unpacks it into a new folder next to the installation and only then switches the
 //! files over. The previous files stay as `<name>.old` (the same backup `install.ps1` keeps).
@@ -19,15 +19,15 @@ use sha2::{Digest, Sha256};
 
 /// The GitHub API address of the latest release.
 pub const LATEST_API: &str =
-    "https://api.github.com/repos/HolecekProjects/browserutil/releases/latest";
+    "https://api.github.com/repos/HolecekProjects/browser-forge/releases/latest";
 /// Every download address starts with this: nothing else is ever downloaded.
 pub const DOWNLOAD_PREFIX: &str =
-    "https://github.com/HolecekProjects/browserutil/releases/download/";
+    "https://github.com/HolecekProjects/browser-forge/releases/download/";
 
 /// The window: the only program the launcher starts.
-pub const GUI_EXE: &str = "browserutil-gui.exe";
+pub const GUI_EXE: &str = "browser-forge-gui.exe";
 /// Files a release zip must contain for the launcher to switch to it.
-pub const REQUIRED: [&str; 3] = ["browserutil.exe", GUI_EXE, "browserutil-launcher.exe"];
+pub const REQUIRED: [&str; 3] = ["browser-forge.exe", GUI_EXE, "browser-forge-launcher.exe"];
 
 /// The largest zip the launcher downloads (a release is about 10 MB).
 const MAX_ZIP: u64 = 200 * 1024 * 1024;
@@ -74,7 +74,7 @@ pub fn is_newer(latest: Version, installed: Version) -> bool {
 
 /// The zip name and the addresses of the zip and `SHA256SUMS` of a release.
 pub fn release_files(v: Version) -> (String, String, String) {
-    let zip = format!("browserutil-{v}-windows-x64.zip");
+    let zip = format!("browser-forge-{v}-windows-x64.zip");
     let base = format!("{DOWNLOAD_PREFIX}v{v}/");
     let zip_url = format!("{base}{zip}");
     (zip, zip_url, format!("{base}SHA256SUMS"))
@@ -141,7 +141,7 @@ impl GitHub {
         let agent = |secs: u64| -> ureq::Agent {
             ureq::Agent::config_builder()
                 .https_only(true)
-                .user_agent("browserutil-launcher")
+                .user_agent("browser-forge-launcher")
                 .timeout_global(Some(Duration::from_secs(secs)))
                 .build()
                 .into()

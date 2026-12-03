@@ -1,7 +1,7 @@
 //! `check` end to end: exit code and report, with a fake machine and a mock state file.
 
 use adapters::apply::{MockBackend, Storage};
-use browserutil_cli::run_with;
+use browser_forge_cli::run_with;
 use detect::testing::FakeSystem;
 use detect::Hive;
 use state::{Record, State, Status, StoredValue};
@@ -42,7 +42,7 @@ fn check(args: &[&str], sys: &FakeSystem) -> (i32, String) {
     let mut b = backend();
     let writes_before = b.events().len();
     let (mut out, mut err) = (Vec::new(), Vec::new());
-    let mut argv = vec!["browserutil", "check"];
+    let mut argv = vec!["browser-forge", "check"];
     argv.extend_from_slice(args);
     let mut stdin = Cursor::new(Vec::new());
     let code = run_with(argv, sys, &mut b, &mut stdin, false, &mut out, &mut err);
@@ -104,7 +104,7 @@ fn an_empty_state_has_nothing_to_check() {
     let (mut out, mut err) = (Vec::new(), Vec::new());
     let mut stdin = Cursor::new(Vec::new());
     let code = run_with(
-        ["browserutil", "check"],
+        ["browser-forge", "check"],
         &FakeSystem::windows(),
         &mut b,
         &mut stdin,
@@ -142,7 +142,7 @@ fn a_reverted_policy_that_came_back_is_drift() {
         let (mut out, mut err) = (Vec::new(), Vec::new());
         let mut stdin = Cursor::new(Vec::new());
         let code = run_with(
-            vec!["browserutil", "check"],
+            vec!["browser-forge", "check"],
             sys,
             b,
             &mut stdin,

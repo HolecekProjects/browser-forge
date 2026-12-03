@@ -1,4 +1,4 @@
-//! Drift check: does everything browserutil applied (and has not reverted) still look as written,
+//! Drift check: does everything Browser Forge applied (and has not reverted) still look as written,
 //! and has anything it reverted come back?
 //!
 //! Read-only: it compares each active record of the state with the machine, through the
@@ -27,7 +27,7 @@ pub enum Drift {
     Missing,
     /// Could not be read or understood, so nothing can be said.
     Unreadable,
-    /// Reverted, but browserutil's value is there again (a browser update that kept a copy of the
+    /// Reverted, but Browser Forge's value is there again (a browser update that kept a copy of the
     /// install directory, a restore from a backup). Not covered by `apply`'s state any more.
     CameBack,
 }
@@ -41,7 +41,7 @@ pub struct Finding {
     pub drift: Drift,
     pub expected: String,
     pub found: String,
-    /// When browserutil applied it.
+    /// When Browser Forge applied it.
     pub applied_at: String,
 }
 
@@ -136,7 +136,7 @@ fn shortcut_record(r: &Record, sys: &dyn System, after: &serde_json::Value) -> V
 const USER_CHROME_BLOCK: &str = "userChrome.css block";
 
 fn user_chrome_record(r: &Record, sys: &dyn System, after: &serde_json::Value) -> Verdict {
-    let what = format!("{} (BrowserUtil block)", r.key);
+    let what = format!("{} (Browser Forge block)", r.key);
     let block = after.get("block").and_then(|v| v.as_str()).unwrap_or("");
     let expected = format!("{} line(s) between the markers", block.lines().count());
     match sys.read_to_string(Path::new(&r.key)) {
@@ -147,7 +147,9 @@ fn user_chrome_record(r: &Record, sys: &dyn System, after: &serde_json::Value) -
             "userChrome.css is gone".into(),
         ),
         Ok(text) => match crate::current_css_block(&text) {
-            Some(b) if b == block => (Drift::Intact, what, expected, "as written".into()),
+            Some(b) if crate::same_block(Some(b), Some(block)) => {
+                (Drift::Intact, what, expected, "as written".into())
+            }
             Some(b) => (
                 Drift::Changed,
                 what,
@@ -160,13 +162,15 @@ fn user_chrome_record(r: &Record, sys: &dyn System, after: &serde_json::Value) -
 }
 
 fn user_js_record(r: &Record, sys: &dyn System, after: &serde_json::Value) -> Verdict {
-    let what = format!("{} (BrowserUtil block)", r.key);
+    let what = format!("{} (Browser Forge block)", r.key);
     let block = after.get("block").and_then(|v| v.as_str()).unwrap_or("");
     let expected = format!("{} line(s) between the markers", block.lines().count());
     match sys.read_to_string(Path::new(&r.key)) {
         Err(_) => (Drift::Missing, what, expected, "user.js is gone".into()),
         Ok(text) => match current_block(&text) {
-            Some(b) if b == block => (Drift::Intact, what, expected, "as written".into()),
+            Some(b) if crate::same_block(Some(b), Some(block)) => {
+                (Drift::Intact, what, expected, "as written".into())
+            }
             Some(b) => (
                 Drift::Changed,
                 what,
@@ -244,7 +248,7 @@ fn file_record(r: &Record, sys: &dyn System) -> Verdict {
 }
 
 /// One finding per active (applied, not reverted) record, in state order; then one per reverted
-/// setting whose browserutil value is back (see [`Drift::CameBack`]).
+/// setting whose Browser Forge value is back (see [`Drift::CameBack`]).
 pub fn check(st: &State, sys: &dyn System) -> Vec<Finding> {
     let verdict = |r: &Record| {
         if r.is_file() {
@@ -302,7 +306,7 @@ pub fn check(st: &State, sys: &dyn System) -> Vec<Finding> {
                     r.reverted_at.as_deref().unwrap_or("earlier")
                 ),
                 found: format!(
-                    "browserutil's value again: {found} (a browser update or restore may have put it back)"
+                    "Browser Forge's value again: {found} (a browser update or restore may have put it back)"
                 ),
                 applied_at: r.time.clone(),
             });

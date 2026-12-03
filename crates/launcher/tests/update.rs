@@ -57,10 +57,10 @@ fn zip_of(files: &[(&str, &[u8])]) -> Vec<u8> {
 
 fn release_zip(tag: &str) -> Vec<u8> {
     zip_of(&[
-        ("browserutil.exe", format!("cli {tag}").as_bytes()),
-        ("browserutil-gui.exe", format!("gui {tag}").as_bytes()),
+        ("browser-forge.exe", format!("cli {tag}").as_bytes()),
+        ("browser-forge-gui.exe", format!("gui {tag}").as_bytes()),
         (
-            "browserutil-launcher.exe",
+            "browser-forge-launcher.exe",
             format!("launcher {tag}").as_bytes(),
         ),
         ("README.md", b"readme"),
@@ -72,9 +72,9 @@ fn sums_for(v: Version, zip: &[u8]) -> String {
     format!("{}  {name}\n", sha256_hex(zip))
 }
 
-/// An installation of 1.0.0 in `<tmp>/browserutil`.
+/// An installation of 1.0.0 in `<tmp>/browser-forge`.
 fn installed(tmp: &Path) -> PathBuf {
-    let dir = tmp.join("browserutil");
+    let dir = tmp.join("browser-forge");
     fs::create_dir_all(&dir).unwrap();
     for n in REQUIRED {
         fs::write(dir.join(n), format!("{n} 1.0.0")).unwrap();
@@ -104,7 +104,7 @@ fn only_install_dir(tmp: &Path) {
         .unwrap()
         .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
         .collect();
-    assert_eq!(names, vec!["browserutil".to_string()]);
+    assert_eq!(names, vec!["browser-forge".to_string()]);
 }
 
 const V100: Version = Version(1, 0, 0);
@@ -168,12 +168,12 @@ fn newer_release_is_installed_and_old_files_kept() {
     let src = Fake::release(V110, zip.clone(), sums_for(V110, &zip));
     assert_eq!(update(&src, &dir, V100), Outcome::Updated(V110));
     assert_eq!(
-        fs::read_to_string(dir.join("browserutil-gui.exe")).unwrap(),
+        fs::read_to_string(dir.join("browser-forge-gui.exe")).unwrap(),
         "gui 1.1.0"
     );
     assert_eq!(
-        fs::read_to_string(dir.join("browserutil-gui.exe.old")).unwrap(),
-        "browserutil-gui.exe 1.0.0"
+        fs::read_to_string(dir.join("browser-forge-gui.exe.old")).unwrap(),
+        "browser-forge-gui.exe 1.0.0"
     );
     assert!(dir.join("README.md").is_file());
     only_install_dir(tmp.path());
@@ -263,8 +263,8 @@ fn zip_without_the_window_switches_nothing() {
     let dir = installed(tmp.path());
     let before = snapshot(&dir);
     let zip = zip_of(&[
-        ("browserutil.exe", b"cli"),
-        ("browserutil-launcher.exe", b"l"),
+        ("browser-forge.exe", b"cli"),
+        ("browser-forge-launcher.exe", b"l"),
     ]);
     let src = Fake::release(V110, zip.clone(), sums_for(V110, &zip));
     let out = update(&src, &dir, V100);
@@ -278,14 +278,14 @@ fn zip_without_the_window_switches_nothing() {
 
 #[test]
 fn zip_with_paths_outside_is_refused() {
-    for evil in ["../evil.exe", "sub/browserutil-gui.exe", "C:/evil.exe"] {
+    for evil in ["../evil.exe", "sub/browser-forge-gui.exe", "C:/evil.exe"] {
         let tmp = tempfile::tempdir().unwrap();
         let dir = installed(tmp.path());
         let before = snapshot(&dir);
         let files: Vec<(&str, &[u8])> = vec![
-            ("browserutil.exe", b"cli"),
-            ("browserutil-gui.exe", b"gui"),
-            ("browserutil-launcher.exe", b"l"),
+            ("browser-forge.exe", b"cli"),
+            ("browser-forge-gui.exe", b"gui"),
+            ("browser-forge-launcher.exe", b"l"),
             (evil, b"evil"),
         ];
         let zip = zip_of(&files);
@@ -304,10 +304,10 @@ fn switch_undoes_everything_when_a_step_fails() {
     let before = snapshot(&dir);
     let stage = tmp.path().join("stage");
     fs::create_dir_all(&stage).unwrap();
-    fs::write(stage.join("browserutil.exe"), "new").unwrap();
-    fs::write(stage.join("browserutil-gui.exe"), "new").unwrap();
+    fs::write(stage.join("browser-forge.exe"), "new").unwrap();
+    fs::write(stage.join("browser-forge-gui.exe"), "new").unwrap();
     // The third file is not in the stage: its move fails after two files were switched.
-    let names: Vec<String> = ["browserutil.exe", "browserutil-gui.exe", "missing.exe"]
+    let names: Vec<String> = ["browser-forge.exe", "browser-forge-gui.exe", "missing.exe"]
         .iter()
         .map(|s| s.to_string())
         .collect();
@@ -317,28 +317,28 @@ fn switch_undoes_everything_when_a_step_fails() {
 
 #[test]
 fn staging_folder_is_next_to_the_installation() {
-    let dir = Path::new("C:/Users/u/AppData/Local/Programs/browserutil");
+    let dir = Path::new("C:/Users/u/AppData/Local/Programs/browser-forge");
     assert_eq!(
         staging_dir(dir, V110).unwrap(),
-        Path::new("C:/Users/u/AppData/Local/Programs/browserutil.update-1.1.0")
+        Path::new("C:/Users/u/AppData/Local/Programs/browser-forge.update-1.1.0")
     );
 }
 
 #[test]
 fn download_addresses_are_this_repository_over_https() {
     let (zip, zip_url, sums_url) = release_files(V110);
-    assert_eq!(zip, "browserutil-1.1.0-windows-x64.zip");
+    assert_eq!(zip, "browser-forge-1.1.0-windows-x64.zip");
     assert_eq!(
         zip_url,
-        "https://github.com/HolecekProjects/browserutil/releases/download/v1.1.0/browserutil-1.1.0-windows-x64.zip"
+        "https://github.com/HolecekProjects/browser-forge/releases/download/v1.1.0/browser-forge-1.1.0-windows-x64.zip"
     );
     assert_eq!(
         sums_url,
-        "https://github.com/HolecekProjects/browserutil/releases/download/v1.1.0/SHA256SUMS"
+        "https://github.com/HolecekProjects/browser-forge/releases/download/v1.1.0/SHA256SUMS"
     );
     // Any other address is refused before a connection is made.
     assert!(GitHub::new()
-        .download("https://example.com/browserutil.zip")
+        .download("https://example.com/browser-forge.zip")
         .unwrap_err()
         .contains("refusing"));
 }
@@ -350,7 +350,7 @@ fn log_time_stamp() {
     assert_eq!(timestamp(951_782_400), "2000-02-29 00:00:00");
 }
 
-/// Against the real GitHub (run by hand: `cargo test -p browserutil-launcher -- --ignored`):
+/// Against the real GitHub (run by hand: `cargo test -p browser-forge-launcher -- --ignored`):
 /// downloads release 1.0.0, checks its SHA-256 and unpacks it. 1.0.0 predates the launcher, so
 /// the switch is refused and nothing changes; everything up to that point ran for real.
 #[test]
@@ -371,7 +371,7 @@ fn real_release_is_downloaded_and_checked() {
     let before = snapshot(&dir);
     let out = update(&Pinned(GitHub::new()), &dir, Version(0, 9, 0));
     assert!(
-        matches!(out, Outcome::Failed(V100, ref e) if e.contains("no browserutil-launcher.exe")),
+        matches!(out, Outcome::Failed(V100, ref e) if e.contains("no browser-forge-launcher.exe")),
         "{out:?}"
     );
     assert_eq!(snapshot(&dir), before);

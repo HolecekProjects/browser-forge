@@ -121,6 +121,7 @@ dependencies = [
  "serde_json",
  "shortcut",
  "state",
+ "tempfile",
  "thiserror 2.0.21",
  "winreg",
 ]
@@ -504,7 +505,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "browserutil-cli"
+name = "browser-forge-cli"
 version = "1.1.0"
 dependencies = [
  "adapters",
@@ -521,7 +522,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "browserutil-gui"
+name = "browser-forge-gui"
 version = "1.1.0"
 dependencies = [
  "adapters",
@@ -537,7 +538,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "browserutil-launcher"
+name = "browser-forge-launcher"
 version = "1.1.0"
 dependencies = [
  "runas",

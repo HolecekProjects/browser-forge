@@ -1,7 +1,7 @@
 //! Renders the window from fixed sample data (no detection, nothing read from the machine) for
 //! the screenshots in `docs/screenshots/`. A developer tool, not part of the app:
 //!
-//!     cargo run -p browserutil-gui --example screenshot -- docs/screenshots/main-dark.png en dark
+//!     cargo run -p browser-forge-gui --example screenshot -- docs/screenshots/main-dark.png en dark
 //!
 //! Arguments: output file, `en` or `cs`, `dark` or `light`, then optional words: a view
 //! (`preview`, `ask`, `revert`, `history`, `check`), `small` for the smallest window, `tall`
@@ -16,9 +16,9 @@
 //! run. Brave (selected) and Edge have features applied (state.json). The browser logos come from
 //! `examples/icons/` (see `examples/icons/README.md`), never from the machine.
 
-use browserutil_gui::app::App;
-use browserutil_gui::i18n::Lang;
-use browserutil_gui::vm::{self, BrowserRow};
+use browser_forge_gui::app::App;
+use browser_forge_gui::i18n::Lang;
+use browser_forge_gui::vm::{self, BrowserRow};
 use eframe::egui;
 
 const BRAVE_KEY: &str = r"HKLM\SOFTWARE\Policies\BraveSoftware\Brave";
@@ -52,7 +52,7 @@ const BROWSERS: &[(&str, &str, &str, bool, bool, usize)] = &[
     ("floorp", "Floorp", "12.21.2", true, false, 0),
 ];
 
-/// Settings browserutil wrote: browser, feature, registry value, value written, applied.
+/// Settings Browser Forge wrote: browser, feature, registry value, value written, applied.
 const RECORDS: &[(&str, &str, &str, u32, bool)] = &[
     ("brave", "ai.assistant", "BraveAIChatEnabled", 0, true),
     ("brave", "promo.rewards", "BraveRewardsDisabled", 1, true),
@@ -280,11 +280,11 @@ fn brave_features(cat: &catalog::Catalog) -> Vec<vm::CategoryRows> {
     vm::feature_rows_with(cat, &mine, &vm::shortcut_features(cat, "brave"))
 }
 
-/// The window icon, from `assets/browserutil.ico` (the picture of the app's own icon).
+/// The window icon, from `assets/browser-forge.ico` (the picture of the app's own icon).
 fn app_icon() -> egui::IconData {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("assets")
-        .join("browserutil.ico");
+        .join("browser-forge.ico");
     let img = image::open(path).expect("app icon").to_rgba8();
     egui::IconData {
         width: img.width(),
@@ -375,7 +375,7 @@ fn main() -> eframe::Result {
     if let Some(q) = args.iter().find_map(|a| a.strip_prefix("search=")) {
         app.set_search(q);
     }
-    app.set_profile_path("browserutil.yaml");
+    app.set_profile_path("browser-forge.yaml");
     // `small` renders the smallest window size the app allows.
     let tall = has("tall");
     let size = if has("small") {
@@ -388,13 +388,13 @@ fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size(size)
-            .with_title(browserutil_gui::app::window_title(lang))
+            .with_title(browser_forge_gui::app::window_title(lang))
             .with_icon(app_icon()),
         ..Default::default()
     };
     let hold = has("hold");
     eframe::run_native(
-        "browserutil-screenshot",
+        "browser-forge-screenshot",
         options,
         Box::new(move |cc| {
             app.set_dark(&cc.egui_ctx, dark);

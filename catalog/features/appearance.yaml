@@ -319,7 +319,7 @@ features:
         prefs:
           browser.tabs.inTitlebar: 0
     notes:
-      - "Chrome's SystemTitleBarEnabled (true) exists on Linux only, so it is not planned (browserutil plans Windows only); inventory.py check rejects policies that do not exist on Windows."
+      - "Chrome's SystemTitleBarEnabled (true) exists on Linux only, so it is not planned (browser-forge plans Windows only); inventory.py check rejects policies that do not exist on Windows."
 
   - id: look.tab-previews
     title: Tab hover previews

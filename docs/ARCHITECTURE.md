@@ -1,6 +1,6 @@
 # Architecture
 
-BrowserUtil configures existing browsers through the mechanisms their vendors already support (enterprise policies, `user.js` prefs, macOS defaults). It never patches binaries, never forks a browser and never disables updates.
+Browser Forge configures existing browsers through the mechanisms their vendors already support (enterprise policies, `user.js` prefs, macOS defaults). It never patches binaries, never forks a browser and never disables updates.
 
 ## Goals
 
@@ -142,7 +142,7 @@ Each adapter knows how to read current state, write a `ChangeSet`, and restore a
 | OS | Where | Notes |
 |---|---|---|
 | Windows | `HKLM\SOFTWARE\Policies\<vendor>` (machine) or `HKCU\...` (user, no admin) | Values: DWORD for bool/int, REG_SZ for strings, sub-keys `1,2,3…` for lists, JSON string for dict policies. `...\Recommended` sub-key for recommended level |
-| Linux | `/etc/opt/<browser>/policies/managed/browserutil.json` and `.../recommended/` | Own file name so we never touch other admins' files. Needs root |
+| Linux | `/etc/opt/<browser>/policies/managed/browser-forge.json` and `.../recommended/` | Own file name so we never touch other admins' files. Needs root |
 | macOS | `.mobileconfig` profile per bundle id | macOS no longer allows silent profile install → open System Settings and guide the user |
 
 Recommended vs. mandatory: the policy templates (Chrome `policy_templates.zip`, Edge, Brave) say per policy whether the recommended level is supported. That metadata is generated into the catalog build (see *Catalog maintenance*).
@@ -163,9 +163,9 @@ Two layers:
 2. **`user.js`** in each selected profile, inside a marked block:
 
 ```js
-// BEGIN browserutil
+// BEGIN browser-forge
 user_pref("toolkit.telemetry.enabled", false);
-// END browserutil
+// END browser-forge
 ```
 
 Important for revert: removing a line from `user.js` does **not** reset the pref – Firefox already copied it to `prefs.js`. Revert therefore writes the original value back (or removes the line from `prefs.js` while Firefox is closed). The original values are read from `prefs.js` before the first apply.
@@ -181,9 +181,9 @@ LibreWolf: prefs go to `librewolf.overrides.cfg` (same marker approach).
 
 **Writing (Waterfox, Floorp, Zen; Firefox and Developer Edition behind a flag).** The registry key of each is `Mozilla\<Name>` (checked in the code of Floorp 12.21, Zen 1.24.3b, Firefox 160 and Developer Edition 161); Waterfox alone also reads `BrowserWorks\<Name>`. Firefox and Developer Edition share `Mozilla\Firefox`. `adapters::apply::gecko`:
 
-- `policies.json`: the plan's merged value per top-level policy is written into `<install dir>\distribution\policies.json`. The original file is copied verbatim next to `state.json` first, `state.json` records the previous value of every policy, and revert puts back only those values. An existing file is merged, never replaced; its formatting is normalised on the way (the verbatim original is the backup). A file or the `distribution` directory that browserutil created is removed again only if it is empty.
-- `user.js`: only the block between `// BEGIN browserutil` and `// END browserutil` of the profile detection chose (for Waterfox the default one) is written, with the line ending of the file. `user.js` and `prefs.js` are copied first. The state records the separator that was added so that revert gives back the original bytes. **Refused while the browser runs** (checked read-only through `detect`, before anything is read), for `apply` and for the revert of `user.js`.
-- **`prefs.js` is restored too.** The browser copies the prefs of `user.js` into `prefs.js` when it starts, so removing the block alone would leave them set. At apply time (browser closed) the state records, for every pref of the block, its value in `prefs.js` or "not set", and the name of the `prefs.js` backup. At revert, after the block is removed, a pref that still has the value browserutil wrote goes back to the recorded value (its line is removed if it had none); one that has another value now was changed by the user and is left, with a warning. If `prefs.js` did not exist at apply time, or its backup is gone, `prefs.js` is not touched (the second case with a warning).
+- `policies.json`: the plan's merged value per top-level policy is written into `<install dir>\distribution\policies.json`. The original file is copied verbatim next to `state.json` first, `state.json` records the previous value of every policy, and revert puts back only those values. An existing file is merged, never replaced; its formatting is normalised on the way (the verbatim original is the backup). A file or the `distribution` directory that Browser Forge created is removed again only if it is empty.
+- `user.js`: only the block between `// BEGIN browser-forge` and `// END browser-forge` of the profile detection chose (for Waterfox the default one) is written, with the line ending of the file. `user.js` and `prefs.js` are copied first. The state records the separator that was added so that revert gives back the original bytes. **Refused while the browser runs** (checked read-only through `detect`, before anything is read), for `apply` and for the revert of `user.js`.
+- **`prefs.js` is restored too.** The browser copies the prefs of `user.js` into `prefs.js` when it starts, so removing the block alone would leave them set. At apply time (browser closed) the state records, for every pref of the block, its value in `prefs.js` or "not set", and the name of the `prefs.js` backup. At revert, after the block is removed, a pref that still has the value Browser Forge wrote goes back to the recorded value (its line is removed if it had none); one that has another value now was changed by the user and is left, with a warning. If `prefs.js` did not exist at apply time, or its backup is gone, `prefs.js` is not touched (the second case with a warning).
 - `state.json` becomes version 2 only when it holds a file record or a JSON value; version-1 files load unchanged.
 
 #### `shortcut` – launcher icon, name, switches (all except Safari)
@@ -201,12 +201,12 @@ Switches are checked against `forbidden_switches` in `safety.yaml` (no `--no-san
 
 **Windows implementation** (crate `shortcut` for the file format, `detect` for finding, `planner::shortcuts`, `adapters::apply::shortcut`):
 
-- *Finding.* Shortcuts are looked for on the user's desktop (the Known Folder, so a OneDrive-redirected one too), `Public\Desktop`, the Start menu (user and all users, plus one sub-folder named like the browser), the taskbar pins (`...\User Pinned\TaskBar`) and our own `Browserutil` folder. Only a shortcut whose **target is the browser's own executable** counts: the "Private Browsing" launchers, uninstallers, Chrome apps (`--app-id`) and MSIX installs are never touched.
+- *Finding.* Shortcuts are looked for on the user's desktop (the Known Folder, so a OneDrive-redirected one too), `Public\Desktop`, the Start menu (user and all users, plus one sub-folder named like the browser), the taskbar pins (`...\User Pinned\TaskBar`) and our own `Browser Forge` folder. Only a shortcut whose **target is the browser's own executable** counts: the "Private Browsing" launchers, uninstallers, Chrome apps (`--app-id`) and MSIX installs are never touched.
 - *What changes.* The icon location (and the copy of it in the icon-environment block), the description (the tooltip; "name"), and for a new launcher its arguments. An existing shortcut is **never renamed** (its file name is what Start, search and pins refer to). A **pinned** shortcut gets the icon only. The AppUserModelID, the target, the item-ID list, the working directory and every other byte stay, which the writer checks on the result; `Taskband` in the registry and the icon cache are not touched, and Explorer is not restarted.
-- *Launchers* (`app.profile-launchers`) are copies of the browser's own Start menu shortcut, created in `Start Menu\Programs\Browserutil` with the profile arguments (`--profile-directory="Profile 1"` for Chromium, `-P "name" --no-remote` for Gecko), checked against `forbidden_switches`. They keep the AppUserModelID of the shortcut they were copied from.
-- *Icons.* Only a file the user gives (`--param app.custom-icon.icon=FILE`): an `.ico` (structure checked: header, directory, every image inside the file, PNG or BMP data, at most 2 MiB) or a square `.png` of 16 to 256 pixels, which is wrapped into an `.ico`. A missing 16/32/48/256 size is a warning. The file is copied to `%LOCALAPPDATA%\browserutil\icons\<hash>.ico`, outside every browser folder. Built-in sets are not available yet and are reported as such.
+- *Launchers* (`app.profile-launchers`) are copies of the browser's own Start menu shortcut, created in `Start Menu\Programs\Browser Forge` with the profile arguments (`--profile-directory="Profile 1"` for Chromium, `-P "name" --no-remote` for Gecko), checked against `forbidden_switches`. They keep the AppUserModelID of the shortcut they were copied from.
+- *Icons.* Only a file the user gives (`--param app.custom-icon.icon=FILE`): an `.ico` (structure checked: header, directory, every image inside the file, PNG or BMP data, at most 2 MiB) or a square `.png` of 16 to 256 pixels, which is wrapped into an `.ico`. A missing 16/32/48/256 size is a warning. The file is copied to `%LOCALAPPDATA%\browser-forge\icons\<hash>.ico`, outside every browser folder. Built-in sets are not available yet and are reported as such.
 - *OneDrive.* A shortcut in a OneDrive folder would point to an icon file that exists on this PC only, so it is skipped with a warning unless `--allow-synced-folders` is given.
-- *State and revert.* The original of every changed shortcut is copied verbatim next to `state.json` and also kept in the state (hex, with its SHA-256) before the first change. Revert puts the original bytes back **only if the shortcut still is what browserutil wrote** (its hash); a shortcut edited since is left and reported. A launcher is deleted if it is still as created, then the `Browserutil` folder and the icon file nothing refers to any more.
+- *State and revert.* The original of every changed shortcut is copied verbatim next to `state.json` and also kept in the state (hex, with its SHA-256) before the first change. Revert puts the original bytes back **only if the shortcut still is what Browser Forge wrote** (its hash); a shortcut edited since is left and reported. A launcher is deleted if it is still as created, then the `Browser Forge` folder and the icon file nothing refers to any more.
 - *Commands.* `plan --enable app.custom-icon --param app.custom-icon.icon=FILE --shortcuts-only --dry-run` lists exactly the files that would change; `apply` with the same options writes them (`--shortcuts-only` leaves policies and preferences of the preset alone). Chrome, Firefox and Firefox Developer Edition need their confirmation flags as for everything else; a machine-wide shortcut needs an administrator.
 
 #### `prefs_file` – Chromium `Preferences` (browser closed)
@@ -240,7 +240,7 @@ can be written into `Preferences` while the browser is closed.
 - *State* version 3 is written only when such a record exists, so an older build refuses the file
   instead of reverting these records as something else.
 - Real `Preferences` files of Edge, Brave and Chromium were read and written back in a test
-  (`BROWSERUTIL_PREFS_FILES`): the data are identical; Brave and Chromium byte for byte.
+  (`BROWSER_FORGE_PREFS_FILES`): the data are identical; Brave and Chromium byte for byte.
 
 #### `flags` – chrome://flags (Chromium family)
 
@@ -269,9 +269,9 @@ against each Firefox release.
 ### 5. State store and revert
 
 ```
-Windows: %ProgramData%\BrowserUtil\state.json   (machine) / %LOCALAPPDATA%\BrowserUtil (user)
-Linux:   /var/lib/browserutil/state.json         / ~/.local/state/browserutil
-macOS:   /Library/Application Support/BrowserUtil / ~/Library/Application Support/BrowserUtil
+Windows: %ProgramData%\Browser Forge\state.json   (machine) / %LOCALAPPDATA%\Browser Forge (user)
+Linux:   /var/lib/browser-forge/state.json         / ~/.local/state/browser-forge
+macOS:   /Library/Application Support/Browser Forge / ~/Library/Application Support/Browser Forge
 ```
 
 For every write the state records: browser, adapter, location, key, **previous value (or "absent")**, new value, feature id, timestamp, tool version. This gives:
@@ -285,12 +285,12 @@ For every write the state records: browser, adapter, location, key, **previous v
 - **CLI** – scriptable, also used by the one-line installer.
 
   ```
-  browserutil list                      # installed browsers, profiles, presets (alias: detect)
-  browserutil validate                  # catalog rules, same as tools/catalog.py
-  browserutil plan  --preset balanced [--browser edge] [--enable ai.assistant] [--disable ext.adblock]
-  browserutil apply --preset balanced --yes
-  browserutil revert [--feature ...] [--browser ...] [--all]
-  browserutil export --preset privacy --format reg|json|userjs|mobileconfig --out ./out
+  browser-forge list                      # installed browsers, profiles, presets (alias: detect)
+  browser-forge validate                  # catalog rules, same as tools/catalog.py
+  browser-forge plan  --preset balanced [--browser edge] [--enable ai.assistant] [--disable ext.adblock]
+  browser-forge apply --preset balanced --yes
+  browser-forge revert [--feature ...] [--browser ...] [--all]
+  browser-forge export --preset privacy --format reg|json|userjs|mobileconfig --out ./out
   ```
 
 - **GUI** – WinUtil-style tabs: *Browsers* (detected, status) · *Tweaks* (features grouped by category, risk badge, per-browser support icons) · *Extensions* · *Search & DNS* · *Presets* · *Revert / History*. Every apply shows a diff dialog first.
@@ -313,7 +313,7 @@ crates/
   planner/     preset expansion, merge, conflicts, safety, diff (pure)
   adapters/    chromium-policy (registry entries, .reg), gecko (policies.json, user.js); planned:
                chromium_prefs.rs, safari.rs, Linux / macOS variants
-  cli/         `browserutil` binary: list, validate, plan --dry-run
+  cli/         `browser-forge` binary: list, validate, plan --dry-run
   state/       state.json model: what was written, before / after values, revert selection (pure data)
 apps/
   gui/         Tauri app (Phase 2)
@@ -323,11 +323,11 @@ tools/         catalog.py
 
 ### Current implementation (Phase 1 skeleton)
 
-Read-only commands: `browserutil list`, `validate`, `history` and `plan --preset P [--browser ID]
+Read-only commands: `browser-forge list`, `validate`, `history` and `plan --preset P [--browser ID]
 --dry-run` (a `plan` without `--dry-run` is refused). `detect::System` has no write method.
 
 **The one write path** is `adapters::apply` (`crates/adapters/src/apply/`), used by
-`browserutil apply --preset P --browser <id>` and `browserutil revert`. It is deliberately
+`browser-forge apply --preset P --browser <id>` and `browser-forge revert`. It is deliberately
 narrow:
 
 - only `chromium`, `edge`, `brave`, `chrome`, `waterfox`, `floorp`, `zen`, `firefox` and `firefox-dev` (one
@@ -337,19 +337,19 @@ narrow:
   (like Chrome; `revert` does not). Both run as `firefox.exe`, so either one running blocks `user.js`
   changes for both; Their policy keys come from the catalog;
 - **Chrome** additionally needs `--i-know-chrome-is-my-daily-browser` to `apply` (refused before
-  the plan is even shown). `revert` never needs it: it only puts back what browserutil wrote;
+  the plan is even shown). `revert` never needs it: it only puts back what Browser Forge wrote;
 - only `HKLM`, mandatory level, and only as an elevated administrator (checked first, with a clear
   error otherwise);
 - `apply` shows the plan, then needs `--yes` or an interactive "yes"; without a terminal and
   without `--yes` it refuses;
 - before the first write the affected keys are exported to `backup-<time>-chromium.reg` next to
-  `state.json` (`%LOCALAPPDATA%\browserutil`), then every value is recorded in `state.json`
+  `state.json` (`%LOCALAPPDATA%\browser-forge`), then every value is recorded in `state.json`
   (before, after, time, feature ids, keys created) *before* the registry is touched;
 - an existing value is never overwritten without that record; a value that appeared after the plan,
   or one of a type we do not handle, aborts with nothing written;
 - `revert --feature F | --browser B | --all` restores the recorded `before` values from
   `state.json` (not from the backup), skips values somebody changed since, leaves settings shared
-  with an unselected feature alone, and deletes a key only if browserutil created it and it is
+  with an unselected feature alone, and deletes a key only if Browser Forge created it and it is
   empty again.
 
 `crates/cli/tests/no_writes.rs` fails the build if write-capable code (registry or file writes,
@@ -366,7 +366,7 @@ Merging with policies that already exist (Chromium family):
   is effective under the precedence above.
 - Dictionary policies (JSON text in the registry) and lists (sub-keys `1`, `2`, …) are compared as
   JSON and merged: missing keys / items are added, existing leaf values win.
-- `policies.json` and `user.js` follow the same rule; `user.js` values outside the BrowserUtil
+- `policies.json` and `user.js` follow the same rule; `user.js` values outside the Browser Forge
   block count as the user's own.
 
 Known gaps (tracked in the roadmap): policies are written at the mandatory level only (the
@@ -402,14 +402,14 @@ Alternative if Rust is too much at first: PowerShell + WPF exactly like WinUtil 
 - **Safari.** Not implemented (Phase 3). It needs a Mac, Full Disk Access for `defaults`, and has no public key list.
 - **Vivaldi.** Only policies are written, to its own key `Software/Policies/Vivaldi`. Vivaldi implements only part of the Chromium policies, so a policy can be set and shown as OK on its policy page yet have no visible effect.
 - **LibreWolf.** Policies are merged into its own `policies.json` (a LibreWolf update replaces that file) and prefs go to the profile's `user.js`. `librewolf.overrides.cfg` is not written, and LibreWolf's own `librewolf.cfg` may still set or lock a pref.
-- **Firefox telemetry identifiers.** When `DisableTelemetry` takes effect while Firefox (or a fork) runs, Firefox discards its own telemetry identifiers in `prefs.js`: `datareporting.dau.cachedUsageProfileID` and `cachedUsageProfileGroupID` become placeholder values, and `toolkit.telemetry.user_characteristics_ping.uuid` is removed. browserutil never wrote them, so a revert does not restore them; Firefox creates new ones if telemetry is enabled again.
+- **Firefox telemetry identifiers.** When `DisableTelemetry` takes effect while Firefox (or a fork) runs, Firefox discards its own telemetry identifiers in `prefs.js`: `datareporting.dau.cachedUsageProfileID` and `cachedUsageProfileGroupID` become placeholder values, and `toolkit.telemetry.user_characteristics_ping.uuid` is removed. Browser Forge never wrote them, so a revert does not restore them; Firefox creates new ones if telemetry is enabled again.
 - **Experimental browsers.** Firefox ESR, Nightly, ungoogled-chromium and IceCat have not been run on a real machine and are not written; see the README table.
 - **Extensions installed by policy.** `ext.*` features force-install the extension (`ExtensionInstallForcelist`, Gecko `ExtensionSettings`). It cannot be removed in the browser until the feature is reverted; the plan and the window warn about it.
 - **chrome://flags.** Written to `browser.enabled_labs_experiments` in `Local State` while the browser is closed. The choice numbers were checked on Edge 158 and Brave 1.100; Chrome was not run for them. A choice number can change between Chromium versions.
 - **ungoogled-chromium flags with a text choice** (`bookmark-bar-ntp`, `custom-ntp`, `close-confirmation`, `close-window-with-last-tab`, `scroll-tabs`, `show-avatar-button`, `tab-hover-cards`) are not written: their choice numbers could not be checked (no official Windows build).
 - **Launch switches.** `privacy.hyperlink-pings`, `look.ui-scale` and `look.reduced-motion` exist in Chromium browsers only as command-line switches; they are unavailable there (a switch would reach only the per-profile launchers).
 - **userChrome.css.** The block is written and reverted by tests; it was not yet checked in a running Firefox.
-- **`browserutil-gui --version`** prints to standard output, which a GUI program has only when the output is piped or redirected (`cmd /c "browserutil-gui --version | more"`, or `| Write-Output` in PowerShell); run directly in PowerShell, the line appears after the prompt. The version is also in the window title and in the file's properties.
+- **`browser-forge-gui --version`** prints to standard output, which a GUI program has only when the output is piped or redirected (`cmd /c "browser-forge-gui --version | more"`, or `| Write-Output` in PowerShell); run directly in PowerShell, the line appears after the prompt. The version is also in the window title and in the file's properties.
 - **Reverting a whole browser changed.** `revert --browser X` or `revert --all` without `--feature` undoes every apply ever made, not just the last one. Interactively it asks you to type the browser id (or `all`); with `--yes` it also needs `--i-know-this-reverts-everything`, otherwise nothing is changed. The `Undo:` line printed after `apply` now uses `--feature`, so it undoes only that apply. Scripts that called `revert --browser X --yes` must add the flag or switch to `--feature`.
 
 ## Known limitations and risks

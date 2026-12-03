@@ -22,7 +22,7 @@ features:
           browser.ai.control.default: blocked
     notes:
       - Local translations and PDF alt-text stay available; they run on-device and are not chat features.
-      - "Chrome's GenAiDefaultSettings does the same, but it is cloud-only: Chrome ignores it in the registry (\"ignored because the policy was not set by a cloud source\"). It can only be set through Google's cloud management, so browserutil does not set it; for Chrome the individual AI features are switched off one by one (see ai.assistant and the other ai.* features)."
+      - "Chrome's GenAiDefaultSettings does the same, but it is cloud-only: Chrome ignores it in the registry (\"ignored because the policy was not set by a cloud source\"). It can only be set through Google's cloud management, so Browser Forge does not set it; for Chrome the individual AI features are switched off one by one (see ai.assistant and the other ai.* features)."
 
   - id: ai.assistant
     title: Disable built-in AI assistants

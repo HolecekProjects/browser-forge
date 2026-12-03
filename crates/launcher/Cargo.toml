@@ -1,6 +1,6 @@
 [package]
-name = "browserutil-launcher"
-description = "Starts browserutil: updates it from GitHub Releases when a newer verified release exists, then opens the window as administrator."
+name = "browser-forge-launcher"
+description = "Starts Browser Forge: updates it from GitHub Releases when a newer verified release exists, then opens the window as administrator."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -11,7 +11,7 @@ name = "launcher"
 path = "src/lib.rs"
 
 [[bin]]
-name = "browserutil-launcher"
+name = "browser-forge-launcher"
 path = "src/main.rs"
 
 [dependencies]

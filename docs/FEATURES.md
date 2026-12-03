@@ -119,7 +119,7 @@ Chrome silently enables experimental features for a share of users ("variations"
 Sets the browser-wide default for generative AI to "off", so new AI features stay disabled until the user enables them.
 
 - ⚠️ Local translations and PDF alt-text stay available; they run on-device and are not chat features.
-- ⚠️ Chrome's GenAiDefaultSettings does the same, but it is cloud-only: Chrome ignores it in the registry ("ignored because the policy was not set by a cloud source"). It can only be set through Google's cloud management, so browserutil does not set it; for Chrome the individual AI features are switched off one by one (see ai.assistant and the other ai.* features).
+- ⚠️ Chrome's GenAiDefaultSettings does the same, but it is cloud-only: Chrome ignores it in the registry ("ignored because the policy was not set by a cloud source"). It can only be set through Google's cloud management, so Browser Forge does not set it; for Chrome the individual AI features are switched off one by one (see ai.assistant and the other ai.* features).
 - **gecko** `policies`: `AIControls` = `{Default: {Locked: false, Value: blocked}, PDFAltText: {Locked: false, Value: available}, Translations: {Locked: false, Value: available}}`
 - **gecko** `prefs`: `browser.ai.control.default` = `blocked`
 
@@ -670,7 +670,7 @@ New, large GPU attack surface that few sites need. LibreWolf default.
 #### `hard.webgl-off` – Disable WebGL (3D graphics)
 Removes a major fingerprinting and GPU attack vector.
 
-- ⚠️ LibreWolf: librewolf.cfg sets webgl.disabled at every start, which wins over user.js; it needs librewolf.overrides.cfg, which browserutil does not write yet (verified 2026-12-01, LibreWolf 160).
+- ⚠️ LibreWolf: librewolf.cfg sets webgl.disabled at every start, which wins over user.js; it needs librewolf.overrides.cfg, which Browser Forge does not write yet (verified 2026-12-01, LibreWolf 160).
 - ⚠️ Breaks Google Maps 3D, browser games, Figma, some video players.
 - **chromium** `policies`: `Disable3DAPIs` = `true`
 - **gecko** `prefs`: `webgl.disabled` = `true`, `dom.webgpu.enabled` = `false`
@@ -789,7 +789,7 @@ Blocks extensions side-loaded by other programs (a common adware vector) and res
 #### `hard.always-private` – Always start in private mode
 Every window is private/incognito - nothing is kept after closing.
 
-- ⚠️ LibreWolf: librewolf.cfg sets browser.privatebrowsing.autostart at every start, which wins over user.js; it needs librewolf.overrides.cfg, which browserutil does not write yet (verified 2026-12-01, LibreWolf 160).
+- ⚠️ LibreWolf: librewolf.cfg sets browser.privatebrowsing.autostart at every start, which wins over user.js; it needs librewolf.overrides.cfg, which Browser Forge does not write yet (verified 2026-12-01, LibreWolf 160).
 - ⚠️ No history, no persistent logins, no session restore.
 - **chromium** `policies`: `IncognitoModeAvailability` = `2`
 - **edge** `policies`: `IncognitoModeAvailability` = `None`, `InPrivateModeAvailability` = `2`
@@ -1134,7 +1134,7 @@ Show https:// and www. in the address bar - makes look-alike URLs easier to spot
 #### `look.system-titlebar` – Use the system title bar
 Native window title bar and borders (useful on Linux tiling window managers).
 
-- ⚠️ Chrome's SystemTitleBarEnabled (true) exists on Linux only, so it is not planned (browserutil plans Windows only); inventory.py check rejects policies that do not exist on Windows.
+- ⚠️ Chrome's SystemTitleBarEnabled (true) exists on Linux only, so it is not planned (browser-forge plans Windows only); inventory.py check rejects policies that do not exist on Windows.
 - **gecko** `prefs`: `browser.tabs.inTitlebar` = `0`
 
 #### `look.tab-previews` – Tab hover previews
@@ -1310,7 +1310,7 @@ Keep the downloads button visible, do not pop the panel open on every download, 
 
 #### `behave.close-confirmation` – Confirm before closing a window with many tabs
 
-- ⚠️ Chrome's WarnBeforeQuittingEnabled (true) exists on macOS only, so it is not planned (browserutil plans Windows only); inventory.py check rejects policies that do not exist on Windows.
+- ⚠️ Chrome's WarnBeforeQuittingEnabled (true) exists on macOS only, so it is not planned (browser-forge plans Windows only); inventory.py check rejects policies that do not exist on Windows.
 - **edge** `policies`: `AskBeforeCloseEnabled` = `true`
 - **ungoogled** `flags`: `close-confirmation` = `multiple`
 - **gecko** `prefs`: `browser.tabs.warnOnClose` = `true`

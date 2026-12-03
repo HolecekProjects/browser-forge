@@ -1,12 +1,12 @@
-//! `browserutil-launcher.exe`: what the Start menu and desktop shortcuts start.
+//! `browser-forge-launcher.exe`: what the Start menu and desktop shortcuts start.
 //!
 //! 1. Asks GitHub for the latest release (3 s). If it is newer than this launcher's own version
 //!    (the launcher is updated together with the app, so that is the installed version), it
 //!    downloads, checks and installs it next to itself: see the `launcher` library.
-//! 2. Starts `browserutil-gui.exe` from its own folder as administrator (the UAC prompt) and ends.
+//! 2. Starts `browser-forge-gui.exe` from its own folder as administrator (the UAC prompt) and ends.
 //!
 //! It never starts anything else. Without internet, or if the update fails, it starts what is
-//! installed. What happened is written to `%LOCALAPPDATA%\browserutil\launcher.log`.
+//! installed. What happened is written to `%LOCALAPPDATA%\browser-forge\launcher.log`.
 
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
@@ -25,7 +25,7 @@ struct Log(Option<File>);
 impl Log {
     fn open() -> Log {
         let file = std::env::var_os("LOCALAPPDATA").and_then(|base| {
-            let dir = PathBuf::from(base).join("browserutil");
+            let dir = PathBuf::from(base).join("browser-forge");
             fs::create_dir_all(&dir).ok()?;
             let path = dir.join("launcher.log");
             // Keep the log small: start over past 1 MB.
@@ -51,7 +51,7 @@ impl Log {
     }
 }
 
-/// Process ids of running `browserutil-gui.exe` windows.
+/// Process ids of running `browser-forge-gui.exe` windows.
 fn gui_pids() -> Vec<sysinfo::Pid> {
     use sysinfo::{ProcessesToUpdate, System};
     let mut sys = System::new();
@@ -109,14 +109,14 @@ fn start_elevated(_gui: &Path, log: &mut Log) {
 fn main() {
     match std::env::args().nth(1).as_deref() {
         Some("--version" | "-V") => {
-            println!("browserutil-launcher {VERSION}");
+            println!("browser-forge-launcher {VERSION}");
             return;
         }
         Some("--help" | "-h") => {
             println!(
-                "browserutil-launcher {VERSION}: updates browserutil from GitHub Releases when a \
-                 newer verified release exists, then starts browserutil-gui.exe as administrator.\n\
-                 Log: %LOCALAPPDATA%\\browserutil\\launcher.log"
+                "browser-forge-launcher {VERSION}: updates Browser Forge from GitHub Releases when a \
+                 newer verified release exists, then starts browser-forge-gui.exe as administrator.\n\
+                 Log: %LOCALAPPDATA%\\browser-forge\\launcher.log"
             );
             return;
         }
@@ -131,7 +131,7 @@ fn main() {
         return;
     };
     log.line(&format!(
-        "browserutil-launcher {VERSION} in {}",
+        "browser-forge-launcher {VERSION} in {}",
         dir.display()
     ));
 
