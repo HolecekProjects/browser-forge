@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.4 - 2026-12-03
+
+### Added
+- **Icon of the program:** `browserutil-gui.exe` carries its icon, so Explorer, the Start menu and the taskbar show it (before, only the open window had one).
+
+### Changed
+- **Title bar** follows the window's language (`browserutil 0.4.4 – browser settings` in English).
+- **Confirmation** lists the features this write switches on, not the ones already applied.
+- **README screenshots** are new:
+  - all eleven supported browsers with their own logos and current versions, which ones run, and how many settings are applied;
+  - Brave with its applied features switched on;
+  - the title bar with the version;
+  - features Brave has no setting for shown as unavailable, as the window shows them.
+
+  The logos come from public sources with their licenses (`crates/gui/examples/icons/README.md`), never from a real PC.
+
 ## 0.4.3 - 2026-12-03
 
 ### Changed
