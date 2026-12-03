@@ -1,4 +1,4 @@
-//! `browser-forge-gui --version` and `--help` answer without opening the window (task 0024).
+//! `browser-forge-gui --version` and `--help` answer without opening the window.
 
 use std::process::Command;
 

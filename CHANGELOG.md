@@ -2,6 +2,14 @@
 
 Browser Forge was called browserutil up to 1.0.0.
 
+## 1.1.1 - 2026-12-03
+
+### Changed
+- **SECURITY.md** no longer says "no network access". The programs themselves use no network; the launcher contacts `api.github.com` on every start to look for a newer release (see [Automatic updates](README.md#automatic-updates)). To run without any network access, start `browser-forge-gui.exe` directly.
+- **LICENSE** lists the material the MIT license does not cover: the Edge policy templates (`research/msedge.admx`, Microsoft), the fonts Inter (OFL) and Phosphor (MIT), and the names and logos of browsers (trademarks of their owners).
+- **README:** the link to the known limitations pointed to a heading that no longer exists. It works again.
+- Leftovers of the old name and internal labels (`task 00xx`, issue numbers) removed from comments, the catalog and the research notes. The old name stays only where the compatibility with browserutil needs it.
+
 ## 1.1.0 - 2026-12-03
 
 ### Renamed: browserutil is now Browser Forge

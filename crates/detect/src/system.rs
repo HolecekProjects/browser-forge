@@ -169,7 +169,7 @@ impl System for HostSystem {
 /// An executable path in the one form that two names of the same file share on Windows: no
 /// `\\?\` or `\??\` prefix (`\\?\UNC\server` becomes `\\server`), backslashes only, no trailing
 /// separator, lower case (Windows paths are not case sensitive). A path that exists is made
-/// canonical first, so 8.3 short names (`KRYST~1`) and `..` resolve to the long form.
+/// canonical first, so 8.3 short names (`TESTER~1`) and `..` resolve to the long form.
 pub fn normalize_exe_path(path: &Path) -> String {
     let resolved = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
     let mut s = resolved.to_string_lossy().replace('/', "\\");

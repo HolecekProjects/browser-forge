@@ -1,4 +1,4 @@
-//! Task 0021: no feature of the catalog may be skipped as "not implemented" for a browser that
+//! No feature of the catalog may be skipped as "not implemented" for a browser that
 //! has the capability its setting needs. Every browser of the catalog is planned, one feature at
 //! a time, with a profile and a `Local State`, so every mechanism gets the input it plans from.
 
@@ -300,7 +300,7 @@ fn firefox_gets_a_default_search_engine_and_adds_only_engines_it_lacks() {
 
 #[test]
 fn ublock_is_in_privacy_and_above_but_not_in_balanced() {
-    // Task 0022: an extension installed by policy cannot be removed in the browser.
+    // An extension installed by policy cannot be removed in the browser.
     let cat = Catalog::embedded().unwrap();
     let of = |preset: &str| {
         planner::select_features(
