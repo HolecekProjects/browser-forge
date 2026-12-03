@@ -4,9 +4,9 @@
 
 > Status: **0.4.2, Windows.** A window (`browserutil-gui.exe`) and a command line (`browserutil.exe`) share one engine. See the browser table below for what is verified on a real machine, and [ROADMAP](docs/ROADMAP.md).
 
-| Dark (Czech) | Light (English) |
+| Dark | Light |
 |---|---|
-| ![browserutil window, dark, Czech](docs/screenshots/v3-main-cs-dark.png) | ![browserutil window, light, English](docs/screenshots/v3-main-en-light.png) |
+| ![browserutil window, dark](docs/screenshots/main-dark.png) | ![browserutil window, light](docs/screenshots/main-light.png) |
 
 ## What it will do
 
@@ -156,13 +156,13 @@ the browser cannot take it. Czech and English, dark and light.
 
 | Plan | Confirmation |
 |---|---|
-| ![plan](docs/screenshots/v3-preview-cs-dark.png) | ![confirmation](docs/screenshots/v3-ask-en-light.png) |
+| ![plan](docs/screenshots/preview-dark.png) | ![confirmation](docs/screenshots/ask-light.png) |
 
 | Revert | History | Check |
 |---|---|---|
-| ![revert](docs/screenshots/v3-revert-cs-dark.png) | ![history](docs/screenshots/v3-history-cs-dark.png) | ![check](docs/screenshots/v3-check-en-light.png) |
+| ![revert](docs/screenshots/revert-dark.png) | ![history](docs/screenshots/history-dark.png) | ![check](docs/screenshots/check-light.png) |
 
-More: [light Czech](docs/screenshots/v3-main-cs-light.png), [dark English](docs/screenshots/v3-main-en-dark.png), [smallest window (880 x 560)](docs/screenshots/v3-small-cs-dark.png).
+More: [smallest window (880 x 560)](docs/screenshots/small-dark.png). The window is also in Czech (**CZ** in the top bar).
 
 The checksum file comes from the same place as the zip, so it catches a damaged download, not a
 malicious release: compare the SHA-256 shown with the one in the release notes. The release is
