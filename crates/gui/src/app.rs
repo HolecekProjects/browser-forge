@@ -129,6 +129,8 @@ pub struct App {
     apply_after_preview: bool,
     /// The theme the context was styled with (`None` before the first frame).
     styled: Option<bool>,
+    /// The language the window title was last set in (`None` before the first frame).
+    titled: Option<Lang>,
     jobs: Vec<Receiver<Loaded>>,
 }
 
@@ -183,6 +185,7 @@ impl App {
             search: String::new(),
             apply_after_preview: false,
             styled: None,
+            titled: None,
             jobs: Vec::new(),
         }
     }
@@ -296,6 +299,17 @@ impl App {
 
     /// Loads the icon of a browser from its executable, if it has one (for the screenshots; the
     /// window reads them itself). Reads only.
+    /// Uses this image as the icon of a browser (for the screenshots, which show logos bundled
+    /// with the example instead of reading the machine's executables).
+    pub fn set_icon(&mut self, ctx: &egui::Context, id: &str, image: egui::ColorImage) {
+        let texture = ctx.load_texture(
+            format!("browser-icon-{id}"),
+            image,
+            egui::TextureOptions::LINEAR,
+        );
+        self.icons.insert(id.to_owned(), texture);
+    }
+
     pub fn load_icon(&mut self, ctx: &egui::Context, id: &str, exe: &std::path::Path) {
         if let Some(image) = browser_icon::from_exe(&HostSystem, exe) {
             let texture = ctx.load_texture(
@@ -440,6 +454,10 @@ impl App {
     /// Draws the whole window into `ui`; [`eframe::App::ui`] calls this.
     pub fn draw(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
+        if self.titled != Some(self.lang) {
+            self.titled = Some(self.lang);
+            ctx.send_viewport_cmd(egui::ViewportCommand::Title(window_title(self.lang)));
+        }
         if self.styled != Some(self.dark) {
             let dark = self.dark;
             self.set_dark(&ctx, dark);
@@ -1704,10 +1722,11 @@ impl App {
                     p.info,
                 );
             }
+            // What this write switches on; features already applied stay as they are.
             ui.add(
                 egui::Label::new(
                     RichText::new(
-                        ask.features
+                        ask.additions
                             .iter()
                             .map(|f| {
                                 tr::feature_title(&self.cat, lang, f).unwrap_or_else(|| f.clone())
@@ -2159,4 +2178,13 @@ impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.draw(ui);
     }
+}
+
+/// The title bar: the name, the version and what the window is for, in the window's language.
+pub fn window_title(lang: Lang) -> String {
+    let what = match lang {
+        Lang::Cs => "nastavení prohlížečů",
+        Lang::En => "browser settings",
+    };
+    format!("browserutil {} – {what}", env!("CARGO_PKG_VERSION"))
 }

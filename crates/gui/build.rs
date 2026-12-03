@@ -1,13 +1,17 @@
 //! Puts the version, product name and copyright into the properties of browserutil-gui.exe
-//! (Explorer: Properties -> Details). Only when building for Windows; other targets skip it.
+//! (Explorer: Properties -> Details), and the icon that Explorer, the Start menu and the taskbar
+//! show for it (`assets/browserutil.ico`, the same picture as the window icon). Only when
+//! building for Windows; other targets skip it.
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
+    println!("cargo:rerun-if-changed=assets/browserutil.ico");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }
     let mut res = winresource::WindowsResource::new();
-    res.set("ProductName", "browserutil")
+    res.set_icon("assets/browserutil.ico")
+        .set("ProductName", "browserutil")
         .set("FileDescription", "browserutil - browser settings")
         .set("CompanyName", "browserutil")
         .set(
