@@ -1,7 +1,12 @@
 //! Renders the window from fixed rows (no detection, nothing read from the machine) and saves a
 //! PNG, for `docs/screenshots/`. A developer tool, not part of the app:
 //!
-//!     cargo run -p browserutil-gui --example screenshot -- docs/screenshots/main-cs-dark.png cs dark
+//!     cargo run -p browserutil-gui --example screenshot -- docs/screenshots/main-dark.png en dark
+//!
+//! Arguments: output file, `en` or `cs`, `dark` or `light`, then an optional view (`preview`,
+//! `ask`, `revert`, `history`, `check`) and `small` for the smallest window size.
+//! Brave has two features applied (state.json), so their switches are on with an "applied"
+//! chip; two more are switched on and not applied yet (what Apply would write).
 
 use browserutil_gui::app::App;
 use browserutil_gui::i18n::Lang;
@@ -100,8 +105,56 @@ fn main() -> eframe::Result {
         browsers,
         Some("brave".into()),
         features,
-        &["ai.assistant", "ai.devtools", "look.vertical-tabs"],
+        &[
+            "ai.assistant",
+            "promo.rewards",
+            "ai.devtools",
+            "look.vertical-tabs",
+        ],
     );
+    // What browserutil wrote before (state.json): two features applied, one reverted.
+    let rec = |browser: &str, feature: &str, name: &str, time: &str, status| state::Record {
+        time: time.into(),
+        tool_version: env!("CARGO_PKG_VERSION").into(),
+        browser: browser.into(),
+        hive: "HKLM".into(),
+        key: r"SOFTWARE\Policies\BraveSoftware\Brave".into(),
+        name: name.into(),
+        features: vec![feature.into()],
+        before: None,
+        after: state::StoredValue::Dword(0),
+        created_keys: Vec::new(),
+        status,
+        reverted_at: None,
+        backup: None,
+        process: None,
+    };
+    app.with_state(&state::State {
+        version: 2,
+        records: vec![
+            rec(
+                "brave",
+                "ai.assistant",
+                "BraveAIChatEnabled",
+                "2026-12-02T18:02:11Z",
+                state::Status::Applied,
+            ),
+            rec(
+                "brave",
+                "promo.rewards",
+                "BraveRewardsDisabled",
+                "2026-12-02T18:02:11Z",
+                state::Status::Applied,
+            ),
+            rec(
+                "brave",
+                "ai.devtools",
+                "DevToolsGenAiSettings",
+                "2026-12-01T10:15:40Z",
+                state::Status::Reverted,
+            ),
+        ],
+    });
     let mode = args.get(3).map(String::as_str).unwrap_or("");
     if mode == "check" {
         let check =
@@ -157,18 +210,10 @@ fn main() -> eframe::Result {
             writes: vec![
                 line(
                     key,
-                    "BraveAIChatEnabled",
-                    "(absent)",
-                    "false",
-                    planner::Action::Add,
-                    "ai.assistant",
-                ),
-                line(
-                    key,
                     "DevToolsGenAiSettings",
-                    "0",
+                    "(absent)",
                     "2",
-                    planner::Action::Change,
+                    planner::Action::Add,
                     "ai.devtools",
                 ),
                 line(
@@ -180,15 +225,25 @@ fn main() -> eframe::Result {
                     "look.vertical-tabs",
                 ),
             ],
-            other: vec![line(
-                key,
-                "BraveRewardsDisabled",
-                "1",
-                "1",
-                planner::Action::Unchanged,
-                "promo.rewards",
-            )],
-            warnings: vec![format!("{key} BraveRewardsDisabled: another value is already set (1); it is kept, browserutil's 1 is not written")],
+            other: vec![
+                line(
+                    key,
+                    "BraveAIChatEnabled",
+                    "false",
+                    "false",
+                    planner::Action::Unchanged,
+                    "ai.assistant",
+                ),
+                line(
+                    key,
+                    "BraveRewardsDisabled",
+                    "true",
+                    "true",
+                    planner::Action::Unchanged,
+                    "promo.rewards",
+                ),
+            ],
+            warnings: Vec::new(),
             reverts: Vec::new(),
         };
         if mode == "ask" {
@@ -197,52 +252,13 @@ fn main() -> eframe::Result {
         app.show_preview(vec![view]);
     }
     if let Some(tab @ ("revert" | "history")) = args.get(3).map(String::as_str) {
-        let rec = |browser: &str, feature: &str, name: &str, time: &str, status| state::Record {
-            time: time.into(),
-            tool_version: "0.1.4".into(),
-            browser: browser.into(),
-            hive: "HKLM".into(),
-            key: r"SOFTWARE\Policies\BraveSoftware\Brave".into(),
-            name: name.into(),
-            features: vec![feature.into()],
-            before: None,
-            after: state::StoredValue::Dword(0),
-            created_keys: Vec::new(),
-            status,
-            reverted_at: None,
-            backup: None,
-            process: None,
-        };
-        let st = state::State {
-            version: 2,
-            records: vec![
-                rec(
-                    "brave",
-                    "ai.assistant",
-                    "BraveAIChatEnabled",
-                    "2026-11-30T18:02:11Z",
-                    state::Status::Applied,
-                ),
-                rec(
-                    "brave",
-                    "promo.rewards",
-                    "BraveRewardsDisabled",
-                    "2026-11-30T18:02:11Z",
-                    state::Status::Applied,
-                ),
-                rec(
-                    "brave",
-                    "ai.devtools",
-                    "DevToolsGenAiSettings",
-                    "2026-11-29T10:15:40Z",
-                    state::Status::Reverted,
-                ),
-            ],
-        };
-        app.with_state(&st);
         app.open_tab(tab);
     }
     app.set_lang(lang);
+    // `search=<text>` fills the search box (e.g. `search=ai.` opens the AI features).
+    if let Some(q) = args.iter().find_map(|a| a.strip_prefix("search=")) {
+        app.set_search(q);
+    }
     app.set_profile_path(r"C:\Users\tester\Documents\browserutil.yaml");
     // `small` renders the smallest window size the app allows.
     let size = if args.iter().any(|a| a == "small") {
