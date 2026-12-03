@@ -1,0 +1,125 @@
+# Level-2 evidence: what a screenshot shows for a feature, per browser. `shot` is
+# <batch>/<screenshot name> from the run; `result` (optional) overrides the level-1 result when
+# the visible effect contradicts it; `why` adds to the reason.
+edge:
+  hard.always-private:
+    shot: batch-b/newtab
+    note: every new tab is InPrivate
+  promo.newtab-stories:
+    - shot: batch-a/newtab-before
+      note: before - background image and feed
+    - shot: batch-a/newtab
+      note: after - no background, no feed
+  promo.newtab-sponsored:
+    shot: batch-a/newtab
+    note: new tab without sponsored content or feed
+waterfox:
+  look.vertical-tabs:
+    - shot: batch-a/newtab-before-window
+      note: before - tab strip at the top
+    - shot: batch-a/newtab-window
+      note: after - tabs in the sidebar
+  look.dark-mode:
+    shot: batch-a/newtab-window
+    note: dark toolbar and sidebar (light sidebar before)
+  look.menu-bar:
+    shot: batch-a/newtab-window
+    note: menu bar shown
+  look.bookmarks-bar:
+    shot: batch-a/newtab-window
+    note: bookmarks toolbar shown
+  look.home-button:
+    shot: batch-a/newtab-window
+    note: Home button in the toolbar
+librewolf:
+  look.vertical-tabs:
+    - shot: batch-a/newtab-before-window
+      note: before
+    - shot: batch-a/newtab-window
+      note: after - tabs in the sidebar
+  look.menu-bar:
+    shot: batch-a/newtab-window
+    note: menu bar shown
+  look.bookmarks-bar:
+    shot: batch-a/newtab-window
+    note: bookmarks toolbar shown
+  look.home-button:
+    shot: batch-a/newtab-window
+    note: Home button in the toolbar
+zen:
+  hard.fpp:
+    result: warn
+    why: Zen clears privacy.fingerprintingProtection from user.js at start, so only the private-window and remote-override prefs of this feature stay
+floorp:
+  hard.fpp:
+    result: warn
+    why: Floorp clears privacy.fingerprintingProtection from user.js at start, so only the private-window and remote-override prefs of this feature stay
+  look.menu-bar:
+    shot: batch-a/newtab-window
+    note: menu bar shown
+  look.bookmarks-bar:
+    shot: batch-a/newtab-window
+    note: bookmarks toolbar shown
+  promo.newtab-sponsored:
+    shot: batch-a/newtab-window
+    note: Floorp Start still shows a sponsored tile
+    result: fail
+    why: Floorp's own new tab page (Floorp Start) still shows a sponsored tile (Cubesoft); Firefox's new tab prefs and policy do not reach it
+  look.newtab-top-sites:
+    shot: batch-a/newtab-window
+    note: Floorp Start still shows shortcut tiles
+    result: fail
+    why: Floorp Start has its own tiles; Firefox's new tab prefs do not reach it
+  look.firefox-newtab-widgets:
+    shot: batch-a/newtab-window
+    note: Floorp Start still shows its clock widget and background
+    result: fail
+    why: Floorp Start has its own widgets; Firefox's new tab prefs do not reach it
+firefox:
+  hard.fpp:
+    result: warn
+    why: Firefox 161 clears privacy.fingerprintingProtection from user.js at start (also when applied alone), so only the private-window and remote-override prefs of this feature stay
+  app.custom-icon:
+    result: ok
+    why: the pinned taskbar shortcut showed as "not as planned" only because the reader garbled its Czech description; icon set and every file restored byte for byte
+  app.custom-name:
+    result: warn
+    why: the pinned taskbar shortcut keeps its own description by design; it showed as differing only because the reader garbled the Czech text (fixed in lnk.ps1); every file restored byte for byte
+firefox-dev:
+  telemetry.usage-stats:
+    result: warn
+    why: toolkit.telemetry.enabled stays true on a prerelease build (Developer Edition sets it at start); the DisableTelemetry policy is active without errors, so telemetry upload is off
+  hard.fpp:
+    result: warn
+    why: Firefox 160+ clears privacy.fingerprintingProtection from user.js at start, so only the private-window and remote-override prefs of this feature stay
+brave:
+  look.vertical-tabs:
+    - shot: batch-a/newtab-before-window
+      note: before - tab strip at the top
+    - shot: batch-a/newtab-window
+      note: after - tabs in the side panel
+  ui.brave-wallet:
+    shot: batch-a/newtab-window
+    note: no Wallet button (before - Wallet button in the toolbar)
+  ui.brave-vpn:
+    shot: batch-a/newtab-window
+    note: no VPN card on the new tab (before - Brave VPN trial card)
+  ai.assistant:
+    shot: batch-a/newtab-window
+    note: no Leo AI button in the toolbar (before - Leo button)
+  look.home-button:
+    shot: batch-a/newtab-window
+    note: Home button in the toolbar
+  look.bookmarks-bar:
+    shot: batch-a/newtab-window
+    note: bookmarks bar shown
+chromium:
+  look.home-button:
+    shot: batch-a/newtab-window
+    note: Home button in the toolbar
+  look.vertical-tabs:
+    shot: batch-a/newtab-window
+    note: tabs in the side panel (windowed run)
+  look.dark-mode:
+    shot: batch-a/newtab-window
+    note: dark browser UI

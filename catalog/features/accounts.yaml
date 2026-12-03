@@ -1,0 +1,56 @@
+category: accounts
+title: Accounts & sync
+cs:
+  title: "Účty a synchronizace"
+features:
+
+  - id: accounts.no-implicit-signin
+    title: Stop automatic browser sign-in
+    cs:
+      title: "Zastavit automatické přihlášení do prohlížeče"
+      description: "Prohlížeč se už sám nepřihlásí, když se přihlásíte na web výrobce (Google, Microsoft)."
+    description: The browser no longer signs in automatically when you log in to the vendor's website (Google, Microsoft).
+    risk: safe
+    apply:
+      chromium:
+        policies:
+          SigninInterceptionEnabled: false
+      edge:
+        policies:
+          ImplicitSignInEnabled: false
+          WebToBrowserSignInEnabled: false
+          SeamlessWebToBrowserSignInEnabled: false
+          M365AuthPopupsInWorkEnabled: false
+          SigninInterceptionEnabled: ~  # Edge does not have this policy
+
+  - id: accounts.disable-signin
+    title: Disable browser accounts entirely
+    cs:
+      title: "Úplně vypnout účty v prohlížeči"
+      description: "Žádný účet Google / Microsoft / Firefox v prohlížeči."
+    description: No Google / Microsoft / Firefox account in the browser.
+    risk: may-break
+    notes:
+      - Disables sync of bookmarks, passwords and history across devices.
+    apply:
+      chromium:
+        policies:
+          BrowserSignin: 0
+      gecko:
+        policies:
+          DisableFirefoxAccounts: true
+
+  - id: accounts.disable-sync
+    title: Disable sync
+    cs:
+      title: "Vypnout synchronizaci"
+      description: "Účet zůstane, ale data z prohlížení se přestanou synchronizovat do cloudu."
+    description: Keeps the account but stops syncing browsing data to the cloud.
+    risk: may-break
+    apply:
+      chromium:
+        policies:
+          SyncDisabled: true
+      gecko:
+        prefs:
+          identity.fxaccounts.enabled: false

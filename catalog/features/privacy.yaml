@@ -1,0 +1,548 @@
+category: privacy
+title: Privacy
+cs:
+  title: "Soukromí"
+features:
+
+  - id: privacy.ad-topics
+    title: Disable ad personalisation APIs
+    cs:
+      title: "Vypnout rozhraní pro personalizaci reklam"
+      description: "Vypne témata reklam / reklamy navrhované weby / měření reklam z Privacy Sandbox v Chrome a atribuci reklam šetrnou k soukromí ve Firefoxu."
+    description: Turns off Chrome's Privacy Sandbox ad topics / site-suggested ads / ad measurement and Firefox's privacy-preserving attribution.
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          PrivacySandboxPromptEnabled: false
+          PrivacySandboxAdTopicsEnabled: false
+          PrivacySandboxSiteEnabledAdsEnabled: false
+          PrivacySandboxAdMeasurementEnabled: false
+      gecko:
+        prefs:
+          dom.private-attribution.submission.enabled: false
+      safari:
+        defaults:
+          WebKitPreferences.privateClickMeasurementEnabled: false
+    notes:
+      - Chrome's Privacy Sandbox policies are deprecated upstream (Google wound the APIs down); kept until Chrome removes them - inventory.py check reports the removal.
+      - The Safari key is the one used by the CIS macOS benchmark.
+
+  - id: privacy.gpc
+    title: Send Global Privacy Control signal
+    cs:
+      title: "Posílat signál Global Privacy Control"
+      description: "Řekne webům, aby vaše data neprodávaly ani nesdílely (v některých jurisdikcích právně závazné)."
+    description: Tells websites not to sell or share your data (legally binding in some jurisdictions).
+    risk: safe
+    apply:
+      brave:
+        policies:
+          BraveGlobalPrivacyControlEnabled: true
+      edge:
+        policies:
+          ConfigureDoNotTrack: true
+      gecko:
+        prefs:
+          privacy.globalprivacycontrol.enabled: true
+    notes:
+      - Chrome has no GPC or Do Not Track policy.
+
+  - id: privacy.brave-hardening
+    title: Brave extra anti-tracking
+    cs:
+      title: "Brave – další ochrana před sledováním"
+      description: "Zapne De-AMP, ochranu před bounce trackingem, odstraňování parametrů z adres a omezení otisků podle jazyka."
+    description: Enables De-AMP, bounce-tracking protection, query-parameter stripping and reduced language fingerprinting.
+    risk: safe
+    apply:
+      brave:
+        policies:
+          BraveDeAmpEnabled: true
+          BraveDebouncingEnabled: true
+          BraveTrackingQueryParametersFilteringEnabled: true
+          BraveReduceLanguageEnabled: true
+
+  - id: privacy.tracking-protection-strict
+    title: Strict tracking protection
+    cs:
+      title: "Přísná ochrana před sledováním"
+      description: "Přepne vestavěné blokování sledovacích prvků na přísnou úroveň."
+    description: Switches built-in tracker blocking to the strict level.
+    risk: changes-behavior
+    notes:
+      - Some embeds (comments, logins via third parties) may break. Users can make per-site exceptions.
+    apply:
+      edge:
+        policies:
+          TrackingPrevention: 3
+      gecko:
+        # Only the category: Firefox then turns on every strict protection itself. The
+        # EnableTrackingProtection policy set them one by one, which Firefox shows as "Custom"
+        # instead of "Strict" (verified 2026-12-01, Waterfox 153).
+        prefs:
+          browser.contentblocking.category: strict
+      brave:
+        policies:
+          DefaultBraveFingerprintingV2Setting: 3
+      safari:
+        verify: "Key for 'Advanced Tracking and Fingerprinting Protection: in all browsing'."
+
+  - id: privacy.third-party-cookies
+    title: Block third-party cookies
+    cs:
+      title: "Blokovat cookies třetích stran"
+    risk: changes-behavior
+    notes:
+      - Firefox partitions third-party cookies by default (Total Cookie Protection), so this is only needed for Chromium.
+    apply:
+      chromium:
+        policies:
+          BlockThirdPartyCookies: true
+
+  - id: privacy.search-suggestions
+    title: Disable live search suggestions
+    cs:
+      title: "Vypnout živé návrhy vyhledávání"
+      description: "Přestane posílat každý napsaný znak vyhledávači."
+    description: Stops sending every typed character to the search engine.
+    risk: changes-behavior
+    apply:
+      chromium:
+        policies:
+          SearchSuggestEnabled: false
+      gecko:
+        policies:
+          SearchSuggestEnabled: false
+        prefs:
+          browser.search.suggest.enabled: false
+      safari:
+        defaults:
+          SuppressSearchSuggestions: true
+          UniversalSearchEnabled: false
+          WebsiteSpecificSearchEnabled: false
+          PreloadTopHit: false
+        verify: "Key names from community dotfiles; test on current macOS."
+
+  - id: privacy.network-prediction
+    title: Disable prefetching and preconnecting
+    cs:
+      title: "Vypnout přednačítání a předběžné připojování"
+      description: "Přestane načítat stránky a překládat DNS pro odkazy, na které jste neklikli."
+    description: Stops loading pages and resolving DNS for links you have not clicked.
+    risk: changes-behavior
+    tags: [performance-tradeoff]
+    notes:
+      - Makes navigation slightly slower.
+    apply:
+      chromium:
+        policies:
+          NetworkPredictionOptions: 2
+      edge:
+        policies:
+          NewTabPagePrerenderEnabled: false
+      gecko:
+        policies:
+          NetworkPrediction: false
+        prefs:
+          network.http.speculative-parallel-limit: 0
+          network.dns.disablePrefetch: true
+          network.dns.disablePrefetchFromHTTPS: true
+          browser.urlbar.speculativeConnect.enabled: false
+          browser.places.speculativeConnect.enabled: false
+          network.prefetch-next: false
+
+  - id: privacy.error-page-services
+    title: Disable online error-page helpers
+    cs:
+      title: "Vypnout online pomocníky na chybových stránkách"
+      description: "Přestane posílat nefunkční adresy výrobci kvůli návrhům alternativ."
+    description: Stops sending failed URLs to the vendor to suggest alternatives.
+    risk: safe
+    apply:
+      chromium:
+        policies:
+          AlternateErrorPagesEnabled: false
+      edge:
+        policies:
+          ResolveNavigationErrorsUseWebService: false
+
+  - id: privacy.cloud-spellcheck
+    title: Disable cloud spell checking
+    cs:
+      title: "Vypnout kontrolu pravopisu v cloudu"
+      description: "Použije jen místní kontrolu pravopisu místo posílání psaného textu výrobci."
+    description: Uses only local spell checking instead of sending typed text to the vendor.
+    risk: safe
+    apply:
+      chromium:
+        policies:
+          SpellCheckServiceEnabled: false
+      edge:
+        policies:
+          MicrosoftEditorProofingEnabled: false
+          MicrosoftEditorSynonymsEnabled: false
+          SpellCheckServiceEnabled: ~  # Edge does not have this policy
+
+  - id: privacy.site-permissions
+    title: Block location, notification and local-font prompts
+    cs:
+      title: "Blokovat žádosti o polohu, oznámení a místní písma"
+      description: "Weby už nemohou žádat o polohu, push oznámení, detekci nečinnosti ani místní písma. Jednotlivé weby lze stále povolit."
+    description: Websites can no longer ask for location, push notifications, idle detection or local fonts. Users can still allow individual sites.
+    risk: changes-behavior
+    apply:
+      chromium:
+        policies:
+          DefaultGeolocationSetting: 2
+          DefaultNotificationsSetting: 2
+          DefaultLocalFontsSetting: 2
+          DefaultIdleDetectionSetting: 2
+      gecko:
+        policies:
+          Permissions:
+            Location: { BlockNewRequests: true, Locked: false }
+            Notifications: { BlockNewRequests: true, Locked: false }
+        prefs:
+          permissions.default.geo: 2
+          permissions.default.desktop-notification: 2
+
+  - id: privacy.device-apis
+    title: Block hardware access APIs
+    cs:
+      title: "Blokovat rozhraní pro přístup k hardwaru"
+      description: "Weby nemohou žádat o USB, sériový port, HID, Bluetooth ani pohybové senzory. Výjimky pro jednotlivé weby jsou možné."
+    description: Websites cannot ask for USB, serial, HID, Bluetooth or motion sensors. Per-site exceptions still possible.
+    risk: safe
+    apply:
+      chromium:
+        policies:
+          DefaultSensorsSetting: 2
+          DefaultSerialGuardSetting: 2
+          DefaultWebBluetoothGuardSetting: 2
+          DefaultWebHidGuardSetting: 2
+          DefaultWebUsbGuardSetting: 2
+    notes:
+      - Firefox does not implement these APIs.
+
+  - id: privacy.webrtc-ip
+    title: Prevent WebRTC IP leaks
+    cs:
+      title: "Zabránit únikům IP adresy přes WebRTC"
+      description: "Zabrání WebRTC prozradit místní/skutečnou IP adresu (důležité s VPN)."
+    description: Stops WebRTC from exposing local/real IP addresses (relevant with VPNs).
+    risk: may-break
+    notes:
+      - Can break or degrade video calls (Meet, Teams, Discord in browser).
+    skip_for: [edge]
+    apply:
+      chromium:
+        policies:
+          WebRtcIPHandling: disable_non_proxied_udp
+      gecko:
+        prefs:
+          media.peerconnection.ice.default_address_only: true
+          media.peerconnection.ice.no_host: true
+
+  - id: privacy.form-history
+    title: Disable form and search history
+    cs:
+      title: "Vypnout historii formulářů a vyhledávání"
+    risk: changes-behavior
+    apply:
+      gecko:
+        policies:
+          DisableFormHistory: true
+        prefs:
+          browser.formfill.enable: false
+      chromium:
+        policies:
+          AutofillSettings:
+            - { url_pattern: "*", blocked_types: [contact_info, identity_docs, travel] }
+    notes:
+      - AutofillSettings replaces AutofillAddressEnabled (deprecated in Chrome 156); the value above is Google's documented equivalent of AutofillAddressEnabled=false.
+
+  - id: privacy.remote-download-check
+    title: Do not send download metadata for remote checks
+    cs:
+      title: "Neposílat údaje o stažených souborech ke vzdálené kontrole"
+      description: "Firefox posílá otisky stažených spustitelných souborů do Google Safe Browsing; tohle ponechá jen kontrolu proti místnímu seznamu."
+    description: Firefox sends hashes of downloaded executables to Google Safe Browsing; this keeps only the local list check.
+    risk: changes-behavior
+    notes:
+      - Local Safe Browsing protection stays on. Slightly weaker detection of new malware.
+    apply:
+      gecko:
+        prefs:
+          browser.safebrowsing.downloads.remote.enabled: false
+
+  - id: privacy.referrer-trim
+    title: Trim cross-site referrers
+    cs:
+      title: "Zkrátit referrer mezi weby"
+      description: "Jiným webům pošle jen původ (ne celou adresu)."
+    description: Sends only the origin (not the full URL) to other sites.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          network.http.referer.XOriginTrimmingPolicy: 2
+
+  - id: privacy.windows-data-sharing
+    title: Stop Edge sharing data with Windows
+    cs:
+      title: "Zastavit sdílení dat Edge s Windows"
+      description: "Přestane sdílet data z prohlížení s vyhledáváním Windows, službami karet a odkazy „sdíleno s vámi“."
+    description: Stops sharing browsing data with Windows search, tab services and "shared with you" links.
+    risk: safe
+    apply:
+      edge:
+        policies:
+          LocalBrowserDataShareEnabled: false
+          TabServicesEnabled: false
+          SharedLinksEnabled: false
+
+  - id: privacy.clear-on-exit
+    title: Clear browsing data on exit
+    cs:
+      title: "Mazat data prohlížení při zavření"
+      description: "Při zavření prohlížeče smaže cookies, mezipaměť a historii."
+    description: Deletes cookies, cache and history when the browser closes.
+    risk: may-break
+    notes:
+      - Logs you out of every site on each restart.
+      - "Edge: ClearBrowsingDataOnExit would also delete history and passwords, so it is intentionally not mapped; Edge has no cookies-only equivalent"
+    params:
+      - id: keep_history
+        type: bool
+        default: true
+    apply:
+      chromium:
+        policies:
+          ClearBrowsingDataOnExitList: [cookies_and_other_site_data, cached_images_and_files]
+      edge:
+        policies:
+          ClearBrowsingDataOnExitList: ~  # Edge does not have this policy
+      gecko:
+        policies:
+          SanitizeOnShutdown: { Cache: true, Cookies: true, Sessions: true, Locked: false }
+
+  - id: privacy.disk-cache
+    title: Keep cache in memory only
+    cs:
+      title: "Mezipaměť jen v paměti"
+      description: "Vypne mezipaměť na disku, takže stránky nezanechají na disku soubory mezipaměti."
+    description: Disables the on-disk cache so pages leave no cache files on disk.
+    risk: changes-behavior
+    tags: [performance-tradeoff]
+    apply:
+      gecko:
+        prefs:
+          browser.cache.disk.enable: false
+          browser.privatebrowsing.forceMediaMemoryCache: true
+          media.memory_cache_max_size: 65536
+
+  # ------------------------------------------------------------------ added from the 2026-11 research pass
+  - id: privacy.google-services
+    title: Stop small Google background services
+    cs:
+      title: "Zastavit drobné služby Google na pozadí"
+      description: "Žádné dotazy na síťový čas, žádné cloudové popisy obrázků pro čtečky obrazovky, weby nemohou zjišťovat uložené platební metody."
+    description: No network-time pings, no cloud image descriptions for screen readers, websites cannot probe for saved payment methods.
+    risk: safe
+    apply:
+      chromium:
+        policies:
+          BrowserNetworkTimeQueriesEnabled: false
+          AccessibilityImageLabelsEnabled: false
+          PaymentMethodQueryEnabled: false
+
+  - id: privacy.cloud-translate
+    title: Disable cloud page translation
+    cs:
+      title: "Vypnout překlad stránek v cloudu"
+      description: "Chrome a Edge posílají text stránky k překladu Googlu / Microsoftu. Firefox překládá v zařízení a netýká se ho to."
+    description: Chrome and Edge send the page text to Google / Microsoft to translate it. Firefox translates on-device and is not affected.
+    risk: changes-behavior
+    apply:
+      chromium:
+        policies:
+          TranslateEnabled: false
+          LiveTranslateEnabled: false
+      edge:
+        policies:
+          TranslateEnabled: false
+          LiveTranslateEnabled: ~  # Edge does not have this policy
+
+  - id: privacy.edge-online-services
+    title: Edge - fewer online helpers
+    cs:
+      title: "Edge – méně online pomocníků"
+      description: "Žádné cloudové hlasy pro převod textu na řeč, žádné návrhy ze schránky v adresním řádku, žádné výjimky pro transparentnost reklam v ochraně před sledováním."
+    description: No cloud text-to-speech voices, no clipboard suggestions in the address bar, no ads-transparency exceptions in tracking prevention.
+    risk: safe
+    apply:
+      edge:
+        policies:
+          ConfigureOnlineTextToSpeech: false
+          AddressBarClipboardSuggestEnabled: false
+          AdsTransparencyEnabled: false
+
+  - id: privacy.sessionstore
+    title: Do not store form data and cookies in the session file
+    cs:
+      title: "Neukládat data formulářů a cookies do souboru relace"
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          browser.sessionstore.privacy_level: 2
+
+  - id: privacy.disk-traces
+    title: Leave fewer traces on disk
+    cs:
+      title: "Zanechat na disku méně stop"
+      description: "Žádné favicony v souborech zástupců, mazat dočasné soubory otevřené externími aplikacemi, stahování začíná v dočasné složce."
+    description: No favicons in shortcut files, delete temp files opened with external apps, downloads start in a temp folder.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          browser.shell.shortcutFavicons: false
+          browser.helperApps.deleteTempFileOnExit: true
+          browser.download.start_downloads_in_tmp_dir: true
+
+  - id: privacy.csp-reports
+    title: Do not send CSP violation reports
+    cs:
+      title: "Neposílat hlášení o porušení CSP"
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          security.csp.reporting.enabled: false
+
+  - id: privacy.connectivity-checks
+    title: Disable captive-portal and connectivity checks
+    cs:
+      title: "Vypnout kontroly přihlašovacích portálů a připojení"
+      description: "Firefox se při každé změně sítě ozývá serverům Mozilly."
+    description: Firefox pings Mozilla servers on every network change.
+    risk: changes-behavior
+    notes:
+      - Hotel / airport Wi-Fi login pages are no longer detected automatically - open any http:// site to trigger them.
+    apply:
+      gecko:
+        prefs:
+          network.captive-portal-service.enabled: false
+          network.connectivity-service.enabled: false
+
+  - id: privacy.os-geolocation
+    title: Do not use the operating system location service
+    cs:
+      title: "Nepoužívat službu určování polohy systému"
+      description: "Weby s povolením k poloze dostanou jen méně přesnou polohu podle sítě (nebo žádnou)."
+    description: Websites with location permission get only the less precise network-based location (or none).
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          geo.provider.ms-windows-location: false
+          geo.provider.use_corelocation: false
+          geo.provider.use_geoclue: false
+
+  - id: privacy.region-lookup
+    title: No region lookups and search-engine updates
+    cs:
+      title: "Bez zjišťování regionu a aktualizací vyhledávačů"
+      description: "Firefox vás přestane lokalizovat podle IP kvůli regionálnímu výchozímu nastavení a přestane přijímat změny vyhledávačů od výrobce."
+    description: Firefox stops geolocating you by IP to pick regional defaults and stops vendor-pushed search engine changes.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          browser.region.network.url: ""
+          browser.region.update.enabled: false
+          browser.search.update: false
+
+  - id: privacy.visited-links
+    title: Do not colour visited links
+    cs:
+      title: "Nebarvit navštívené odkazy"
+      description: "Uzavře klasický postranní kanál pro zjišťování historie (arkenfox 0820)."
+    description: Closes the classic history-sniffing side channel (arkenfox 0820).
+    risk: changes-behavior
+    apply:
+      gecko:
+        prefs:
+          layout.css.visited_links_enabled: false
+
+  - id: privacy.containers
+    title: Container tabs
+    cs:
+      title: "Kontejnerové karty"
+      description: "Oddělené cookies pro práci / soukromí / nakupování v jednom okně (arkenfox 1701, výchozí v LibreWolf)."
+    description: Separate cookies for work / personal / shopping in one window (arkenfox 1701, LibreWolf default).
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          privacy.userContext.enabled: true
+          privacy.userContext.ui.enabled: true
+
+  - id: privacy.passkey-attestation
+    title: No device attestation for passkeys
+    cs:
+      title: "Bez ověření zařízení u přístupových klíčů"
+      description: "Weby nemohou zjistit výrobce a model vašeho bezpečnostního klíče."
+    description: Websites cannot ask for the make and model of your security key.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          security.webauthn.always_allow_direct_attestation: false
+
+  - id: privacy.hyperlink-pings
+    title: Block hyperlink auditing pings
+    cs:
+      title: "Blokovat sledovací pingy odkazů"
+      description: "Zastaví požadavky <a ping> pro sledování kliknutí."
+    description: Stops <a ping> click-tracking requests.
+    risk: safe
+    apply:
+      chromium:
+        shortcut: { args: ["--no-pings"] }
+      ungoogled:
+        flags:
+          no-pings: true
+      gecko:
+        prefs:
+          browser.send_pings: false
+    notes:
+      - Chromium has no policy for this; the switch is added to the launcher.
+
+  - id: privacy.brave-referrers
+    title: Brave - cap referrers
+    cs:
+      title: "Brave – omezit referrer"
+      description: "Ignoruje benevolentní pravidla referreru na webech a mezi weby pošle nanejvýš původ."
+    description: Ignore sites' permissive referrer policies and send at most the origin cross-site.
+    risk: safe
+    apply:
+      brave:
+        policies:
+          DefaultBraveReferrersSetting: 2
+
+  - id: privacy.safari
+    title: Safari privacy settings
+    cs:
+      title: "Nastavení soukromí v Safari"
+      description: "Skrýt IP před sledovacími prvky, bez měření reklam šetrného k soukromí, zapnuté varování před podvodnými weby."
+    description: Hide IP from trackers, no privacy-preserving ad measurement, fraudulent-website warning on.
+    risk: safe
+    apply:
+      safari:
+        defaults:
+          WebKitPreferences.privateClickMeasurementEnabled: false
+          WarnAboutFraudulentWebsites: true
+        verify: "Keys for 'Hide IP address from trackers' and 'Advanced tracking and fingerprinting protection'."

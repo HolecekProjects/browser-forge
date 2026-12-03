@@ -1,0 +1,213 @@
+category: performance
+title: Performance
+cs:
+  title: "Výkon"
+features:
+
+  - id: perf.background
+    title: Do not keep the browser running in the background
+    cs:
+      title: "Nenechávat prohlížeč běžet na pozadí"
+      description: "Prohlížeč se po zavření úplně ukončí a Edge se přestane předem načítat při startu Windows."
+    description: The browser fully exits when closed, and Edge stops preloading at Windows startup.
+    risk: changes-behavior
+    notes:
+      - Edge Startup Boost makes Edge start faster; disabling it frees RAM but the first launch is slower.
+      - Background apps / push notifications from closed browsers stop working.
+    apply:
+      chromium:
+        policies:
+          BackgroundModeEnabled: false
+      edge:
+        policies:
+          StartupBoostEnabled: false
+
+  - id: perf.edge-asset-delivery
+    title: Stop Edge background asset downloads
+    cs:
+      title: "Zastavit stahování prostředků Edge na pozadí"
+      description: "Služba Asset Delivery v Edge stahuje na pozadí konfigurační soubory a modely strojového učení pro různé funkce."
+    description: Edge's Asset Delivery Service downloads config files and machine-learning models for various features in the background.
+    risk: changes-behavior
+    conflicts_with: [security.edge-scam-protection]
+    notes:
+      - Features that need those models stop working - including the scareware blocker (security.edge-scam-protection). Microsoft does not publish the full list.
+    apply:
+      edge:
+        policies:
+          EdgeAssetDeliveryServiceEnabled: false
+
+  - id: perf.firefox-tuning
+    title: Firefox performance tuning (Betterfox Fastfox)
+    cs:
+      title: "Ladění výkonu Firefoxu (Betterfox Fastfox)"
+      description: "Větší mezipaměti, víc souběžných spojení, rychlejší interval vykreslování. Převzato z Betterfoxu."
+    description: Larger caches, more parallel connections, faster paint interval. Taken from Betterfox.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          content.notify.interval: 100000
+          gfx.canvas.accelerated.cache-size: 512
+          gfx.content.skia-font-cache-size: 20
+          media.cache_readahead_limit: 3600
+          media.cache_resume_threshold: 1800
+          image.mem.decode_bytes_at_a_time: 32768
+          network.http.max-connections: 1800
+          network.http.max-persistent-connections-per-server: 10
+          network.http.max-urgent-start-excessive-connections-per-host: 5
+          network.http.request.max-start-delay: 5
+          network.dnsCacheExpiration: 3600
+          browser.sessionstore.interval: 60000
+    notes:
+      - Re-check against Betterfox on every Firefox major release; values change.
+
+  - id: perf.firefox-smooth-scroll
+    title: Firefox smooth scrolling profile
+    cs:
+      title: "Profil plynulého posouvání ve Firefoxu"
+      description: "Vyberte pocit z posouvání (Betterfox Smoothfox)."
+    description: Choose a scrolling feel (Betterfox Smoothfox).
+    risk: safe
+    params:
+      - id: profile
+        type: choice
+        default: natural
+        choices:
+          sharpen: { overscroll: true, smoothScroll: true, msdPhysics: false, min_line_scroll_amount: 10, durationMinMS: 80, currentVelocityWeighting: "0.15", stopDecelerationWeighting: "0.6", delta_multiplier_y: null, continuousMotionMaxDeltaMS: null, motionBeginSpringConstant: null, regularSpringConstant: null, slowdownMinDeltaMS: null, slowdownMinDeltaRatio: null, slowdownSpringConstant: null }
+          instant: { overscroll: true, smoothScroll: true, msdPhysics: false, min_line_scroll_amount: null, durationMinMS: null, currentVelocityWeighting: null, stopDecelerationWeighting: null, delta_multiplier_y: 275, continuousMotionMaxDeltaMS: null, motionBeginSpringConstant: null, regularSpringConstant: null, slowdownMinDeltaMS: null, slowdownMinDeltaRatio: null, slowdownSpringConstant: null }
+          smooth: { overscroll: true, smoothScroll: true, msdPhysics: true, min_line_scroll_amount: null, durationMinMS: null, currentVelocityWeighting: null, stopDecelerationWeighting: null, delta_multiplier_y: 300, continuousMotionMaxDeltaMS: null, motionBeginSpringConstant: null, regularSpringConstant: null, slowdownMinDeltaMS: null, slowdownMinDeltaRatio: null, slowdownSpringConstant: null }
+          natural: { overscroll: true, smoothScroll: true, msdPhysics: true, min_line_scroll_amount: null, durationMinMS: null, currentVelocityWeighting: "1", stopDecelerationWeighting: "1", delta_multiplier_y: 300, continuousMotionMaxDeltaMS: 12, motionBeginSpringConstant: 600, regularSpringConstant: 650, slowdownMinDeltaMS: 25, slowdownMinDeltaRatio: "2", slowdownSpringConstant: 250 }
+    apply:
+      gecko:
+        prefs:
+          apz.overscroll.enabled: "{profile.overscroll}"
+          general.smoothScroll: "{profile.smoothScroll}"
+          general.smoothScroll.msdPhysics.enabled: "{profile.msdPhysics}"
+          mousewheel.min_line_scroll_amount: "{profile.min_line_scroll_amount}"
+          general.smoothScroll.mouseWheel.durationMinMS: "{profile.durationMinMS}"
+          general.smoothScroll.currentVelocityWeighting: "{profile.currentVelocityWeighting}"
+          general.smoothScroll.stopDecelerationWeighting: "{profile.stopDecelerationWeighting}"
+          mousewheel.default.delta_multiplier_y: "{profile.delta_multiplier_y}"
+          general.smoothScroll.msdPhysics.continuousMotionMaxDeltaMS: "{profile.continuousMotionMaxDeltaMS}"
+          general.smoothScroll.msdPhysics.motionBeginSpringConstant: "{profile.motionBeginSpringConstant}"
+          general.smoothScroll.msdPhysics.regularSpringConstant: "{profile.regularSpringConstant}"
+          general.smoothScroll.msdPhysics.slowdownMinDeltaMS: "{profile.slowdownMinDeltaMS}"
+          general.smoothScroll.msdPhysics.slowdownMinDeltaRatio: "{profile.slowdownMinDeltaRatio}"
+          general.smoothScroll.msdPhysics.slowdownSpringConstant: "{profile.slowdownSpringConstant}"
+    notes:
+      - Values copied from Betterfox Smoothfox.js; null = pref not written for that profile.
+
+  - id: perf.memory-saver
+    title: Memory saver / sleeping tabs
+    cs:
+      title: "Spořič paměti / uspávání karet"
+      description: "Uvolní z paměti karty, které jste chvíli nepoužili, a tím uvolní RAM."
+    description: Unloads tabs you have not used for a while to free RAM.
+    risk: changes-behavior
+    params:
+      - id: level
+        type: choice
+        default: balanced
+        choices:
+          moderate: { chrome: 0, edge_timeout: 7200 }
+          balanced: { chrome: 1, edge_timeout: 1800 }
+          maximum: { chrome: 2, edge_timeout: 300 }
+    apply:
+      chrome:
+        policies:
+          HighEfficiencyModeEnabled: true
+          MemorySaverModeSavings: "{level.chrome}"
+      brave:
+        policies:
+          HighEfficiencyModeEnabled: true
+          MemorySaverModeSavings: "{level.chrome}"
+      edge:
+        policies:
+          SleepingTabsEnabled: true
+          SleepingTabsTimeout: "{level.edge_timeout}"
+      gecko:
+        prefs:
+          browser.tabs.unloadOnLowMemory: true
+    notes:
+      - Firefox only unloads tabs when the system runs low on memory.
+
+  - id: perf.energy-saver
+    title: Energy saver on battery
+    cs:
+      title: "Spořič energie na baterii"
+      description: "Omezí činnost na pozadí a snímkovou frekvenci, když notebook neběží ze sítě."
+    description: Limits background activity and frame rate when the laptop is unplugged.
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          BatterySaverModeAvailability: 1
+      edge:
+        policies:
+          EfficiencyMode: 2
+
+  - id: perf.tab-freezing
+    title: Freeze background tabs
+    cs:
+      title: "Zmrazit karty na pozadí"
+      description: "Pozastaví JavaScript v kartách, které jsou delší dobu na pozadí (Chrome 155+)."
+    description: Pauses JavaScript in tabs that have been in the background for a while (Chrome 155+).
+    risk: changes-behavior
+    notes:
+      - Web apps that must keep running in the background (music, chat) are exempt automatically when playing audio; add others to TabDiscardingExceptions.
+    apply:
+      chrome:
+        policies:
+          BackgroundTabFreezingEnabled: true
+
+  - id: perf.hardware-acceleration
+    title: Hardware acceleration
+    cs:
+      title: "Hardwarová akcelerace"
+      description: "Vypněte akceleraci GPU, abyste obešli chyby grafického ovladače (blikání, černé video, pády) – nebo ji vynuťte."
+    description: Turn GPU acceleration off to work around graphics driver bugs (flickering, black video, crashes) - or force it on.
+    risk: changes-behavior
+    params:
+      - id: enabled
+        type: bool
+        default: false
+    apply:
+      chromium:
+        policies:
+          HardwareAccelerationModeEnabled: "{enabled}"
+      gecko:
+        policies:
+          HardwareAcceleration: "{enabled}"
+
+  - id: perf.firefox-session-writes
+    title: Fewer session-file writes (SSD wear)
+    cs:
+      title: "Méně zápisů souboru relace (opotřebení SSD)"
+      description: "Ukládá relaci každých 60 s místo 15 s a karty obnovuje líně."
+    description: Save the session every 60 s instead of every 15 s and restore tabs lazily.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          browser.sessionstore.interval: 60000
+          browser.sessionstore.restore_on_demand: true
+          browser.sessionstore.restore_tabs_lazily: true
+
+  - id: perf.cache-size
+    title: Disk cache size
+    cs:
+      title: "Velikost mezipaměti na disku"
+    risk: safe
+    params:
+      - id: megabytes
+        type: number
+        default: 512
+    apply:
+      chromium:
+        policies:
+          DiskCacheSize: "{megabytes * 1048576}"
+      gecko:
+        prefs:
+          browser.cache.disk.smart_size.enabled: false
+          browser.cache.disk.capacity: "{megabytes * 1024}"

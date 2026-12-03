@@ -1,0 +1,181 @@
+# Presets are cumulative: each one extends the previous.
+# include/exclude accept feature ids or globs ("ai.*").
+# A preset never includes features with risk: may-break unless listed explicitly.
+
+presets:
+  minimal:
+    title: Just the browser
+    cs:
+      title: "Jen prohlížeč"
+      description: "Odstraní AI, reklamy, propagaci a otravné výzvy. Nic, co používáte, nepřestane fungovat."
+    description: Removes AI, ads, promotions and nags. Nothing you use stops working.
+    include:
+      - ai.*
+      - promo.*
+      - ui.first-run
+      - ui.default-browser-nag
+      - ui.sidebar
+      - ui.edge-extras
+      - ui.edge-windows-integration
+      - ui.edge-newtab-searchbox
+      - ui.chrome-labs
+      - ui.brave-wallet
+      - ui.brave-vpn
+      - ui.brave-talk
+      - ui.brave-misc
+      - ui.firefox-clean
+      - ui.edge-toolbar
+      - ui.chrome-clutter
+      - ui.firefox-urlbar-extras
+      - search.remove-commercial-engines
+      - behave.no-restore-bubble
+      - look.firefox-newtab-widgets
+
+  balanced:
+    title: Balanced (recommended)
+    cs:
+      title: "Vyvážený (doporučeno)"
+      description: "Jen prohlížeč + bez telemetrie + nízkorizikové soukromí a bezpečnost."
+    description: Minimal + no telemetry + low-risk privacy and security.
+    extends: minimal
+    include:
+      - telemetry.*
+      - accounts.no-implicit-signin
+      - privacy.ad-topics
+      - privacy.gpc
+      - privacy.brave-hardening
+      - privacy.error-page-services
+      - privacy.cloud-spellcheck
+      - privacy.device-apis
+      - privacy.referrer-trim
+      - privacy.windows-data-sharing
+      - security.idn-punycode
+      - security.pdf-scripting
+      - security.tls-hardening
+      - privacy.google-services
+      - privacy.edge-online-services
+      - privacy.sessionstore
+      - privacy.disk-traces
+      - privacy.csp-reports
+      - privacy.os-geolocation
+      - privacy.region-lookup
+      - privacy.passkey-attestation
+      - privacy.hyperlink-pings
+      - privacy.brave-referrers
+      - privacy.safari
+      - security.download-protection
+      - security.edge-scam-protection
+      - security.ech
+      - security.mozilla-privileges
+
+  privacy:
+    title: Privacy
+    cs:
+      title: "Soukromí"
+      description: "Vyvážený + přísná ochrana před sledováním, méně úniků dat a uBlock Origin (instalovaný politikou). Některé weby mohou potřebovat výjimku."
+    description: Balanced + strict tracking protection, fewer data leaks and uBlock Origin (installed by policy). A few sites may need exceptions.
+    extends: balanced
+    include:
+      - privacy.tracking-protection-strict
+      - privacy.third-party-cookies
+      - privacy.search-suggestions
+      - privacy.network-prediction
+      - privacy.site-permissions
+      - privacy.form-history
+      - privacy.remote-download-check
+      - privacy.cloud-translate
+      - privacy.connectivity-checks
+      - privacy.containers
+      - security.https-only
+      # Force-installed by policy: it cannot be removed in the browser until the feature is reverted,
+      # so it is not in balanced (task 0022).
+      - ext.adblock
+
+  paranoid:
+    title: Paranoid
+    cs:
+      title: "Paranoidní"
+      description: "Soukromí + bez účtů, šifrované DNS, ochrana WebRTC, mazání dat při zavření. Počítejte s tím, že se něco rozbije."
+    description: Privacy + no accounts, encrypted DNS, WebRTC protection, clear data on exit. Expect things to break.
+    extends: privacy
+    allow_may_break: true
+    include:
+      - accounts.disable-signin
+      - accounts.disable-sync
+      - privacy.webrtc-ip
+      - privacy.clear-on-exit
+      - privacy.disk-cache
+      - security.dns-over-https
+
+  hardened:
+    title: Hardened (LibreWolf level)
+    cs:
+      title: "Zocelený (úroveň LibreWolf)"
+      description: "Paranoidní + resistFingerprinting ve Firefoxu, přísné HTTPS/TLS, CRLite, bez DRM/WebGPU, ochrana proti únikům mimo proxy, uzamčená rozšíření a sandbox. Zhruba to, co dodává LibreWolf."
+    description: Paranoid + Firefox resistFingerprinting, strict HTTPS/TLS, CRLite, no DRM/WebGPU, proxy-leak protection, locked-down extensions and sandbox. Roughly what LibreWolf ships.
+    extends: paranoid
+    allow_may_break: true
+    include:
+      - hard.rfp
+      - hard.webgpu-off
+      - hard.drm-off
+      - hard.https-strict
+      - hard.mixed-content
+      - hard.tls-strict
+      - hard.cert-revocation
+      - hard.sandbox-enforce
+      - hard.proxy-leaks
+      - hard.deny-powerful-apis
+      - hard.window-manipulation
+      - hard.extensions-lockdown
+      - privacy.visited-links
+      - hard.edge-enhanced-security
+
+  fortress:
+    title: Fortress (arkenfox + optional hardening)
+    cs:
+      title: "Pevnost (arkenfox + volitelné zocelení)"
+      description: "Zocelený + bez JIT, bez WebAssembly, bez WebGL/WebRTC, vypnuté vzácné parsery, přísné připínání certifikátů, vždy anonymní režim. Pro vysoce ohrožené uživatele; mnoho webů se rozbije."
+    description: Hardened + no JIT, no WebAssembly, no WebGL/WebRTC, rare parsers off, strict cert pinning, always-private. For high-risk users; many sites will break.
+    extends: hardened
+    allow_may_break: true
+    include:
+      - hard.jit-off
+      - hard.wasm-off
+      - hard.webgl-off
+      - hard.webrtc-off
+      - hard.reduce-attack-surface
+      - hard.cert-pinning-strict
+      - hard.site-shortcuts
+      - hard.always-private
+      - hard.brave-forget-storage
+      - hard.ungoogled-anti-fingerprinting
+
+# Add-on sets that can be combined with any preset.
+addons:
+  performance:
+    title: Performance
+    cs:
+      title: "Výkon"
+    include:
+      - perf.background
+      - perf.firefox-tuning
+      - perf.memory-saver
+      - perf.energy-saver
+      - perf.firefox-session-writes
+      - ai.on-device-model
+  customization:
+    title: Customization
+    cs:
+      title: "Přizpůsobení"
+    include:
+      - ui.firefox-customization
+      - search.firefox-urlbar
+      - look.full-urls
+      - look.home-button
+      - behave.firefox-qol
+      - behave.download-ui
+      - behave.middle-click
+      - behave.keep-window-last-tab
+      - behave.popups-to-tabs
+      - behave.close-confirmation

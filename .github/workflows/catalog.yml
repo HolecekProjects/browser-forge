@@ -1,0 +1,40 @@
+name: catalog
+ 
+on:
+  push:
+    branches: [main]
+    paths: ["catalog/**", "tools/**", "research/**", ".github/workflows/catalog.yml"]
+  pull_request:
+    paths: ["catalog/**", "tools/**", "research/**", "docs/**"]
+  workflow_dispatch:
+ 
+permissions:
+  contents: write
+ 
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Validate catalog (schema + safety rules)
+        run: python3 tools/catalog.py validate
+      - name: Check policy / pref names against upstream inventories
+        run: python3 tools/inventory.py check
+      - name: Regenerate docs
+        run: python3 tools/catalog.py docs
+      - name: Pull request - generated docs must be committed
+        if: github.event_name == 'pull_request'
+        run: git diff --exit-code docs/
+      - name: Main - commit regenerated docs
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add docs/FEATURES.md docs/BROWSERS.md docs/VERIFY.md
+          git diff --cached --quiet || git commit -m "docs: regenerate from catalog"
+          git push
+ 

@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+/target/
+node_modules/
+/out/
+collect-out/
+_to_delete/
+.DS_Store
+
+# Release packages (built locally, published only by the release workflow)
+/dist/
+# Verification work (throwaway browser profiles, raw screenshots, backups): never in the repo.
+# The harness keeps it outside the repository (C:\dev\verify-work); these patterns are a second line.
+verify-work/
+udd-*/
+profile-A/
+profile-B/
+*-window.png

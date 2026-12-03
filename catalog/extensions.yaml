@@ -1,0 +1,67 @@
+# Every ID below was checked against the live store APIs on 2026-11-23
+# (Chrome update service, Edge getproductdetailsbycrxid, AMO /api/v5/addons/addon/<slug>).
+#
+# Extension sources per store. The planner picks the entry matching the browser's store.
+# chrome_store applies to Chrome, Brave, Chromium (via Chrome Web Store).
+stores:
+  chrome_store:
+    update_url: https://clients2.google.com/service/update2/crx
+  edge_store:
+    update_url: https://edge.microsoft.com/extensionwebstorebase/v1/crx
+  amo:
+    install_url: "https://addons.mozilla.org/firefox/downloads/latest/{slug}/latest.xpi"
+
+browser_store:
+  chrome: chrome_store
+  brave: chrome_store
+  chromium: chrome_store
+  ungoogled-chromium: chrome_store
+  edge: edge_store
+  gecko: amo
+
+extensions:
+  ublock-origin:
+    name: uBlock Origin
+    chrome_store: { id: ddkjiahejlhfcafbddmgiahcphecmpfh, name: uBlock Origin Lite }   # MV2 uBO no longer installs in Chrome
+    edge_store: { id: odfafepnkmbhccpbejgmiehpchacaeak, requires: ext.edge-manifest-v2, fallback_id: cimighlppcgcoapaliogpjjdehbnofhn }
+    amo: { id: uBlock0@raymondhill.net, slug: ublock-origin }
+
+  istilldontcareaboutcookies:
+    name: I still don't care about cookies
+    chrome_store: { id: edibdbjcniadpccecjdfdjjppcpchdlm }
+    edge_store: { id: kkacdgacpkediooahopgcbdahlpipheh }
+    amo: { id: idcac-pub@guus.ninja, slug: istilldontcareaboutcookies }
+
+  bitwarden:
+    name: Bitwarden
+    chrome_store: { id: nngceckbapebfimnlniiiahkandclblb }
+    edge_store: { id: jbkfoedolllekgbhcbcoahefnbanhhlh }
+    amo: { id: "{446900e4-71c2-419f-a6a7-df9c091e268b}", slug: bitwarden-password-manager }
+
+  sponsorblock:
+    name: SponsorBlock
+    chrome_store: { id: mnjggcdmjocbbbhaepdhchncahnbgone }
+    edge_store: { id: mbmgnelfcpoecdepckhlhegpcehmpmji }
+    amo: { id: sponsorBlocker@ajay.app, slug: sponsorblock }
+
+  dark-reader:
+    name: Dark Reader
+    chrome_store: { id: eimadpbcbfnmbkopoojfekhnkhdbieeh }
+    edge_store: { id: ifoakfbpdcdoeenechcleahebpibofpc }
+    amo: { id: addon@darkreader.org, slug: darkreader }
+
+  multi-account-containers:
+    name: Firefox Multi-Account Containers
+    amo: { id: "@testpilot-containers", slug: multi-account-containers }
+
+  keepassxc-browser:
+    name: KeePassXC-Browser
+    chrome_store: { id: oboonakemofpalcgghocfoadofidjkkk }
+    edge_store: { id: pdffhmdngciaglkoonimfcmckehcpafo }
+    amo: { id: keepassxc-browser@keepassxc.org, slug: keepassxc-browser }
+
+  consent-o-matic:
+    name: Consent-O-Matic
+    chrome_store: { id: mdjildafknihdffpkfmmpnpoiajfjnjd }
+    edge_store: { from: chrome_store, requires: ext.edge-chrome-store }   # not published on Edge Add-ons
+    amo: { id: gdpr@cavi.au.dk, slug: consent-o-matic }

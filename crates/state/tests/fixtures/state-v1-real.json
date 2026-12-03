@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "time": "2026-11-24T16:47:12Z",
+      "tool_version": "0.1.0",
+      "browser": "chromium",
+      "hive": "HKLM",
+      "key": "SOFTWARE\\Policies\\Chromium",
+      "name": "DevToolsGenAiSettings",
+      "features": [
+        "ai.devtools"
+      ],
+      "before": null,
+      "after": {
+        "type": "dword",
+        "value": 2
+      },
+      "created_keys": [],
+      "status": "reverted",
+      "reverted_at": "2026-11-24T16:47:18Z",
+      "backup": "backup-20261124T164712Z-chromium.reg"
+    },
+    {
+      "time": "2026-11-24T20:10:46Z",
+      "tool_version": "0.1.0",
+      "browser": "edge",
+      "hive": "HKLM",
+      "key": "SOFTWARE\\Policies\\Microsoft\\Edge",
+      "name": "CopilotPageContext",
+      "features": [
+        "ai.assistant"
+      ],
+      "before": null,
+      "after": {
+        "type": "dword",
+        "value": 0
+      },
+      "created_keys": [
+        "SOFTWARE\\Policies\\Microsoft\\Edge"
+      ],
+      "status": "applied",
+      "reverted_at": null,
+      "backup": "backup-20261124T201046Z-edge.reg"
+    },
+    {
+      "time": "2026-11-25T18:16:16Z",
+      "tool_version": "0.1.0",
+      "browser": "chrome",
+      "hive": "HKLM",
+      "key": "SOFTWARE\\Policies\\Google\\Chrome",
+      "name": "GeminiSettings",
+      "features": [
+        "ai.assistant"
+      ],
+      "before": null,
+      "after": {
+        "type": "dword",
+        "value": 1
+      },
+      "created_keys": [
+        "SOFTWARE\\Policies\\Google",
+        "SOFTWARE\\Policies\\Google\\Chrome"
+      ],
+      "status": "applied",
+      "reverted_at": null,
+      "backup": "backup-20261125T181616Z-chrome.reg"
+    },
+    {
+      "time": "2026-11-25T17:14:27Z",
+      "tool_version": "0.1.0",
+      "browser": "brave",
+      "hive": "HKLM",
+      "key": "SOFTWARE\\Policies\\BraveSoftware\\Brave",
+      "name": "BraveAIChatEnabled",
+      "features": [
+        "ai.assistant"
+      ],
+      "before": null,
+      "after": {
+        "type": "dword",
+        "value": 0
+      },
+      "created_keys": [],
+      "status": "reverted",
+      "reverted_at": "2026-11-25T17:17:37Z",
+      "backup": "backup-20261125T171427Z-brave.reg"
+    },
+    {
+      "time": "2026-11-24T20:10:46Z",
+      "tool_version": "0.1.0",
+      "browser": "edge",
+      "hive": "HKLM",
+      "key": "SOFTWARE\\Policies\\Microsoft\\Edge",
+      "name": "CopilotPageContext",
+      "features": [
+        "ai.assistant"
+      ],
+      "before": null,
+      "after": {
+        "type": "dword",
+        "value": 0
+      },
+      "created_keys": [
+        "SOFTWARE\\Policies\\Microsoft\\Edge"
+      ],
+      "status": "applied",
+      "reverted_at": null,
+      "backup": "backup-20261124T201046Z-edge.reg"
+    },
+    {
+      "time": "2026-11-24T17:14:09Z",
+      "tool_version": "0.1.0",
+      "browser": "edge",
+      "hive": "HKLM",
+      "key": "SOFTWARE\\Policies\\Microsoft\\Edge",
+      "name": "NewTabPageSearchBox",
+      "features": [
+        "ui.edge-newtab-searchbox"
+      ],
+      "before": null,
+      "after": {
+        "type": "string",
+        "value": "redirect"
+      },
+      "created_keys": [],
+      "status": "reverted",
+      "reverted_at": "2026-11-24T19:59:37Z",
+      "backup": "backup-20261124T171409Z-edge.reg"
+    }
+  ]
+}

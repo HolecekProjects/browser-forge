@@ -1,0 +1,323 @@
+category: interface
+title: Interface & clutter
+cs:
+  title: "Rozhraní a nepořádek"
+features:
+
+  - id: ui.first-run
+    title: Skip first-run wizards and import prompts
+    cs:
+      title: "Přeskočit průvodce prvním spuštěním a výzvy k importu"
+    risk: safe
+    apply:
+      edge:
+        policies:
+          HideFirstRunExperience: true
+          AutoImportAtFirstRun: 4
+          ImportOnEachLaunch: false
+      gecko:
+        policies:
+          OverrideFirstRunPage: ""
+          OverridePostUpdatePage: ""
+          SkipTermsOfUse: true
+          UserMessaging: { SkipOnboarding: true }
+        prefs:
+          browser.aboutwelcome.enabled: false
+          browser.startup.homepage_override.mstone: ignore
+
+  - id: ui.no-browser-import
+    title: Never import data from other browsers
+    cs:
+      title: "Nikdy neimportovat data z jiných prohlížečů"
+      description: "Prohlížeč si sám nepřevezme záložky, hesla, historii, otevřené karty ani automatické vyplňování z jiného prohlížeče."
+    description: The browser does not copy bookmarks, passwords, history, open tabs or autofill data from another browser on its own.
+    risk: safe
+    notes:
+      - "Found by the verification (2026-12-01): Edge 158 started with a window on a fresh profile copied bookmarks, an open tab and autofill data from the default browser, although AutoImportAtFirstRun was 4 and ImportOnEachLaunch false. These per-type import policies are the documented switches; whether they stop that copy on Edge was not re-tested (it would copy the person's data again)."
+      - A manual import from the settings page is also blocked by these policies.
+    apply:
+      chromium:
+        policies:
+          ImportBookmarks: false
+          ImportAutofillFormData: false
+          ImportHistory: false
+          ImportHomepage: false
+          ImportSavedPasswords: false
+          ImportSearchEngine: false
+      edge:
+        policies:
+          ImportBookmarks: ~  # Edge calls it ImportFavorites
+          ImportFavorites: false
+          ImportOpenTabs: false
+          ImportCookies: false
+          ImportExtensions: false
+          ImportPaymentInfo: false
+          ImportShortcuts: false
+          ImportStartupPageSettings: false
+          ImportBrowserSettings: false
+          ImportOnEachLaunch: false
+          AutoImportAtFirstRun: 4
+      gecko:
+        policies:
+          DisableProfileImport: true
+
+  - id: ui.default-browser-nag
+    title: Stop "make me your default browser" prompts
+    cs:
+      title: "Zastavit výzvy „nastavte mě jako výchozí prohlížeč“"
+    risk: safe
+    apply:
+      chromium:
+        policies:
+          DefaultBrowserSettingEnabled: false
+      edge:
+        policies:
+          DefaultBrowserSettingsCampaignEnabled: false
+      gecko:
+        policies:
+          DontCheckDefaultBrowser: true
+        prefs:
+          browser.shell.checkDefaultBrowser: false
+    notes:
+      - DefaultBrowserSettingEnabled=false also hides the "make default" button; the user can still change the default in OS settings.
+
+  - id: ui.sidebar
+    title: Hide vendor sidebars
+    cs:
+      title: "Skrýt postranní panely výrobce"
+      description: "Odstraní postranní panel Edge / centrum Copilotu a postranní panel vyhledávání Google v Chrome."
+    description: Removes the Edge sidebar / Copilot hub and Chrome's Google search side panel.
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          GoogleSearchSidePanelEnabled: false
+          SideSearchEnabled: false
+      edge:
+        policies:
+          HubsSidebarEnabled: false
+          StandaloneHubsSidebarEnabled: false
+          EdgeOpenInSidebarEnabled: false
+          SearchInSidebarEnabled: 2
+
+  - id: ui.edge-extras
+    title: Remove Edge extra features
+    cs:
+      title: "Odstranit doplňkové funkce Edge"
+      description: "Pracovní prostory, Drop, minimenu rychlého hledání, prohlížeč souborů Office, nahrání z telefonu, nabídka Hry."
+    description: Workspaces, Drop, quick-search mini menu, Office file viewer, upload from phone, Games menu.
+    risk: safe
+    apply:
+      edge:
+        policies:
+          EdgeWorkspacesEnabled: false
+          EdgeEDropEnabled: false
+          QuickSearchShowMiniMenu: false
+          QuickViewOfficeFilesEnabled: false
+          UploadFromPhoneEnabled: false
+          AllowGamesMenu: false
+          NewTabPageAppLauncherEnabled: false
+
+  - id: ui.edge-windows-integration
+    title: Remove Edge desktop integrations
+    cs:
+      title: "Odstranit integrace Edge do Windows"
+      description: "Vyhledávací panel Windows, průvodce připnutím na hlavní panel."
+    description: Windows search bar, taskbar pinning wizard.
+    risk: safe
+    apply:
+      edge:
+        policies:
+          SearchbarAllowed: false
+          SearchbarIsEnabledOnStartup: false
+          PinningWizardAllowed: false
+
+  - id: ui.edge-newtab-searchbox
+    title: Edge new tab search box uses the address bar
+    cs:
+      title: "Vyhledávací pole na nové kartě Edge používá adresní řádek"
+      description: "Psaní do vyhledávacího pole nové karty přesune kurzor do adresního řádku (použije váš výchozí vyhledávač místo Bingu)."
+    description: Typing in the new-tab search box moves focus to the address bar (uses your default engine instead of Bing).
+    risk: safe
+    apply:
+      edge:
+        policies:
+          NewTabPageSearchBox: redirect
+
+  - id: ui.chrome-labs
+    title: Hide Chrome Labs button
+    cs:
+      title: "Skrýt tlačítko Chrome Labs"
+    risk: safe
+    skip_for: [edge]
+    apply:
+      chromium:
+        policies:
+          BrowserLabsEnabled: false
+
+  - id: ui.brave-wallet
+    title: Disable Brave Wallet (crypto)
+    cs:
+      title: "Vypnout Brave Wallet (kryptoměny)"
+    risk: safe
+    apply:
+      brave:
+        policies:
+          BraveWalletDisabled: true
+
+  - id: ui.brave-vpn
+    title: Disable Brave VPN promotion
+    cs:
+      title: "Vypnout propagaci Brave VPN"
+    risk: safe
+    apply:
+      brave:
+        policies:
+          BraveVPNDisabled: true
+
+  - id: ui.brave-talk
+    title: Disable Brave Talk
+    cs:
+      title: "Vypnout Brave Talk"
+    risk: safe
+    apply:
+      brave:
+        policies:
+          BraveTalkDisabled: true
+
+  - id: ui.brave-misc
+    title: Disable Brave Playlist, Wayback prompts and email aliases
+    cs:
+      title: "Vypnout Brave Playlist, výzvy Wayback a e-mailové aliasy"
+    risk: safe
+    apply:
+      brave:
+        policies:
+          BravePlaylistEnabled: false
+          BraveWaybackMachineEnabled: false
+          EmailAliasesEnabled: false
+
+  - id: ui.brave-speedreader
+    title: Disable Brave Speedreader
+    cs:
+      title: "Vypnout Brave Speedreader"
+    risk: changes-behavior
+    notes:
+      - Speedreader is useful for many people; not in any preset by default.
+    apply:
+      brave:
+        policies:
+          BraveSpeedreaderEnabled: false
+
+  - id: ui.brave-tor
+    title: Disable "Private window with Tor"
+    cs:
+      title: "Vypnout „Anonymní okno s Torem“"
+    risk: changes-behavior
+    apply:
+      brave:
+        policies:
+          TorDisabled: true
+
+
+
+
+  - id: ui.firefox-clean
+    title: Firefox small UI annoyances
+    cs:
+      title: "Drobné nepříjemnosti rozhraní Firefoxu"
+      description: "Bez varování about:config, bez výchozích záložek, bez prodlevy animace celé obrazovky, stažené soubory se nepřidávají do posledních dokumentů."
+    description: No about:config warning, no default bookmarks, no fullscreen animation delay, download not added to recent documents.
+    risk: safe
+    apply:
+      gecko:
+        policies:
+          NoDefaultBookmarks: true
+        prefs:
+          browser.aboutConfig.showWarning: false
+          full-screen-api.transition-duration.enter: "0 0"
+          full-screen-api.transition-duration.leave: "0 0"
+          full-screen-api.warning.timeout: 0
+          browser.download.manager.addToRecentDocs: false
+          findbar.highlightAll: true
+
+  - id: ui.firefox-customization
+    title: Enable Firefox customization options
+    cs:
+      title: "Zapnout možnosti přizpůsobení Firefoxu"
+      description: "Zobrazí kompaktní hustotu a zapne podporu userChrome.css."
+    description: Shows compact density and enables userChrome.css support.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          browser.compactmode.show: true
+          toolkit.legacyUserProfileCustomizations.stylesheets: true
+
+  - id: ui.safari-full-url
+    title: Safari - show full URL and Develop menu
+    cs:
+      title: "Safari – zobrazit celou adresu a nabídku Vývoj"
+    risk: safe
+    apply:
+      safari:
+        defaults:
+          ShowFullURLInSmartSearchField: true
+          IncludeDevelopMenu: true
+        verify: "Keys from community dotfiles; need Full Disk Access."
+
+  - id: ui.safari-safe-downloads
+    title: Safari - do not auto-open "safe" downloads
+    cs:
+      title: "Safari – neotevírat automaticky „bezpečná“ stažení"
+    risk: safe
+    apply:
+      safari:
+        defaults:
+          AutoOpenSafeDownloads: false
+
+  - id: ui.edge-toolbar
+    title: Edge - tidy toolbar
+    cs:
+      title: "Edge – uklizená lišta nástrojů"
+      description: "Odstraní tlačítko Základy prohlížeče, tlačítko nástroje Snímek obrazovky a minimenu při výběru textu."
+    description: Removes the Browser essentials button, the Screenshot tool button and the text-selection mini menu.
+    risk: safe
+    apply:
+      edge:
+        policies:
+          PinBrowserEssentialsToolbarButton: false
+          WebCaptureEnabled: false
+
+  - id: ui.chrome-clutter
+    title: Chrome - remove small clutter
+    cs:
+      title: "Chrome – odstranit drobný nepořádek"
+      description: "Bez zkratky Aplikace na liště záložek, bez dlaždice Internetového obchodu, bez seskupeného zobrazení historie „Cesty“."
+    description: No Apps shortcut on the bookmarks bar, no Web Store tile, no grouped "Journeys" history view.
+    risk: safe
+    skip_for: [edge]
+    apply:
+      chromium:
+        policies:
+          ShowAppsShortcutInBookmarkBar: false
+          HideWebStoreIcon: true
+          HistoryClustersVisible: false
+
+  - id: ui.firefox-urlbar-extras
+    title: Firefox - no extra address-bar suggestion types
+    cs:
+      title: "Firefox – bez dalších typů návrhů v adresním řádku"
+      description: "Odstraní z nabídky adresního řádku trendy vyhledávání, počasí, doplňky, MDN, Yelp a tržní návrhy."
+    description: Removes trending searches, weather, add-on, MDN, Yelp and market suggestions from the address bar dropdown.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          browser.urlbar.trending.featureGate: false
+          browser.urlbar.weather.featureGate: false
+          browser.urlbar.addons.featureGate: false
+          browser.urlbar.mdn.featureGate: false
+          browser.urlbar.yelp.featureGate: false
+          browser.urlbar.market.featureGate: false
+          browser.urlbar.suggest.engines: false

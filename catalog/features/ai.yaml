@@ -1,0 +1,232 @@
+category: ai
+title: AI features
+cs:
+  title: "Funkce AI"
+features:
+
+  - id: ai.block-new-by-default
+    title: Block future AI features by default
+    cs:
+      title: "Budoucí funkce AI ve výchozím stavu blokovat"
+      description: "Nastaví výchozí stav generativní AI v celém prohlížeči na „vypnuto“, takže nové funkce AI zůstanou vypnuté, dokud je uživatel nezapne."
+    description: Sets the browser-wide default for generative AI to "off", so new AI features stay disabled until the user enables them.
+    risk: safe
+    apply:
+      gecko:
+        policies:
+          AIControls:
+            Default: { Value: blocked, Locked: false }
+            Translations: { Value: available, Locked: false }
+            PDFAltText: { Value: available, Locked: false }
+        prefs:
+          browser.ai.control.default: blocked
+    notes:
+      - Local translations and PDF alt-text stay available; they run on-device and are not chat features.
+      - "Chrome's GenAiDefaultSettings does the same, but it is cloud-only: Chrome ignores it in the registry (\"ignored because the policy was not set by a cloud source\"). It can only be set through Google's cloud management, so browserutil does not set it; for Chrome the individual AI features are switched off one by one (see ai.assistant and the other ai.* features)."
+
+  - id: ai.assistant
+    title: Disable built-in AI assistants
+    cs:
+      title: "Vypnout vestavěné asistenty AI"
+      description: "Odstraní Gemini (Chrome), Copilot (Edge), Leo (Brave) a postranní panel s chatbotem AI (Firefox)."
+    description: Removes Gemini (Chrome), Copilot (Edge), Leo (Brave) and the AI chatbot sidebar (Firefox).
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          GeminiSettings: 1
+          GeminiActOnWebSettings: 1
+          GeminiChromeFileUploadSettings: 1
+          GeminiSparkSettings: 1
+          ThirdPartyAiChatSettings: 1
+      edge:
+        policies:
+          CopilotPageContext: false
+          Microsoft365CopilotChatIconEnabled: false
+          ShareBrowsingHistoryWithCopilotSearchAllowed: false
+          CopilotCoworkToolActionsEnabled: false
+          M365LinksAutoOpenCopilotEnabled: false
+      brave:
+        policies:
+          BraveAIChatEnabled: false
+      gecko:
+        policies:
+          GenerativeAI: { Enabled: false, Chatbot: false, Locked: false }
+          AIControls:
+            SidebarChatbot: { Value: blocked, Locked: false }
+            SmartWindow: { Value: blocked, Locked: false }
+        prefs:
+          browser.ml.chat.enabled: false
+          browser.ml.chat.menu: false
+    notes:
+      - Chrome 158 does not use GeminiChromeFileUploadSettings yet (chrome://policy shows it as "not released"); it is set so it takes effect once Chrome ships it.
+
+  - id: ai.address-bar
+    title: Disable AI in the address bar and new tab page
+    cs:
+      title: "Vypnout AI v adresním řádku a na nové kartě"
+      description: "Odstraní návrhy AI Mode / Copilotu a zkratky do chatu AI z adresního řádku a nové karty."
+    description: Removes AI Mode / Copilot suggestions and AI chat shortcuts from the omnibox and NTP.
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          AIModeSettings: 1
+          SearchContentSharingSettings: 1
+      edge:
+        policies:
+          CopilotAddressBarSuggestionsEnabled: false
+          CopilotNewTabPageEnabled: false
+          NewTabPageBingChatEnabled: false
+
+  - id: ai.writing
+    title: Disable AI writing help
+    cs:
+      title: "Vypnout pomoc AI při psaní"
+      description: "Odstraní „Pomoz mi napsat“, Compose a předvídání textu pomocí AI v textových polích."
+    description: Removes "Help me write", Compose and AI text prediction in text fields.
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          HelpMeWriteSettings: 2
+      edge:
+        policies:
+          ComposeInlineEnabled: false
+          TextPredictionEnabled: false
+
+  - id: ai.history-search
+    title: Disable AI history search
+    cs:
+      title: "Vypnout hledání v historii pomocí AI"
+      description: "Zastaví vyhledávání v historii prohlížení pomocí AI."
+    description: Stops AI-powered search through browsing history.
+    risk: safe
+    apply:
+      edge:
+        policies:
+          EdgeHistoryAISearchEnabled: false
+
+  - id: ai.tabs
+    title: Disable AI tab features
+    cs:
+      title: "Vypnout funkce AI pro karty"
+      description: "Odstraní porovnávání karet pomocí AI, chytré seskupování karet a sdílení karet přes AI."
+    description: Removes AI tab comparison, smart tab grouping and AI tab sharing.
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          TabCompareSettings: 2
+          SmartTabSharingSettings: 1
+      gecko:
+        policies:
+          GenerativeAI: { TabGroups: false }
+          AIControls:
+            SmartTabGroups: { Value: blocked, Locked: false }
+        prefs:
+          browser.tabs.groups.smart.enabled: false
+
+  - id: ai.link-previews
+    title: Disable AI link previews
+    cs:
+      title: "Vypnout náhledy odkazů pomocí AI"
+      description: "Odstraní hlavní body generované AI v náhledech odkazů ve Firefoxu."
+    description: Removes AI-generated key points in Firefox link previews.
+    risk: safe
+    apply:
+      gecko:
+        policies:
+          GenerativeAI: { LinkPreviews: false }
+          AIControls:
+            LinkPreviewKeyPoints: { Value: blocked, Locked: false }
+        prefs:
+          browser.ml.linkPreview.enabled: false
+
+  - id: ai.themes
+    title: Disable AI-generated themes
+    cs:
+      title: "Vypnout motivy generované AI"
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          CreateThemesSettings: 2
+      edge:
+        policies:
+          AIGenThemesEnabled: false
+
+  - id: ai.devtools
+    title: Disable AI in DevTools
+    cs:
+      title: "Vypnout AI v nástrojích pro vývojáře"
+    risk: safe
+    skip_for: [edge]
+    apply:
+      chromium:
+        policies:
+          DevToolsGenAiSettings: 2
+
+  - id: ai.autofill
+    title: Disable AI-based autofill
+    cs:
+      title: "Vypnout automatické vyplňování pomocí AI"
+      description: "Přestane používat modely AI k předvídání a vyplňování polí formulářů."
+    description: Stops using AI models to predict and fill form fields.
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          AutofillGenAiSettings: 2
+      edge:
+        policies:
+          EdgeAutofillMlEnabled: false
+    notes:
+      - "Chrome's AutofillPredictionSettings is deprecated since Chrome 157 (upstream: use AutofillGenAiSettings instead; same values) and is not planned."
+
+  - id: ai.on-device-model
+    title: Block on-device AI model download
+    cs:
+      title: "Blokovat stahování místního modelu AI"
+      description: "Zabrání stahování místních jazykových modelů (např. Gemini Nano, několik GB) a vypne vestavěná webová rozhraní AI."
+    description: Prevents downloading local LLMs (e.g. Gemini Nano, several GB) and disables the built-in AI web APIs.
+    risk: safe
+    tags: [performance]
+    apply:
+      chromium:
+        policies:
+          GenAILocalFoundationalModelSettings: 1
+          BuiltInAIAPIsEnabled: false
+      gecko:
+        prefs:
+          browser.ml.enable: false
+    notes:
+      - Firefox local translations use a separate engine and keep working.
+
+  - id: ai.voice-typing
+    title: Disable AI voice typing
+    cs:
+      title: "Vypnout hlasové psaní pomocí AI"
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          VoiceTypingSettings: 2
+
+  - id: ai.visual-search
+    title: Disable visual / image search overlays
+    cs:
+      title: "Vypnout vizuální hledání přes obrázky"
+      description: "Odstraní překryvné nabídky „hledat pomocí obrázku“ nad obrázky."
+    description: Removes "search with image" overlays on pictures.
+    risk: safe
+    apply:
+      edge:
+        policies:
+          VisualSearchEnabled: false
+          SearchForImageEnabled: false
+      gecko:
+        policies:
+          VisualSearchEnabled: false
+    notes:
+      - "Chrome: LensOverlaySettings and LensRegionSearchEnabled are deprecated since Chrome 147 and overridden by SearchContentSharingSettings, which ai.address-bar sets; this feature plans nothing for Chrome itself."

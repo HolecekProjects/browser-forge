@@ -1,0 +1,198 @@
+category: security
+title: Security
+cs:
+  title: "Bezpečnost"
+features:
+
+  - id: security.https-only
+    title: HTTPS-only mode
+    cs:
+      title: "Režim jen HTTPS"
+      description: "Každé spojení převede na HTTPS a před načtením stránky přes čisté HTTP varuje."
+    description: Upgrades every connection to HTTPS and warns before loading a plain HTTP page.
+    risk: changes-behavior
+    notes:
+      - Chromium "balanced" mode warns only for sites known not to support HTTPS. hardening.https-strict is the strict variant.
+    apply:
+      chromium:
+        policies:
+          HttpsOnlyMode: force_balanced_enabled
+      gecko:
+        policies:
+          HttpsOnlyMode: enabled
+        prefs:
+          dom.security.https_only_mode: true
+          dom.security.https_only_mode_error_page_user_suggestions: true
+
+  - id: security.dns-over-https
+    title: Encrypted DNS (DNS over HTTPS)
+    cs:
+      title: "Šifrované DNS (DNS over HTTPS)"
+      description: "Překládá domény přes HTTPS u zvoleného poskytovatele."
+    description: Resolves domains over HTTPS with a chosen provider.
+    risk: changes-behavior
+    notes:
+      - Bypasses system / router DNS (Pi-hole, parental filters, corporate DNS). Off in the balanced preset.
+    conflicts_with: [security.system-dns]
+    params:
+      - id: provider
+        type: choice
+        default: quad9
+        choices:
+          cloudflare: https://cloudflare-dns.com/dns-query
+          quad9: https://dns.quad9.net/dns-query
+          mullvad: https://dns.mullvad.net/dns-query
+          mullvad-adblock: https://adblock.dns.mullvad.net/dns-query
+          adguard: https://dns.adguard-dns.com/dns-query
+          nextdns: https://dns.nextdns.io/{nextdns_id}
+          custom: "{custom_url}"
+    apply:
+      chromium:
+        policies:
+          DnsOverHttpsMode: secure
+          DnsOverHttpsTemplates: "{provider}"
+      gecko:
+        policies:
+          DNSOverHTTPS: { Enabled: true, ProviderURL: "{provider}", Fallback: true, Locked: false }
+
+  - id: security.system-dns
+    title: Use the operating system DNS resolver
+    cs:
+      title: "Použít DNS resolver systému"
+      description: "Vypne vestavěného DNS klienta prohlížeče a použije resolver systému (respektuje Pi-hole / soubor hosts)."
+    description: Disables the browser's built-in DNS client and uses the OS resolver instead (respects Pi-hole / hosts file).
+    risk: safe
+    conflicts_with: [security.dns-over-https]
+    apply:
+      chromium:
+        policies:
+          BuiltInDnsClientEnabled: false
+          DnsOverHttpsMode: automatic
+
+  - id: security.idn-punycode
+    title: Show punycode for international domains
+    cs:
+      title: "Zobrazovat punycode u mezinárodních domén"
+      description: "Podobně vypadající domény (např. аpple.com s cyrilickým a) zobrazí v punycode, aby se phishing prozradil."
+    description: Displays look-alike domains (e.g. аpple.com with Cyrillic a) in punycode to expose phishing.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          network.IDN_show_punycode: true
+
+  - id: security.pdf-scripting
+    title: Disable JavaScript in the PDF viewer
+    cs:
+      title: "Vypnout JavaScript v prohlížeči PDF"
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          pdfjs.enableScripting: false
+
+  - id: security.tls-hardening
+    title: TLS hardening
+    cs:
+      title: "Zpevnění TLS"
+      description: "Nebezpečné znovuvyjednání považuje za chybu, vypne 0-RTT a u chyb certifikátu ukáže podrobnosti."
+    description: Treats unsafe renegotiation as broken, disables 0-RTT, shows details on certificate errors.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          security.ssl.treat_unsafe_negotiation_as_broken: true
+          security.tls.enable_0rtt_data: false
+          browser.xul.error_pages.expert_bad_cert: true
+
+  - id: security.safe-browsing-enhanced
+    title: Enhanced Safe Browsing
+    cs:
+      title: "Rozšířené Bezpečné prohlížení"
+      description: "Kontrola adres v reálném čase proti Google Safe Browsing. Silnější ochrana, posílá Googlu víc dat."
+    description: Real-time URL checks against Google Safe Browsing. Stronger protection, sends more data to Google.
+    risk: changes-behavior
+    tags: [privacy-tradeoff]
+    apply:
+      chrome:
+        policies:
+          SafeBrowsingProtectionLevel: 2
+    notes:
+      - Opposite trade-off to the privacy presets; only offered as an explicit opt-in.
+
+  - id: security.password-manager-off
+    title: Disable built-in password manager
+    cs:
+      title: "Vypnout vestavěný správce hesel"
+      description: "Pro uživatele Bitwardenu / 1Password / KeePassXC. Zastaví výzvy k uložení hesla."
+    description: For people using Bitwarden / 1Password / KeePassXC. Stops save-password prompts.
+    risk: changes-behavior
+    apply:
+      chromium:
+        policies:
+          PasswordManagerEnabled: false
+      gecko:
+        policies:
+          PasswordManagerEnabled: false
+          OfferToSaveLogins: false
+    notes:
+      - Existing saved passwords are not deleted.
+
+  # ------------------------------------------------------------------ added from the 2026-11 research pass
+  - id: security.download-protection
+    title: Block known-malicious downloads
+    cs:
+      title: "Blokovat známá škodlivá stažení"
+      description: "Doporučená úroveň omezení stahování v Chromiu – soubory označené Safe Browsing / SmartScreen se zablokují, ne jen varují."
+    description: Chromium's recommended download restriction level - files flagged by Safe Browsing / SmartScreen are blocked, not just warned about.
+    risk: safe
+    apply:
+      chromium:
+        policies:
+          DownloadRestrictions: 4
+
+  - id: security.edge-scam-protection
+    title: Edge typo-squatting and scareware protection
+    cs:
+      title: "Ochrana Edge před překlepovými doménami a scarewarem"
+      description: "Varuje před podobnými doménami a blokuje celoobrazovkové podvody s falešnou technickou podporou (místní model ML; žádné adresy se neodesílají)."
+    description: Warns on look-alike domains and blocks full-screen tech-support scams (local ML model; no URLs sent).
+    risk: safe
+    conflicts_with: [perf.edge-asset-delivery]
+    apply:
+      edge:
+        policies:
+          TyposquattingCheckerEnabled: true
+          ScarewareBlockerProtectionEnabled: true
+          ScarewareBlockerSendDetectedSitesToSmartScreenEnabled: false
+
+  - id: security.ech
+    title: Encrypted Client Hello
+    cs:
+      title: "Šifrované Client Hello"
+      description: "Skryje před sítí, ke kterému webu se připojujete (pokud web ECH podporuje). Zapnuto ve výchozím stavu – tohle ho uzamkne."
+    description: Hides which website you connect to from the network (when the site supports ECH). On by default - this locks it on.
+    risk: safe
+    apply:
+      chromium:
+        policies:
+          EncryptedClientHelloEnabled: true
+      gecko:
+        prefs:
+          network.dns.echconfig.enabled: true
+          network.dns.http3_echconfig.enabled: true
+
+  - id: security.mozilla-privileges
+    title: Remove Mozilla's special website privileges
+    cs:
+      title: "Odebrat zvláštní oprávnění webů Mozilly"
+      description: "Domény Mozilly přijdou o vestavěná oprávnění k instalaci / UITour a rozšíření (např. uBlock Origin) na nich mohou běžet."
+    description: Mozilla domains lose their built-in install / UITour permissions, and extensions (e.g. uBlock Origin) may run on them.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          browser.uitour.enabled: false
+          permissions.manager.defaultsUrl: ""
+          extensions.webextensions.restrictedDomains: ""
+          privacy.resistFingerprinting.block_mozAddonManager: true

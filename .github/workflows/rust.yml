@@ -1,0 +1,41 @@
+name: rust
+
+# Formatting, lints and tests of the Rust workspace. Windows is the primary target;
+# Linux checks that everything except the registry reader builds and passes too.
+
+on:
+  push:
+    branches: [main, "feature/**"]
+    paths: ["crates/**", "catalog/**", "Cargo.toml", "Cargo.lock", ".github/workflows/rust.yml"]
+  pull_request:
+    paths: ["crates/**", "catalog/**", "Cargo.toml", "Cargo.lock", ".github/workflows/rust.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --workspace
+      - name: Catalog validates (Rust, same rules as tools/catalog.py)
+        run: cargo run --quiet -p browserutil-cli -- validate

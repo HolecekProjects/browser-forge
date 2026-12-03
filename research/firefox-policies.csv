@@ -1,0 +1,140 @@
+policy,category,description
+3rdparty,Security,"Provide configuration to WebExtensions, which they can read through the storage.managed API."
+AccessConnector,Network security,Configure an Access Connector for proxying web traffic.
+AIChatbot,Content settings,Configure the AI chatbot sidebar.
+AIControls,Miscellaneous,Configure AI controls.
+AllowedDomainsForApps,Network security,Define domains allowed to access Google Workspace.
+AllowFileSelectionDialogs,Browser UI,Enable or disable file selection dialogs.
+AppAutoUpdate,Device update settings,Enable or disable **automatic** application update.
+AppUpdatePin,Device update settings,Prevent Firefox from being updated beyond the specified version.
+AppUpdateURL,Device update settings,Change the URL for application update if you are providing Firefox updates from a custom update server.
+Authentication,Authentication,Configure sites that support integrated authentication.
+AutofillAddressEnabled,Password manager,Enables or disables autofill for addresses.
+AutofillCreditCardEnabled,Password manager,Enables or disables autofill for payment methods.
+AutoLaunchProtocolsFromOrigins,Network security,Define a list of external protocols that can be used from listed origins without prompting the user.
+BackgroundAppUpdate,Device update settings,"Enable or disable automatic application update in the background, when the application is not running."
+BlockAboutAddons,Extensions,Block access to the Add-ons Manager ('about:addons').
+BlockAboutConfig,Security,Block access to Advanced Preferences ('about:config').
+BlockAboutProfiles,Security,Block access to About Profiles ('about:profiles').
+BlockAboutSupport,Security,Block access to Troubleshooting Information ('about:support').
+Bookmarks,Bookmarks,Add bookmarks in either the bookmarks toolbar or menu. Use 'ManagedBookmarks' instead.
+BrowserDataBackup,Security,Disable backup or restore of profile data.
+CaptivePortal,Network security,Enable or disable the detection of captive portals.
+Certificates,Certificate management,Add certificates or use built-in certificates.
+ClearOnShutdown,Local data storage,Clear browsing data when the browser closes.
+CNSA2KeyAgreementEnabled,Network security,Enable the CNSA 2.0 ML-KEM-1024 key agreement for TLS.
+Containers,Extensions,Set policies related to Multi-Account Containers.
+ContentAnalysis,Cloud reporting,Configure Firefox to use a third-party agent for Data Loss Prevention (DLP) that is compatible with the Google Chrome Content Analysis Connector Agent SDK.
+ContentAnalysisTelemetry,Cloud reporting,Enable and configure security logging when a Data Loss Prevention (DLP) rule is triggered.
+Cookies,Network security,Configure cookie preferences.
+CrashReportsSubmit,Cloud reporting,Configure crash report submission settings.
+DataLossPrevention,Cloud reporting,Configure built-in Data Loss Prevention (DLP) rules that warn on or block data actions per domain.
+DefaultBrowserSettingEnabled,Startup,Control whether the user can set Firefox as the default browser.
+DefaultDownloadDirectory,Downloads,Set the default download directory.
+DefaultSerialGuardSetting,Content settings,Control use of the Web Serial API.
+DisableAccounts,Miscellaneous,"Disable account-based services, including sync."
+DisableAppUpdate,Device update settings,Turn off application updates within Firefox.
+DisableBuiltinPDFViewer,Printing,Disable the built in PDF viewer.
+DisabledCiphers,Network security,"Disable specific cryptographic ciphers, listed below."
+DisableDefaultBrowserAgent,Miscellaneous,Prevent the default browser agent from taking any actions.
+DisableDeveloperTools,Security,Remove access to all developer tools.
+DisableEncryptedClientHello,Network security,Disable the TLS Feature for Encrypted Client Hello.
+DisableFeedbackCommands,Browser UI,"Disable the menus for reporting sites (Submit Feedback, Report Deceptive Site)."
+DisableFirefoxAccounts,Miscellaneous,Disable Firefox Accounts integration (Sync).
+DisableFirefoxScreenshots,Miscellaneous,Remove access to Firefox Screenshots.
+DisableFirefoxStudies,Miscellaneous,Disable Firefox studies (Shield).
+DisableForgetButton,Miscellaneous,"Disable the ""Forget"" button."
+DisableFormHistory,Local data storage,Turn off saving information on web forms and the search bar.
+DisableLaunchOnLogin,Startup,Prevent Firefox from launching automatically when the user logs in.
+DisableLocalPolicies,Miscellaneous,"Disable all local policy sources (policies.json, Windows GPO and macOS plist)."
+DisableMacOSUserPolicies,Miscellaneous,Ignore policies from the user's preferences and from user-scope configuration profiles on macOS.
+DisableMasterPasswordCreation,Password manager,Remove the master password functionality.
+DisablePasswordReveal,Password manager,Do not allow passwords to be shown in saved logins
+DisablePocket (deprecated),Miscellaneous,Remove Pocket in the Firefox UI.
+DisablePrivateBrowsing,Browsing restrictions,Remove access to private browsing.
+DisableProfileImport,Bookmarks,Remove the ability to import data from other browsers.
+DisableProfileRefresh,Miscellaneous,"Disable the Refresh Firefox button on 'about:support' and 'support.mozilla.org', as well as the prompt that displays offering to refresh Firefox when you haven't used it in a while."
+DisableRemoteImprovements,Miscellaneous,"Prevent Firefox from applying performance, stability, and feature changes between updates."
+DisableRemoteSettingsAndAcceptSecurityConsequences,Network security,Disable Remote Settings updates and accept the resulting security consequences.
+DisableSafeMode,Security,Disable safe mode (Troubleshoot Mode) within the browser.
+DisableSecurityBypass,Certificate management,Prevent the user from bypassing security in certain cases.
+DisableSetDesktopBackground,Browser UI,"Remove the ""Set As Desktop Background..."" menuitem when right clicking on an image."
+DisableSystemAddonUpdate,Device update settings,Prevent system add-ons from being installed or updated.
+DisableTelemetry,Miscellaneous,Prevent the upload of telemetry data.
+DisableThirdPartyModuleBlocking,Security,Do not allow blocking third-party modules from the 'about:third-party' page.
+DisplayBookmarksToolbar,Bookmarks,Set the initial state of the bookmarks toolbar.
+DisplayMenuBar,Browser UI,Set the state of the menubar.
+DNSOverHTTPS,Network security,Configure DNS over HTTPS (DoH).
+DontCheckDefaultBrowser,Startup,Don't check if Firefox is the default browser at startup.
+DownloadDirectory,Downloads,Set and lock the download directory.
+EnableTrackingProtection,Network security,Configure tracking protection.
+EncryptedMediaExtensions,Content settings,Enable or disable Encrypted Media Extensions and optionally lock it.
+EnterprisePoliciesEnabled,Miscellaneous,Enable policy support on macOS.
+ExemptDomainFileTypePairsFromFileTypeDownloadWarnings,Network security,Disable warnings based on file extension for specific file types on domains.
+Extensions,Extensions,"Control the installation, uninstallation and locking of extensions."
+ExtensionSettings,Extensions,Manage all aspects of extensions.
+ExtensionUpdate,Extensions,Control extension updates.
+FirefoxHome,Startup,Customize the Firefox Home page.
+FirefoxSuggest,Search,Customize Firefox Suggest (US only).
+GenerativeAI,Miscellaneous,Configure generative AI features.
+GoToIntranetSiteForSingleWordEntryInAddressBar,Network security,Whether to always go through the DNS server before sending a single word search string to a search engine.
+Handlers,Security,Configure default application handlers.
+HardwareAcceleration,Miscellaneous,Control hardware acceleration.
+Homepage,Startup,Configure the default homepage and how Firefox starts.
+HttpAllowlist,Network security,Configure sites that will not be upgraded to HTTPS.
+HttpsOnlyMode,Network security,Configure HTTPS-Only Mode.
+InstallAddonsPermission,Extensions,Configure the default extension install policy as well as origins for extension installs are allowed.
+IPProtectionAvailable,Network security,Prevent the built-in VPN from being available to users.
+LegacyProfiles,Miscellaneous,Disable the feature enforcing a separate profile for each installation.
+LegacySameSiteCookieBehaviorEnabled,Network security,Enable default legacy SameSite cookie behavior setting.
+LegacySameSiteCookieBehaviorEnabledForDomainList,Network security,Revert to legacy SameSite behavior for cookies on specified sites.
+LocalFileLinks,Network security,Enable linking to local files by origin.
+LocalNetworkAccess,Network security,Configure local network access security features.
+ManagedBookmarks,Bookmarks,Configures a list of bookmarks managed by an administrator that cannot be changed by the user.
+ManualAppUpdateOnly,Device update settings,Switch to manual updates only.
+MicrosoftEntraSSO,Authentication,Allow single sign-on for Microsoft Entra accounts on macOS.
+NetworkPrediction,Network security,Enable or disable network prediction (DNS prefetching).
+NewTabPage,Startup,Enable or disable the New Tab page.
+NoDefaultBookmarks,Bookmarks,Disable the creation of default bookmarks.
+OfferToSaveLogins,Password manager,Control whether or not Firefox offers to save passwords.
+OfferToSaveLoginsDefault,Password manager,Sets the default value of 'signon.rememberSignons' without locking it.
+OverrideFirstRunPage,Startup,Override the first run page.
+OverridePostUpdatePage,Startup,Override the upgrade page.
+PasswordManagerEnabled,Password manager,Remove access to the password manager via preferences and block about:logins.
+PasswordManagerExceptions,Password manager,Prevent Firefox from saving passwords for specific sites.
+PDFjs,Printing,"Disable or configure PDF.js, the built-in PDF viewer."
+Permissions,Content settings,"Set permissions associated with camera, microphone, location, notifications, autoplay, and virtual reality."
+PictureInPicture,Content settings,Enable or disable Picture-in-Picture as well as prevent the user from enabling or disabling it (Locked).
+PopupBlocking,Content settings,Allow certain websites to display popups and be redirected by third-party frames.
+PostQuantumKeyAgreementEnabled,Network security,Enable post-quantum key agreement for TLS.
+Preferences,Security,Set and lock preferences.
+PrimaryPassword,Password manager,Require or prevent using a primary (formerly master) password.
+PrintingEnabled,Printing,Enable or disable printing.
+PrivateBrowsingModeAvailability,Browsing restrictions,Set availability of private browsing mode.
+PromptForDownloadLocation,Downloads,Ask where to save each file before downloading.
+Proxy,Network security,Configure proxy settings.
+RelaunchRequired,Device update settings,Require Firefox to be relaunched within a given period and notify the user of the upcoming relaunch.
+RequestedLocales,Miscellaneous,Set the list of requested locales for the application in order of preference.
+SanitizeOnShutdown,Local data storage,Clear navigation data on shutdown.
+SearchBar,Search,Set whether or not search bar is displayed.
+SearchEngines,Search,"Configure search engines: add new ones, set defaults, prevent user installs, and remove built-ins."
+SearchSuggestEnabled,Search,Enable search suggestions.
+SecurityDevices,Certificate management,Add or delete PKCS #11 modules.
+SecurityLogging,Cloud reporting,Enable and configure security logging for security-relevant events.
+ShowHomeButton,Startup,Show the home button on the toolbar.
+SignOut,Authentication,Configure sign-out behavior for enterprise users.
+SitePolicies,Browsing restrictions,Fine grained control over policies for specific sites.
+SkipTermsOfUse,Startup,Configure display settings for the Firefox Terms of Use and Privacy Notice on startup.
+SSLVersionMax,Network security,Set and lock the maximum version of TLS.
+SSLVersionMin,Network security,Set and lock the minimum version of TLS.
+StartDownloadsInTempDirectory,Downloads,"Force downloads to start off in a local, temporary location rather than the default download directory."
+SupportMenu,Browser UI,Add a menuitem to the help menu for specifying support information.
+Sync,Local data storage,Enable or disable sync and define which data to include.
+TranslateEnabled,Content settings,Enable or disable webpage translation.
+UserMessaging,Miscellaneous,Prevent Firefox from messaging the user in certain situations.
+UseSystemPrintDialog,Printing,Use the system print dialog instead of the print preview window.
+VisualSearchEnabled,Search,Enable or disable visual search.
+Watermark,Miscellaneous,Display a textual watermark over a configurable list of websites for traceability.
+WebsiteFilter,Browsing restrictions,Block websites from being visited.
+WindowsSSO,Authentication,"Allow Windows single sign-on for Microsoft, work, and school accounts."
+XSLTEnabled,Content settings,Enable or disable support for the XSLTProcessor JavaScript API and the XSLT processing instruction.

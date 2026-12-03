@@ -1,0 +1,62 @@
+# Hard rules enforced by the planner and by CI on the catalog.
+# A feature that writes any of these is rejected at build time.
+
+forbidden_policies:
+  # Never disable or delay updates - an outdated browser is the biggest risk of all.
+  - AppAutoUpdate
+  - DisableAppUpdate
+  - ManualAppUpdateOnly
+  - ComponentUpdatesEnabled
+  - UpdateDefault
+  # Never weaken TLS / certificate checks.
+  - SSLErrorOverrideAllowed
+  - SSLErrorOverrideAllowedForOrigins
+  - CertificateTransparencyEnforcementDisabledForUrls
+  # Never punch holes into Safe Browsing / SmartScreen.
+  - SafeBrowsingAllowlistDomains
+  - DisableSafeBrowsingProceedAnyway
+  - SmartScreenEnabled
+  - SmartScreenPuaEnabled
+  - SmartScreenForTrustedDownloadsEnabled
+  - SafeBrowsingProtectionLevel: [0]        # only value 0 (off) is forbidden
+  # Never lock the user out of their own browser.
+  - BlockAboutConfig
+  - DisableDeveloperTools
+  - URLBlocklist
+  - BrowserGuestModeEnforced
+  # Brave: never disable Shields per site or redirect sync.
+  - BraveShieldsDisabledForUrls
+  - BraveSyncUrl
+
+forbidden_patterns:
+  - ".*ShieldsDisabled.*"
+  - ".*SafeBrowsing.*Allowlist.*"
+  - ".*Update.*Disabled.*"
+
+forbidden_prefs:
+  - app.update.*
+  - browser.safebrowsing.malware.enabled
+  - browser.safebrowsing.phishing.enabled
+  - security.ssl.*_disable*
+  - extensions.update.enabled
+
+  - security.sandbox.*
+
+# Command-line switches (shortcut args) and chrome://flags entries that are never written.
+forbidden_switches:
+  - --no-sandbox
+  - --disable-web-security
+  - --disable-site-isolation-trials
+  - --ignore-certificate-errors*
+  - --allow-running-insecure-content
+  - --disable-gpu-sandbox
+  - --remote-debugging-port*
+  - --remote-debugging-pipe
+  - --disable-features=*SafeBrowsing*
+  - --load-extension*
+
+rules:
+  - Every write is backed up first and can be reverted with one click.
+  - Features with risk "may-break" are never selected implicitly by a preset higher than shown in the UI.
+  - Lock flags (Locked true / mandatory policy level) are off by default so the user can still change settings in the browser UI.
+  - Excluded browsers (Tor Browser, Mullvad Browser) are never modified, even if detected.

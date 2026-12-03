@@ -1,0 +1,590 @@
+category: appearance
+title: Look & feel
+cs:
+  title: "Vzhled"
+# Cosmetic changes. Most features here take a parameter (the user's choice), so presets do not
+# include them; the `look` add-on bundles the few that have an obvious "better" value.
+features:
+
+  # ------------------------------------------------------------------ app icon & launcher
+  - id: app.custom-icon
+    title: Change the browser icon
+    cs:
+      title: "Změnit ikonu prohlížeče"
+      description: "Nahradí ikonu zástupce na ploše, v nabídce Start, na hlavním panelu nebo v docku – vyberte z přibalené sady vlastních návrhů (jednobarevné, retro, jedna barva na profil) nebo vlastní .ico / .png / .icns."
+    description: Replace the icon of the desktop / Start menu / taskbar / dock launcher - pick from a bundled set of our own designs (monochrome, retro, one colour per profile) or your own .ico / .png / .icns.
+    risk: safe
+    params:
+      - id: icon
+        type: icon
+        default: builtin:monochrome
+    apply:
+      chromium:
+        shortcut: { icon: "{icon}" }
+      gecko:
+        shortcut: { icon: "{icon}" }
+    notes:
+      - Windows - rewrites IconLocation of the browser's .lnk files (Desktop, Start menu, taskbar pins); the .exe is never modified.
+      - Linux - writes a user-level .desktop override in ~/.local/share/applications with a new Icon= line.
+      - macOS - sets a custom icon on the .app bundle; browser updates reset it, so the tool re-applies it after each update.
+      - Bundled icons must not be modified vendor logos (trademarks). Ship our own neutral designs plus the user's files.
+      - Safari is a system app protected by SIP - not supported.
+
+  - id: app.firefox-native-icon
+    title: Firefox built-in alternative icons
+    cs:
+      title: "Vestavěné alternativní ikony Firefoxu"
+      description: "Firefox (Windows) má vlastní alternativní ikony – Retro 2004, Retro 2017, Pride, Minimal a „bonusové“ Kit, Pixelated a Momo. Nástroj jen jednu vybere; Firefox ji při příštím spuštění použije pro své zástupce a hlavní panel."
+    description: Firefox (Windows) ships its own alternative icons - Retro 2004, Retro 2017, Pride, Minimal and the "bonus" Kit, Pixelated and Momo. The tool just selects one; Firefox applies it to its own shortcuts and taskbar on the next start.
+    risk: safe
+    params:
+      - id: icon
+        type: choice
+        default: retro2004
+        choices:
+          retro2004: retro2004
+          retro2017: retro2017
+          pride: pride
+          minimal: minimal
+          kit: kit
+          pixelated: pixelated
+          momo: momo
+    apply:
+      firefox:
+        prefs:
+          browser.shell.customIcon.enabled: true
+          browser.shell.customIcon.id: "{icon}"
+    notes:
+      - Source - about:preferences#browserIcon, browser/components/shell/CustomIconManager.sys.mjs. Windows only, not MSIX/Store builds.
+      - Kit, Pixelated and Momo are "bonus" icons that Firefox unlocks only when it is the default browser and pinned to the taskbar.
+      - Firefox changes only shortcuts it created itself (matched by AUMID); app.custom-icon covers the rest and other browsers.
+
+  - id: app.custom-name
+    title: Rename the launcher
+    cs:
+      title: "Přejmenovat zástupce"
+      description: "Dejte zástupci vlastní název, např. „Práce“ a „Soukromé“ pro dva profily."
+    description: Give the shortcut your own name, e.g. "Work" and "Private" for two profiles.
+    risk: safe
+    notes:
+      - "An existing shortcut keeps its file name, which is the name Windows shows in the Start menu and on the desktop; only its description (tooltip) changes. New per-profile launchers (app.profile-launchers) are named with it (verified 2026-12-01 on 8 browsers)."
+    params:
+      - id: name
+        type: string
+        default: ""
+    apply:
+      chromium:
+        shortcut: { name: "{name}" }
+      gecko:
+        shortcut: { name: "{name}" }
+
+  - id: app.profile-launchers
+    title: Separate launcher per profile
+    cs:
+      title: "Samostatný zástupce pro každý profil"
+      description: "Vytvoří jednoho zástupce na každý profil prohlížeče s vlastní ikonou a názvem, který otevře přímo ten profil."
+    description: Creates one shortcut per browser profile with its own icon and name, opening straight into that profile.
+    risk: safe
+    apply:
+      chromium:
+        shortcut: { per_profile: true, args: ["--profile-directory={profile}"] }
+      gecko:
+        shortcut: { per_profile: true, args: ["-P", "{profile}", "--no-remote"] }
+
+  # ------------------------------------------------------------------ colours & themes
+  - id: look.theme-color
+    title: Browser colour theme
+    cs:
+      title: "Barevný motiv prohlížeče"
+      description: "Obarví rám a karty prohlížeče. Chromium vytvoří celý motiv z jedné barvy; Firefox vybere jeden ze svých vestavěných motivů."
+    description: Colour the browser frame and tabs. Chromium generates a full theme from one colour; Firefox picks one of its built-in themes.
+    risk: safe
+    params:
+      - id: color
+        type: color
+        default: "#1E1E2E"
+      - id: firefox_theme
+        type: choice
+        default: system
+        choices:
+          system: default-theme@mozilla.org
+          dark: firefox-compact-dark@mozilla.org
+          light: firefox-compact-light@mozilla.org
+          alpenglow: firefox-alpenglow@mozilla.org
+    skip_for: [edge]
+    apply:
+      chromium:
+        policies:
+          BrowserThemeColor: "{color}"
+      gecko:
+        prefs:
+          extensions.activeThemeID: "{firefox_theme}"
+    notes:
+      - Setting BrowserThemeColor stops the user picking another Chrome theme until the feature is reverted.
+      - Edge has no policy for a theme colour (EdgeThemeEnabled and similar are not defined for Windows in the Edge ADMX of version 158).
+      - BrowserThemeColor is handled by generic Chromium code (ThemeColorPolicyHandler), so Chromium, ungoogled and Brave honour it too.
+
+  - id: look.dark-mode
+    title: Dark browser UI
+    cs:
+      title: "Tmavé rozhraní prohlížeče"
+      description: "Rozhraní prohlížeče (karty, lišty, nabídky) bude tmavé bez ohledu na nastavení systému."
+    description: Force the browser chrome (tabs, toolbars, menus) dark regardless of the OS setting.
+    risk: safe
+    apply:
+      chromium:
+        prefs_file:
+          browser.theme.color_scheme2: 2
+      ungoogled:
+        shortcut: { args: ["--force-dark-mode"] }
+      gecko:
+        prefs:
+          extensions.activeThemeID: firefox-compact-dark@mozilla.org
+          browser.theme.toolbar-theme: 0
+    notes:
+      - "Gecko: browser.theme.content-theme is not written; Firefox derives it from the theme and rewrote 0 to 2 at start (verified 2026-12-01, Waterfox 153). The UI turned dark."
+      - Chromium - browser.theme.color_scheme2 is 0 system / 1 light / 2 dark (ThemeService::BrowserColorScheme) and is not a MAC-protected pref. Brave migrated its own brave.dark_mode to it.
+      - Safari always follows the macOS appearance; no app-level switch exists.
+
+  - id: look.web-dark-mode
+    title: Ask websites for dark mode
+    cs:
+      title: "Žádat weby o tmavý režim"
+      description: "Weby, které tmavé barevné schéma podporují, ho zobrazí nezávisle na motivu systému."
+    description: Websites that support a dark colour scheme show it, independent of the OS theme.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          layout.css.prefers-color-scheme.content-override: 0
+    notes:
+      - Chromium has no setting that only asks sites for dark mode without the OS; see look.force-dark-web for the invasive variant.
+
+  - id: look.force-dark-web
+    title: Auto-darken all websites
+    cs:
+      title: "Automaticky ztmavit všechny weby"
+      description: "Experimentální „automatický tmavý režim“ Chromia invertuje světlé weby. Pro uhlazený výsledek použijte rozšíření Dark Reader (ext.dark-reader)."
+    description: Chromium's experimental "auto dark mode" inverts light websites. For a polished result use the Dark Reader extension (ext.dark-reader).
+    risk: may-break
+    apply:
+      chromium:
+        flags:
+          # chrome://flags/#enable-force-dark in Local State: choice 1 = Enabled, which starts
+          # WebContentsForceDark (checked 2026-12-02 on Edge 158 and Brave 1.100).
+          enable-force-dark: 1
+
+  # ------------------------------------------------------------------ layout
+  - id: look.vertical-tabs
+    title: Vertical tabs
+    cs:
+      title: "Svislé karty"
+      description: "Karty se zobrazí v postranním panelu místo nahoře."
+    description: Show tabs in a sidebar instead of across the top.
+    risk: changes-behavior
+    apply:
+      gecko:
+        prefs:
+          sidebar.revamp: true
+          sidebar.verticalTabs: true
+      chromium:
+        prefs_file:
+          vertical_tabs.enabled: true
+      edge:
+        policies:
+          VerticalTabsAllowed: true
+        prefs_file:
+          vertical_tabs.enabled: ~
+          edge.vertical_tabs.opened: true
+      brave:
+        prefs_file:
+          vertical_tabs.enabled: ~
+          brave.tabs.vertical_tabs_enabled: true
+      zen:
+        # Zen has vertical tabs built in and locks these (verified 2026-12-01, Zen 1.24).
+        prefs:
+          sidebar.revamp: ~
+          sidebar.verticalTabs: ~
+    notes:
+      - "Zen: vertical tabs are Zen's own layout; it locks sidebar.revamp and sidebar.verticalTabs to false, so nothing is written (verified 2026-12-01, Zen 1.24)."
+      - "Chrome/Chromium - vertical_tabs.enabled (chrome/common/pref_names.h, not MAC-protected). Brave uses its own brave.tabs.vertical_tabs_enabled. Edge: Default/Preferences edge.vertical_tabs.opened toggles true/false with the mode (confirmed on Edge 158 by a before/after/off diff, 2026-11-23); it is not in Secure Preferences. Write it while Edge is closed."
+
+  - id: look.compact-ui
+    title: Compact toolbars
+    cs:
+      title: "Kompaktní lišty"
+      description: "Menší lišty a karty – víc místa pro stránku."
+    description: Smaller toolbars and tabs - more room for the page.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          browser.compactmode.show: true
+          browser.uidensity: 1
+      zen:
+        prefs:
+          zen.view.compact.enable-at-startup: true
+    notes:
+      - Chromium has had no compact density setting since the 2023 "Refresh" redesign.
+
+  - id: look.bookmarks-bar
+    title: Bookmarks bar visibility
+    cs:
+      title: "Zobrazení lišty záložek"
+    risk: safe
+    params:
+      - id: mode
+        type: choice
+        default: always
+        choices:
+          always: { chromium: true, gecko: always, ungoogled: null }
+          never: { chromium: false, gecko: never, ungoogled: never }
+          newtab: { chromium: null, gecko: newtab, ungoogled: null }
+    apply:
+      chromium:
+        policies:
+          BookmarkBarEnabled: "{mode.chromium}"
+      edge:
+        policies:
+          FavoritesBarEnabled: "{mode.chromium}"
+          BookmarkBarEnabled: ~  # Edge does not have this policy
+      ungoogled:
+        flags:
+          bookmark-bar-ntp: "{mode.ungoogled}"
+      gecko:
+        prefs:
+          browser.toolbars.bookmarks.visibility: "{mode.gecko}"
+    notes:
+      - Chromium has no "new tab page only" policy; with that choice the Chromium setting is left alone (null = not written).
+
+  - id: look.home-button
+    title: Show the Home button
+    cs:
+      title: "Zobrazit tlačítko Domů"
+    risk: safe
+    apply:
+      chromium:
+        policies:
+          ShowHomeButton: true
+      gecko:
+        policies:
+          ShowHomeButton: true
+
+  - id: look.full-urls
+    title: Always show the full URL
+    cs:
+      title: "Vždy zobrazit celou adresu"
+      description: "Zobrazí https:// a www. v adresním řádku – podvodné podobné adresy se tak snáz poznají."
+    description: Show https:// and www. in the address bar - makes look-alike URLs easier to spot.
+    risk: safe
+    apply:
+      chrome:
+        policies:
+          ShowFullUrlsInAddressBar: true
+      brave:
+        policies:
+          ShowFullUrlsInAddressBar: true
+      gecko:
+        prefs:
+          browser.urlbar.trimURLs: false
+          browser.urlbar.trimHttps: false
+      safari:
+        defaults:
+          ShowFullURLInSmartSearchField: true
+
+  - id: look.menu-bar
+    title: Firefox menu bar
+    cs:
+      title: "Lišta nabídek ve Firefoxu"
+    risk: safe
+    params:
+      - id: mode
+        type: choice
+        default: shown
+        choices: { shown: default-on, hidden: default-off }
+    apply:
+      gecko:
+        policies:
+          DisplayMenuBar: "{mode}"
+
+  - id: look.system-titlebar
+    title: Use the system title bar
+    cs:
+      title: "Použít systémové záhlaví okna"
+      description: "Nativní záhlaví a okraje okna (užitečné pro dlaždicové správce oken v Linuxu)."
+    description: Native window title bar and borders (useful on Linux tiling window managers).
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          browser.tabs.inTitlebar: 0
+    notes:
+      - "Chrome's SystemTitleBarEnabled (true) exists on Linux only, so it is not planned (browserutil plans Windows only); inventory.py check rejects policies that do not exist on Windows."
+
+  - id: look.tab-previews
+    title: Tab hover previews
+    cs:
+      title: "Náhledy karet při najetí myší"
+    risk: safe
+    params:
+      - id: mode
+        type: choice
+        default: hidden
+        choices:
+          preview: { bool: true, ungoogled: null }
+          tooltip: { bool: false, ungoogled: tooltip }
+          hidden: { bool: false, ungoogled: none }
+    apply:
+      edge:
+        policies:
+          ShowTabPreviewEnabled: "{mode.bool}"
+      gecko:
+        prefs:
+          browser.tabs.hoverPreview.enabled: "{mode.bool}"
+          browser.tabs.hoverPreview.showThumbnails: "{mode.bool}"
+      chromium:
+        prefs_file:
+          browser.hovercard.image_previews_enabled: "{mode.bool}"
+      ungoogled:
+        flags:
+          tab-hover-cards: "{mode.ungoogled}"
+
+  - id: look.ui-scale
+    title: Interface scale
+    cs:
+      title: "Měřítko rozhraní"
+      description: "Zvětší celé rozhraní prohlížeče (nejen přiblížení stránky), např. pro 4K obrazovky."
+    description: Scale the whole browser UI (not just the page zoom), e.g. for 4K screens.
+    risk: safe
+    params:
+      - id: scale
+        type: number
+        default: 1.0
+    apply:
+      gecko:
+        prefs:
+          # A string pref in Gecko: a number is ignored (verified 2026-12-01, Waterfox 153).
+          layout.css.devPixelsPerPx: "{scale|string}"
+      chromium:
+        shortcut: { args: ["--force-device-scale-factor={scale}"] }
+
+  - id: look.scrollbars
+    title: Scrollbar style
+    cs:
+      title: "Styl posuvníků"
+      description: "Překryvné (automaticky skryté) nebo stále viditelné klasické posuvníky."
+    description: Overlay (auto-hiding) or always-visible classic scrollbars.
+    risk: safe
+    params:
+      - id: style
+        type: choice
+        default: overlay
+        choices:
+          overlay: { overlay: true, ff_style: 0, chromium: 2 }
+          classic: { overlay: false, ff_style: 4, chromium: 4 }
+    apply:
+      gecko:
+        prefs:
+          widget.gtk.overlay-scrollbars.enabled: "{style.overlay}"
+          widget.non-native-theme.scrollbar.style: "{style.ff_style}"
+      chromium:
+        flags:
+          overlay-scrollbars: "{style.chromium}"
+    notes:
+      - "Chromium: chrome://flags/#overlay-scrollbars in Local State (written while the browser is closed). Choices 1 Enabled, 2 overlay (with fade out), 3 device, 4 classic (always show), 5 Disabled; checked 2026-12-02 on Edge 158 and Brave 1.100 (Chromium 158): @2 starts OverlayScrollbar:mode/overlay, @4 OverlayScrollbar:mode/classic."
+
+  - id: look.reduced-motion
+    title: Reduce animations
+    cs:
+      title: "Omezit animace"
+      description: "Vypne animace rozhraní a požádá weby o omezení pohybu."
+    description: Turns off UI animations and asks websites to reduce motion.
+    risk: safe
+    apply:
+      gecko:
+        prefs:
+          ui.prefersReducedMotion: 1
+      chromium:
+        shortcut: { args: ["--force-prefers-reduced-motion"] }
+
+  # ------------------------------------------------------------------ new tab & start page
+  - id: look.newtab-page
+    title: New tab page
+    cs:
+      title: "Stránka nové karty"
+      description: "Prázdná stránka, vlastní adresa (např. vlastní přehled nebo místní soubor HTML) nebo pročištěná výchozí stránka."
+    description: Blank page, a custom URL (e.g. your own dashboard or a local HTML file), or the cleaned-up default.
+    risk: changes-behavior
+    params:
+      - id: page
+        type: choice
+        default: blank
+        choices: { blank: "about:blank", custom: "{custom_url}" }
+    apply:
+      chromium:
+        policies:
+          NewTabPageLocation: "{page}"
+      ungoogled:
+        flags:
+          custom-ntp: "{page}"
+      gecko:
+        prefs:
+          browser.newtabpage.enabled: false
+    notes:
+      - "Windows: Chromium browsers (Chrome, Edge, Brave) apply this policy only on a computer joined to a domain or enrolled in MDM; on a home PC the policy page shows it as blocked and it has no effect (verified 2026-12-01 on Edge 158 and Brave 1.100). Firefox-based browsers are not affected."
+      - Firefox can only show a blank new tab without an extension; a custom URL needs an add-on such as New Tab Override (install via ext.custom).
+      - Chrome ignores NewTabPageLocation on unmanaged Windows PCs - test on Windows 11 Home.
+
+  - id: look.homepage
+    title: Home page
+    cs:
+      title: "Domovská stránka"
+    risk: changes-behavior
+    notes:
+      - "Windows: Chromium browsers (Chrome, Edge, Brave) apply this policy only on a computer joined to a domain or enrolled in MDM; on a home PC the policy page shows it as blocked and it has no effect (verified 2026-12-01 on Edge 158 and Brave 1.100). Firefox-based browsers are not affected."
+    params:
+      - id: url
+        type: string
+        default: "about:blank"
+    apply:
+      chromium:
+        policies:
+          HomepageLocation: "{url}"
+          HomepageIsNewTabPage: false
+      gecko:
+        policies:
+          Homepage: { URL: "{url}", Locked: false }
+
+  - id: look.newtab-background
+    title: New tab page - no custom background
+    cs:
+      title: "Nová karta – bez vlastního pozadí"
+      description: "Zabrání nastavení vlastního pozadí nebo tapety na stránce nové karty."
+    description: Stops the user from putting a custom background or wallpaper on the new tab page.
+    risk: changes-behavior
+    skip_for: [brave]
+    apply:
+      chromium:
+        policies:
+          NTPCustomBackgroundEnabled: false
+      edge:
+        policies:
+          NTPCustomBackgroundEnabled: ~  # Edge has NewTabPageAllowedBackgroundTypes instead
+          NewTabPageAllowedBackgroundTypes: 3
+      gecko:
+        prefs:
+          browser.newtabpage.activity-stream.newtabWallpapers.enabled: false
+    notes:
+      - "Chrome and Chromium: NTPCustomBackgroundEnabled = false; an existing custom background is removed for good, even if the policy is lifted later (policy text, Chromium policy_definitions)."
+      - "Edge: NewTabPageAllowedBackgroundTypes = 3 (DisableAll: no daily image, no custom image); 1 and 2 would disable only one of them (Edge policy templates, msedge.admx / ADML, version 158)."
+      - "Edge (tested 2026-11-29, Edge 158, Windows 11 Home): registry write verified (HKLM read-back, check shows no drift); not checked in edge://policy; visual effect not confirmed on the test profile (page looked the same with and without the policies)."
+      - "Firefox and forks: newtabWallpapers.enabled = false switches the wallpaper feature of the new tab page off (pref read by the New Tab add-on, WallpaperFeed.sys.mjs)."
+      - "Brave has its own new tab page and no policy for this, so it is skipped."
+      - "Setting a particular wallpaper is not offered: the built-in Firefox wallpapers are listed by a remote service, so their identifiers are not in the browser files, and Chrome / Edge keep the chosen image in the profile."
+
+  - id: look.newtab-top-sites
+    title: New tab page - no shortcut tiles
+    cs:
+      title: "Nová karta – bez dlaždic zkratek"
+      description: "Skryje řadu nejnavštěvovanějších stránek / rychlých odkazů na stránce nové karty."
+    description: Hides the row of top sites / quick links on the new tab page.
+    risk: changes-behavior
+    apply:
+      edge:
+        policies:
+          NewTabPageQuickLinksEnabled: false
+      gecko:
+        prefs:
+          browser.newtabpage.activity-stream.feeds.topsites: false
+    notes:
+      - "Floorp: its own new tab page (Floorp Start) ignores this and still shows its tiles, a sponsored tile and widgets; it applies only when Floorp shows Firefox's new tab (verified 2026-12-01, Floorp 12.21)."
+      - "Edge: NewTabPageQuickLinksEnabled = false hides quick links and disables their control in the new tab settings (ADML text, version 158). Applies to local, Microsoft account and Active Directory profiles; Entra ID profiles use the Microsoft 365 admin portal."
+      - "Edge (tested 2026-11-29, Edge 158, Windows 11 Home): registry write verified (HKLM read-back, check shows no drift); not checked in edge://policy; visual effect not confirmed on the test profile (page looked the same with and without the policies)."
+      - "Firefox and forks: feeds.topsites = false (pref of the New Tab add-on)."
+      - "Chrome, Chromium and Brave have no policy that hides the shortcuts: NTPShortcuts only adds shortcuts (Chromium policy_definitions)."
+
+  - id: look.firefox-newtab-widgets
+    title: Firefox new tab - no widgets, weather or stories
+    cs:
+      title: "Nová karta ve Firefoxu – bez widgetů, počasí a článků"
+      description: "Čistá domovská stránka Firefoxu jen se zkratkami a vyhledáváním."
+    description: A clean Firefox Home with only shortcuts and search.
+    risk: safe
+    notes:
+      - "Floorp: its own new tab page (Floorp Start) ignores this and still shows its tiles, a sponsored tile and widgets; it applies only when Floorp shows Firefox's new tab (verified 2026-12-01, Floorp 12.21)."
+    apply:
+      gecko:
+        prefs:
+          browser.newtabpage.activity-stream.feeds.weatherfeed: false
+          browser.newtabpage.activity-stream.showWeather: false
+          browser.newtabpage.activity-stream.widgets.enabled: false
+          browser.newtabpage.activity-stream.feeds.section.highlights: false
+          browser.newtabpage.activity-stream.discoverystream.shortcuts.personalization.enabled: false
+
+  # ------------------------------------------------------------------ Firefox CSS
+  - id: look.firefox-css
+    title: Firefox userChrome.css tweaks
+    cs:
+      title: "Úpravy userChrome.css ve Firefoxu"
+      description: "Drobné, dobře otestované úpravy CSS. Vyberte libovolné."
+    description: Small, well-tested CSS tweaks. Pick any.
+    risk: changes-behavior
+    notes:
+      - Requires toolkit.legacyUserProfileCustomizations.stylesheets (set automatically).
+      - CSS can break after a Firefox update; the tool re-checks snippets against the installed version.
+    params:
+      - id: snippets
+        type: multi
+        default: []
+        choices:
+          hide-tabs-toolbar: "#TabsToolbar { visibility: collapse !important; }"
+          hide-sidebar-header: "#sidebar-header { display: none !important; }"
+          compact-menus: "menupopup > menuitem, menupopup > menu { padding-block: 2px !important; min-height: 24px !important; }"
+          hide-firefox-view: "#firefox-view-button { display: none !important; }"
+          hide-list-all-tabs: "#alltabs-button { display: none !important; }"
+    apply:
+      gecko:
+        prefs:
+          toolkit.legacyUserProfileCustomizations.stylesheets: true
+        userchrome:
+          snippets: "{snippets}"
+
+  # ------------------------------------------------------------------ browser-specific
+  - id: look.zen-layout
+    title: Zen - single toolbar and compact mode
+    cs:
+      title: "Zen – jedna lišta a kompaktní režim"
+    risk: safe
+    apply:
+      zen:
+        prefs:
+          zen.view.use-single-toolbar: true
+          zen.view.compact.enable-at-startup: true
+          zen.view.compact.hide-toolbar: true
+          zen.urlbar.show-sponsored: false
+
+  - id: look.ungoogled-ui
+    title: ungoogled-chromium - leaner tab strip
+    cs:
+      title: "ungoogled-chromium – štíhlejší lišta karet"
+      description: "Skryje tlačítko s avatarem profilu a prázdnou úchytku v liště karet."
+    description: Hide the profile avatar button and the empty grab handle in the tab strip.
+    risk: safe
+    apply:
+      ungoogled:
+        flags:
+          show-avatar-button: never
+          remove-grab-handle: true
+
+  - id: look.safari-layout
+    title: Safari - classic tab bar and status bar
+    cs:
+      title: "Safari – klasická lišta karet a stavový řádek"
+    risk: safe
+    apply:
+      safari:
+        defaults:
+          ShowStandaloneTabBar: true
+          ShowOverlayStatusBar: true
+          ShowIconsInTabs: true
+        verify: "Keys from community dotfiles; confirm on current macOS (sandboxed container plist, needs Full Disk Access)."

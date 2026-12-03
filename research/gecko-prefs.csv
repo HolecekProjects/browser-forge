@@ -1,0 +1,1620 @@
+pref,value,kind,section,source
+_user.js.parrot,"""0100 syntax error: the parrot's dead!""",user_pref,[SECTION 0100]: STARTUP,arkenfox
+_user.js.parrot,"""0200 syntax error: the parrot's definitely deceased!""",user_pref,[SECTION 0200]: GEOLOCATION,arkenfox
+_user.js.parrot,"""0300 syntax error: the parrot's not pinin' for the fjords!""",user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+_user.js.parrot,"""0400 syntax error: the parrot's passed on!""",user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+_user.js.parrot,"""0600 syntax error: the parrot's no more!""",user_pref,[SECTION 0600]: BLOCK IMPLICIT OUTBOUND [not explicitly asked for - e.g. clicked,arkenfox
+_user.js.parrot,"""0700 syntax error: the parrot's given up the ghost!""",user_pref,[SECTION 0700]: DNS / DoH / PROXY / SOCKS,arkenfox
+_user.js.parrot,"""0800 syntax error: the parrot's ceased to be!""",user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+_user.js.parrot,"""0900 syntax error: the parrot's expired!""",user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+_user.js.parrot,"""1000 syntax error: the parrot's gone to meet 'is maker!""",user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+_user.js.parrot,"""1200 syntax error: the parrot's a stiff!""",user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+_user.js.parrot,"""1600 syntax error: the parrot rests in peace!""",user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+_user.js.parrot,"""1700 syntax error: the parrot's bit the dust!""",user_pref,[SECTION 1700]: CONTAINERS,arkenfox
+_user.js.parrot,"""2000 syntax error: the parrot's snuffed it!""",user_pref,[SECTION 2000]: PLUGINS / MEDIA / WEBRTC,arkenfox
+_user.js.parrot,"""2400 syntax error: the parrot's kicked the bucket!""",user_pref,[SECTION 2400]: DOM (DOCUMENT OBJECT MODEL),arkenfox
+_user.js.parrot,"""2600 syntax error: the parrot's run down the curtain!""",user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+_user.js.parrot,"""2700 syntax error: the parrot's joined the bleedin' choir invisible!""",user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+_user.js.parrot,"""2800 syntax error: the parrot's bleedin' demised!""",user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+_user.js.parrot,"""4000 syntax error: the parrot's bereft of life!""",user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+_user.js.parrot,"""4500 syntax error: the parrot's popped 'is clogs""",user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+_user.js.parrot,"""5000 syntax error: the parrot's taken 'is last bow""",user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+_user.js.parrot,"""5500 syntax error: this is an ex-parrot!""",user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+_user.js.parrot,"""6000 syntax error: the parrot's 'istory!""",user_pref,[SECTION 6000]: DON'T TOUCH,arkenfox
+_user.js.parrot,"""7000 syntax error: the parrot's pushing up daisies!""",user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+_user.js.parrot,"""8000 syntax error: the parrot's crossed the Jordan""",user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+_user.js.parrot,"""8500 syntax error: the parrot's off the twig!""",user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+_user.js.parrot,"""9000 syntax error: the parrot's cashed in 'is chips!""",user_pref,[SECTION 9000]: NON-PROJECT RELATED,arkenfox
+_user.js.parrot,"""9999 syntax error: the parrot's shuffled off 'is mortal coil!""",user_pref,[SECTION 9999]: DEPRECATED / RENAMED,arkenfox
+_user.js.parrot,"""START: Oh yes, the Norwegian Blue... what's wrong with it?""",user_pref,,arkenfox
+_user.js.parrot,"""SUCCESS: No no he's not dead, he's, he's restin'!""",user_pref,[SECTION 9999]: DEPRECATED / RENAMED,arkenfox
+accessibility.blockautorefresh,true,commented,,betterfox/peskyfox
+accessibility.force_disabled,1,commented,,betterfox/securefox
+accessibility.typeaheadfind,false,commented,,betterfox/peskyfox
+alerts.useSystemBackend.windows.notificationserver.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+app.feedback.baseURL,"""https://librewolf.net/#questions""",defaultPref,,librewolf
+app.normandy.api_url,,,privatefox/privacy.yaml,zen
+app.normandy.api_url,"""""",lockPref,,librewolf
+app.normandy.api_url,"""""",user_pref,,betterfox/securefox
+app.normandy.api_url,"""""",user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+app.normandy.enabled,False,,privatefox/privacy.yaml,zen
+app.normandy.enabled,false,lockPref,,librewolf
+app.normandy.enabled,false,user_pref,,betterfox/securefox
+app.normandy.enabled,false,user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+app.releaseNotesURL,"""https://codeberg.org/librewolf/source""",defaultPref,,librewolf
+app.shield.optoutstudies.enabled,False,,privatefox/privacy.yaml,zen
+app.shield.optoutstudies.enabled,false,lockPref,,librewolf
+app.shield.optoutstudies.enabled,false,user_pref,,betterfox/securefox
+app.shield.optoutstudies.enabled,false,user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+app.support.baseURL,"""https://support.librewolf.net/""",defaultPref,,librewolf
+app.update.auto,false,commented,,betterfox/securefox
+app.update.auto,false,lockPref,,librewolf
+app.update.BITS.enabled,false,commented,,betterfox/securefox
+app.update.checkInstallTime.days,6,,firefox/browser.yaml,zen
+app.update.langpack.enabled,false,defaultPref,,librewolf
+app.update.service.enabled,false,lockPref,,librewolf
+app.update.url.details,"""https://codeberg.org/librewolf/source""",defaultPref,,librewolf
+app.update.url.manual,"""https://codeberg.org/librewolf/source""",defaultPref,,librewolf
+apz.overscroll.enabled,true,user_pref,,betterfox/smoothfox
+apz.overscroll.enabled,true,user_pref,,betterfox/smoothfox
+apz.overscroll.enabled,true,user_pref,,betterfox/smoothfox
+apz.overscroll.enabled,true,user_pref,,betterfox/smoothfox
+beacon.enabled,false,commented,,betterfox/securefox
+breakpad.reportURL,"""""",lockPref,,librewolf
+breakpad.reportURL,"""""",user_pref,,betterfox/securefox
+breakpad.reportURL,"""""",user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.aboutConfig.showWarning,false,defaultPref,,librewolf
+browser.aboutConfig.showWarning,false,user_pref,,arkenfox
+browser.aboutConfig.showWarning,false,user_pref,,betterfox/peskyfox
+browser.aboutwelcome.enabled,False,,privatefox/disablemozilla.yaml,zen
+browser.aboutwelcome.enabled,false,user_pref,,betterfox/peskyfox
+browser.ai.control.default,"""blocked""",lockPref,,librewolf
+browser.ai.control.default,"""blocked""",user_pref,,betterfox/peskyfox
+browser.ai.control.linkPreviewKeyPoints,"""blocked""",commented,,betterfox/peskyfox
+browser.ai.control.pdfjsAltText,"""blocked""",commented,,betterfox/peskyfox
+browser.ai.control.sidebarChatbot,"""blocked""",commented,,betterfox/peskyfox
+browser.ai.control.smartTabGroups,"""blocked""",commented,,betterfox/peskyfox
+browser.ai.control.translations,"""blocked""",commented,,betterfox/peskyfox
+browser.attribution.enabled,False,,privatefox/privacy.yaml,zen
+browser.backspace_action,2,commented,,betterfox/peskyfox
+browser.bookmarks.max_backups,1,commented,,betterfox/peskyfox
+browser.bookmarks.openInTabClosesMenu,false,user_pref,,betterfox/peskyfox
+browser.cache.check_doc_frequency,3,commented,,betterfox/fastfox
+browser.cache.disk.capacity,512000,commented,,betterfox/fastfox
+browser.cache.disk.enable,false,defaultPref,,librewolf
+browser.cache.disk.enable,false,user_pref,,betterfox/securefox
+browser.cache.disk.enable,false,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+browser.cache.disk.free_space_hard_limit,2048,commented,,betterfox/fastfox
+browser.cache.disk.free_space_soft_limit,10240,commented,,betterfox/fastfox
+browser.cache.disk.max_chunks_memory_usage,40960,commented,,betterfox/fastfox
+browser.cache.disk.max_entry_size,51200,commented,,betterfox/fastfox
+browser.cache.disk.max_priority_chunks_memory_usage,40960,commented,,betterfox/fastfox
+browser.cache.disk.metadata_memory_limit,1024,commented,,betterfox/fastfox
+browser.cache.disk.preload_chunk_count,8,commented,,betterfox/fastfox
+browser.cache.disk.smart_size.enabled,false,commented,,betterfox/fastfox
+browser.cache.frecency_half_life_hours,6,commented,,betterfox/fastfox
+browser.cache.jsbc_compression_level,3,commented,,betterfox/fastfox
+browser.cache.memory.capacity,0,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.cache.memory.capacity,65536,commented,,betterfox/fastfox
+browser.cache.memory.enable,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.cache.memory.max_entry_size,10240,commented,,betterfox/fastfox
+browser.chrome.site_icons,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.compactmode.show,true,user_pref,,betterfox/peskyfox
+browser.contentanalysis.default_result,0,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+browser.contentanalysis.enabled,false,commented,,betterfox/securefox
+browser.contentanalysis.enabled,false,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+browser.contentblocking.category,"""strict""",pref,,librewolf
+browser.contentblocking.category,"""strict""",user_pref,,betterfox/securefox
+browser.contentblocking.category,"""strict""",user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.contentblocking.customBlockList.preferences.ui.enabled,false,commented,,betterfox/securefox
+browser.contentblocking.reject-and-isolate-cookies.preferences.ui.enabled,true,commented,,betterfox/securefox
+browser.contentblocking.report.hide_vpn_banner,True,,privatefox/disablemozilla.yaml,zen
+browser.contentblocking.report.hide_vpn_banner,true,lockPref,,librewolf
+browser.contentblocking.report.lockwise.enabled,false,commented,,betterfox/securefox
+browser.contentblocking.report.lockwise.enabled,false,defaultPref,,librewolf
+browser.contentblocking.report.lockwise.how_it_works.url,"""""",commented,,betterfox/securefox
+browser.contentblocking.report.show_mobile_app,False,,privatefox/disablemozilla.yaml,zen
+browser.contentblocking.report.show_mobile_app,false,lockPref,,librewolf
+browser.crashReports.onDemand,false,lockPref,,librewolf
+browser.crashReports.requestedNeverShowAgain,true,lockPref,,librewolf
+browser.crashReports.unsubmittedCheck.autoSubmit2,False,,privatefox/privacy.yaml,zen
+browser.crashReports.unsubmittedCheck.autoSubmit2,false,commented,,betterfox/securefox
+browser.crashReports.unsubmittedCheck.autoSubmit2,false,user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.crashReports.unsubmittedCheck.enabled,false,commented,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.crashReports.unsubmittedCheck.enabled,false,user_pref,,betterfox/securefox
+browser.ctrlTab.sortByRecentlyUsed,true,commented,,betterfox/peskyfox
+browser.discovery.enabled,False,,privatefox/disablemozilla.yaml,zen
+browser.discovery.enabled,false,lockPref,,librewolf
+browser.discovery.enabled,false,user_pref,,betterfox/peskyfox
+browser.discovery.enabled,false,user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.display.document_color_use,1,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.display.use_document_fonts,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+browser.display.use_system_colors,"""""",commented,[SECTION 6000]: DON'T TOUCH,arkenfox
+browser.display.use_system_colors,false,commented,,betterfox/securefox
+browser.dom.window.dump.enabled,false,pref,,librewolf
+browser.download.always_ask_before_handling_new_types,true,commented,,betterfox/peskyfox
+browser.download.always_ask_before_handling_new_types,true,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+browser.download.alwaysOpenPanel,False,,firefox/browser.yaml,zen
+browser.download.alwaysOpenPanel,false,commented,,betterfox/peskyfox
+browser.download.alwaysOpenPanel,false,defaultPref,,librewolf
+browser.download.alwaysOpenPanel,false,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+browser.download.autohideButton,False,,firefox/browser.yaml,zen
+browser.download.autohideButton,false,defaultPref,,librewolf
+browser.download.autohideButton,true,commented,,betterfox/peskyfox
+browser.download.deletePrivate,true,commented,,betterfox/securefox
+browser.download.deletePrivateChosen,true,commented,,betterfox/securefox
+browser.download.dir,"""C:\Users\<YOUR_USERNAME>\AppData\Local\Temp""",commented,,betterfox/peskyfox
+browser.download.enableDeletePrivate,true,commented,,betterfox/securefox
+browser.download.folderList,1,commented,,betterfox/peskyfox
+browser.download.folderList,2,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.download.forbid_open_with,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.download.manager.addToRecentDocs,False,,firefox/browser.yaml,zen
+browser.download.manager.addToRecentDocs,false,defaultPref,,librewolf
+browser.download.manager.addToRecentDocs,false,user_pref,,betterfox/peskyfox
+browser.download.manager.addToRecentDocs,false,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+browser.download.open_pdf_attachments_inline,true,user_pref,,betterfox/peskyfox
+browser.download.start_downloads_in_tmp_dir,true,defaultPref,,librewolf
+browser.download.start_downloads_in_tmp_dir,true,user_pref,,betterfox/securefox
+browser.download.start_downloads_in_tmp_dir,true,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+browser.download.useDownloadDir,false,commented,,betterfox/peskyfox
+browser.download.useDownloadDir,false,defaultPref,,librewolf
+browser.download.useDownloadDir,false,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+browser.eme.ui.enabled,false,commented,,betterfox/securefox
+browser.eme.ui.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.firefox-view.feature-tour,"""{\""screen\"":\""\"",\""complete\"":true}""",commented,,betterfox/securefox
+browser.fixup.alternate.enabled,false,commented,,betterfox/securefox
+browser.formfill.enable,False,,firefox/urlbar.yaml,zen
+browser.formfill.enable,false,defaultPref,,librewolf
+browser.formfill.enable,false,user_pref,,betterfox/securefox
+browser.formfill.enable,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.helperApps.deleteTempFileOnExit,True,,privatefox/privacy.yaml,zen
+browser.helperApps.deleteTempFileOnExit,true,commented,,betterfox/securefox
+browser.helperApps.deleteTempFileOnExit,true,defaultPref,,librewolf
+browser.helperApps.deleteTempFileOnExit,true,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+browser.helperApps.showOpenOptionForPdfJS,true,commented,,betterfox/peskyfox
+browser.link.force_default_user_context_id_for_external_opens,true,commented,,betterfox/securefox
+browser.link.force_default_user_context_id_for_external_opens,true,commented,[SECTION 1700]: CONTAINERS,arkenfox
+browser.link.open_newwindow,3,commented,,betterfox/peskyfox
+browser.link.open_newwindow,3,defaultPref,,librewolf
+browser.link.open_newwindow,3,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.link.open_newwindow.override.external,-1,commented,,betterfox/peskyfox
+browser.link.open_newwindow.restriction,0,defaultPref,,librewolf
+browser.link.open_newwindow.restriction,0,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.link.open_newwindow.restriction,2,commented,,betterfox/peskyfox
+browser.low_commit_space_threshold_mb,3276,commented,,betterfox/fastfox
+browser.low_commit_space_threshold_percent,5,commented,,betterfox/fastfox
+browser.macAppMenu.setAsDefaultShown,false,defaultPref,,librewolf
+browser.menu.showViewImageInfo,true,commented,,betterfox/peskyfox
+browser.messaging-system.whatsNewPanel.enabled,false,commented,,betterfox/peskyfox
+browser.meta_refresh_when_inactive.disabled,true,commented,,betterfox/peskyfox
+browser.migrate.content-modal.import-all.enabled,False,,zen/migration.yaml,zen
+browser.migrate.dia.enabled,True,,zen/migration.yaml,zen
+browser.mini-window.enabled,False,,firefox/browser.yaml,zen
+browser.ml.chat.enabled,False,,firefox/ai.yaml,zen
+browser.ml.chat.enabled,false,user_pref,,betterfox/peskyfox
+browser.ml.chat.menu,False,,firefox/ai.yaml,zen
+browser.ml.chat.menu,false,defaultPref,,librewolf
+browser.ml.chat.menu,false,user_pref,,betterfox/peskyfox
+browser.ml.chat.shortcuts,False,,firefox/ai.yaml,zen
+browser.ml.chat.shortcuts.custom,False,,firefox/ai.yaml,zen
+browser.ml.chat.sidebar,False,,firefox/ai.yaml,zen
+browser.ml.enable,False,,firefox/ai.yaml,zen
+browser.ml.enable,false,defaultPref,,librewolf
+browser.ml.enable,false,user_pref,,betterfox/peskyfox
+browser.ml.linkPreview.enabled,False,,firefox/ai.yaml,zen
+browser.ml.linkPreview.enabled,false,user_pref,,betterfox/peskyfox
+browser.ml.linkPreview.supportedLocales,"""null""",defaultPref,,librewolf
+browser.newtab.preload,true,commented,,betterfox/fastfox
+browser.newtabpage.activity-stream.asrouter.devtoolsEnabled,true,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.asrouter.providers.cfr,"""null""",lockPref,,librewolf
+browser.newtabpage.activity-stream.asrouter.providers.message-groups,"""null""",lockPref,,librewolf
+browser.newtabpage.activity-stream.asrouter.providers.messaging-experiments,"""null""",lockPref,,librewolf
+browser.newtabpage.activity-stream.asrouter.providers.onboarding,"""null""",lockPref,,librewolf
+browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons,False,,privatefox/disablemozilla.yaml,zen
+browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons,false,user_pref,,betterfox/peskyfox
+browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons,false,user_pref,[SECTION 9000]: NON-PROJECT RELATED,arkenfox
+browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features,False,,privatefox/disablemozilla.yaml,zen
+browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features,false,user_pref,,betterfox/peskyfox
+browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features,false,user_pref,[SECTION 9000]: NON-PROJECT RELATED,arkenfox
+browser.newtabpage.activity-stream.default.sites,"""""",lockPref,,librewolf
+browser.newtabpage.activity-stream.default.sites,"""""",user_pref,,betterfox/peskyfox
+browser.newtabpage.activity-stream.default.sites,"""""",user_pref,[SECTION 0100]: STARTUP,arkenfox
+browser.newtabpage.activity-stream.discoverystream.enabled,false,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.discoverystream.sections.contextualAds.locale-config,"""""",lockPref,,librewolf
+browser.newtabpage.activity-stream.discoverystream.sections.contextualAds.region-config,"""""",lockPref,,librewolf
+browser.newtabpage.activity-stream.discoverystream.shortcuts.personalization.enabled,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.feeds.section.highlights,false,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.feeds.section.topstories,False,,firefox/newtab.yaml,zen
+browser.newtabpage.activity-stream.feeds.section.topstories,false,user_pref,,betterfox/peskyfox
+browser.newtabpage.activity-stream.feeds.snippets,false,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.feeds.telemetry,False,,privatefox/privacy.yaml,zen
+browser.newtabpage.activity-stream.feeds.telemetry,false,lockPref,,librewolf
+browser.newtabpage.activity-stream.feeds.telemetry,false,user_pref,,betterfox/securefox
+browser.newtabpage.activity-stream.feeds.telemetry,false,user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.newtabpage.activity-stream.feeds.topsites,False,,firefox/newtab.yaml,zen
+browser.newtabpage.activity-stream.feeds.topsites,false,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.feeds.weatherfeed,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.improvesearch.handoffToAwesomebar,false,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.logowordmark.alwaysVisible,true,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.newtabWallpapers.enabled,false,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.newtabWallpapers.enabled,True,,firefox/newtab.yaml,zen
+browser.newtabpage.activity-stream.newtabWallpapers.v2.enabled,True,,firefox/newtab.yaml,zen
+browser.newtabpage.activity-stream.newtabWallpapers.v2.enabled,true,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.section.highlights.includeBookmarks,false,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.section.highlights.includeDownloads,false,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.section.highlights.includeVisited,false,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.showSearch,true,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.showSponsored,false,user_pref,,betterfox/peskyfox
+browser.newtabpage.activity-stream.showSponsored,false,user_pref,[SECTION 0100]: STARTUP,arkenfox
+browser.newtabpage.activity-stream.showSponsoredCheckboxes,False,,privatefox/disablemozilla.yaml,zen
+browser.newtabpage.activity-stream.showSponsoredCheckboxes,false,user_pref,,betterfox/peskyfox
+browser.newtabpage.activity-stream.showSponsoredCheckboxes,false,user_pref,[SECTION 0100]: STARTUP,arkenfox
+browser.newtabpage.activity-stream.showSponsoredTopSites,false,user_pref,,betterfox/peskyfox
+browser.newtabpage.activity-stream.showSponsoredTopSites,false,user_pref,[SECTION 0100]: STARTUP,arkenfox
+browser.newtabpage.activity-stream.showWeather,false,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.showWebNotifications,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.system.showWeather,False,,firefox/newtab.yaml,zen
+browser.newtabpage.activity-stream.system.showWeather,false,commented,,betterfox/peskyfox
+browser.newtabpage.activity-stream.telemetry,False,,privatefox/privacy.yaml,zen
+browser.newtabpage.activity-stream.telemetry,false,lockPref,,librewolf
+browser.newtabpage.activity-stream.telemetry,false,user_pref,,betterfox/securefox
+browser.newtabpage.activity-stream.telemetry,false,user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.newtabpage.activity-stream.unifiedAds.adsFeed.enabled,false,lockPref,,librewolf
+browser.newtabpage.activity-stream.unifiedAds.endpoint,"""""",lockPref,,librewolf
+browser.newtabpage.activity-stream.unifiedAds.ohttp.enabled,true,lockPref,,librewolf
+browser.newtabpage.activity-stream.unifiedAds.spocs.enabled,false,lockPref,,librewolf
+browser.newtabpage.activity-stream.unifiedAds.tiles.enabled,false,lockPref,,librewolf
+browser.newtabpage.activity-stream.widgets.clocks.enabled,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.widgets.crossword.enabled,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.widgets.enabled,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.widgets.feedback.enabled,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.widgets.focusTimer.enabled,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.widgets.hideAllToast.enabled,true,defaultPref,,librewolf
+browser.newtabpage.activity-stream.widgets.lists.enabled,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.widgets.pictureOfTheDay.enabled,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.widgets.privacy.enabled,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.widgets.sportsWidget.enabled,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.widgets.stocks.enabled,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.widgets.weather.enabled,false,defaultPref,,librewolf
+browser.newtabpage.activity-stream.widgets.weatherForecast.enabled,false,defaultPref,,librewolf
+browser.newtabpage.enabled,false,commented,,betterfox/peskyfox
+browser.newtabpage.enabled,false,user_pref,[SECTION 0100]: STARTUP,arkenfox
+browser.nova.enabled,False,,firefox/browser.yaml,zen
+browser.pagethumbnails.capturing_disabled,true,commented,,betterfox/securefox
+browser.pagethumbnails.capturing_disabled,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.ping-centre.telemetry,False,,privatefox/privacy.yaml,zen
+browser.places.speculativeConnect.enabled,false,defaultPref,,librewolf
+browser.places.speculativeConnect.enabled,false,user_pref,,betterfox/securefox
+browser.places.speculativeConnect.enabled,false,user_pref,[SECTION 0600]: BLOCK IMPLICIT OUTBOUND [not explicitly asked for - e.g. clicked,arkenfox
+browser.preferences.aiControls,False,,firefox/ai.yaml,zen
+browser.preferences.aiControls,false,lockPref,,librewolf
+browser.preferences.defaultPerformanceSettings.enabled,false,commented,,betterfox/fastfox
+browser.preferences.defaultPerformanceSettings.enabled,false,commented,,betterfox/fastfox
+browser.preferences.defaultPerformanceSettings.enabled,true,commented,,betterfox/fastfox
+browser.preferences.experimental,True,,firefox/browser.yaml,zen
+browser.preferences.experimental.hidden,true,defaultPref,,librewolf
+browser.preferences.moreFromMozilla,False,,privatefox/disablemozilla.yaml,zen
+browser.preferences.moreFromMozilla,false,user_pref,,betterfox/peskyfox
+browser.preonboarding.enabled,False,,firefox/browser.yaml,zen
+browser.privatebrowsing.autostart,false,pref,,librewolf
+browser.privatebrowsing.autostart,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.privatebrowsing.forceMediaMemoryCache,True,,privatefox/privacy.yaml,zen
+browser.privatebrowsing.forceMediaMemoryCache,true,defaultPref,,librewolf
+browser.privatebrowsing.forceMediaMemoryCache,true,user_pref,,betterfox/securefox
+browser.privatebrowsing.forceMediaMemoryCache,true,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+browser.privatebrowsing.resetPBM.enabled,False,,firefox/browser.yaml,zen
+browser.privatebrowsing.resetPBM.enabled,true,commented,,betterfox/securefox
+browser.privatebrowsing.vpnpromourl,,,privatefox/disablemozilla.yaml,zen
+browser.privateWindowSeparation.enabled,false,user_pref,,betterfox/peskyfox
+browser.profiles.enabled,False,,firefox/browser.yaml,zen
+browser.profiles.enabled,true,user_pref,,betterfox/peskyfox
+browser.promo.focus.enabled,false,lockPref,,librewolf
+browser.referrals.code,"""""",lockPref,,librewolf
+browser.referrals.enabled,False,,firefox/browser.yaml,zen
+browser.referrals.enabled,false,lockPref,,librewolf
+browser.referrals.pingSubmitted,true,lockPref,,librewolf
+browser.region.network.url,"""""",commented,,betterfox/securefox
+browser.region.network.url,"""""",pref,,librewolf
+browser.region.update.enabled,false,commented,,betterfox/securefox
+browser.region.update.enabled,false,pref,,librewolf
+browser.safebrowsing.allowOverride,false,commented,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.safebrowsing.allowOverride,true,commented,,betterfox/securefox
+browser.safebrowsing.blockedURIs.enabled,false,commented,,betterfox/securefox
+browser.safebrowsing.blockedURIs.enabled,false,defaultPref,,librewolf
+browser.safebrowsing.downloads.enabled,false,commented,,betterfox/securefox
+browser.safebrowsing.downloads.enabled,false,commented,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.safebrowsing.downloads.enabled,false,defaultPref,,librewolf
+browser.safebrowsing.downloads.remote.block_potentially_unwanted,false,commented,,betterfox/securefox
+browser.safebrowsing.downloads.remote.block_potentially_unwanted,false,commented,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.safebrowsing.downloads.remote.block_potentially_unwanted,false,pref,,librewolf
+browser.safebrowsing.downloads.remote.block_uncommon,false,commented,,betterfox/securefox
+browser.safebrowsing.downloads.remote.block_uncommon,false,commented,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.safebrowsing.downloads.remote.block_uncommon,false,pref,,librewolf
+browser.safebrowsing.downloads.remote.enabled,false,pref,,librewolf
+browser.safebrowsing.downloads.remote.enabled,false,user_pref,,betterfox/securefox
+browser.safebrowsing.downloads.remote.enabled,false,user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.safebrowsing.downloads.remote.url,"""""",commented,,betterfox/securefox
+browser.safebrowsing.downloads.remote.url,"""""",commented,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.safebrowsing.downloads.remote.url,"""""",pref,,librewolf
+browser.safebrowsing.malware.enabled,false,commented,,betterfox/securefox
+browser.safebrowsing.malware.enabled,false,commented,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.safebrowsing.malware.enabled,false,defaultPref,,librewolf
+browser.safebrowsing.phishing.enabled,false,commented,,betterfox/securefox
+browser.safebrowsing.phishing.enabled,false,commented,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.safebrowsing.phishing.enabled,false,defaultPref,,librewolf
+browser.safebrowsing.provider.google.gethashURL,"""""",commented,,betterfox/securefox
+browser.safebrowsing.provider.google.gethashURL,"""""",defaultPref,,librewolf
+browser.safebrowsing.provider.google.updateURL,"""""",commented,,betterfox/securefox
+browser.safebrowsing.provider.google.updateURL,"""""",defaultPref,,librewolf
+browser.safebrowsing.provider.google4.dataSharingURL,"""""",pref,,librewolf
+browser.safebrowsing.provider.google4.gethashURL,"""""",commented,,betterfox/securefox
+browser.safebrowsing.provider.google4.gethashURL,"""""",defaultPref,,librewolf
+browser.safebrowsing.provider.google4.updateURL,"""""",commented,,betterfox/securefox
+browser.safebrowsing.provider.google4.updateURL,"""""",defaultPref,,librewolf
+browser.search.openintab,true,commented,,betterfox/peskyfox
+browser.search.separatePrivateDefault,true,commented,,betterfox/securefox
+browser.search.separatePrivateDefault,true,defaultPref,,librewolf
+browser.search.separatePrivateDefault,true,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.search.separatePrivateDefault.ui.enabled,true,defaultPref,,librewolf
+browser.search.separatePrivateDefault.ui.enabled,true,user_pref,,betterfox/securefox
+browser.search.separatePrivateDefault.ui.enabled,true,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.search.serpEventTelemetryCategorization.enabled,False,,privatefox/privacy.yaml,zen
+browser.search.serpEventTelemetryCategorization.enabled,false,commented,,betterfox/securefox
+browser.search.serpEventTelemetryCategorization.enabled,false,defaultPref,,librewolf
+browser.search.suggest.enabled,False,,firefox/urlbar.yaml,zen
+browser.search.suggest.enabled,false,defaultPref,,librewolf
+browser.search.suggest.enabled,false,user_pref,,betterfox/securefox
+browser.search.suggest.enabled,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.search.suggest.enabled.private,False,,firefox/urlbar.yaml,zen
+browser.search.suggest.enabled.private,false,commented,,betterfox/securefox
+browser.search.update,false,defaultPref,,librewolf
+browser.search.update,false,user_pref,,betterfox/securefox
+browser.search.widget.inNavBar,true,commented,,betterfox/peskyfox
+browser.search.widget.new,True,,firefox/browser.yaml,zen
+browser.send_pings,false,commented,,betterfox/securefox
+browser.send_pings,false,commented,[SECTION 0600]: BLOCK IMPLICIT OUTBOUND [not explicitly asked for - e.g. clicked,arkenfox
+browser.sessionhistory.max_total_viewers,-1,commented,,betterfox/fastfox
+browser.sessionstore.interval,60000,,firefox/browser.yaml,zen
+browser.sessionstore.interval,60000,user_pref,,betterfox/securefox
+browser.sessionstore.max_entries,10,commented,,betterfox/fastfox
+browser.sessionstore.max_tabs_undo,0,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.sessionstore.max_tabs_undo,10,commented,,betterfox/fastfox
+browser.sessionstore.max_windows_undo,2,,zen/session-store.yaml,zen
+browser.sessionstore.newTabOnRestore.showSetting,true,defaultPref,,librewolf
+browser.sessionstore.privacy_level,2,commented,,betterfox/securefox
+browser.sessionstore.privacy_level,2,defaultPref,,librewolf
+browser.sessionstore.privacy_level,2,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+browser.sessionstore.restore_on_demand,true,commented,,betterfox/fastfox
+browser.sessionstore.restore_pinned_tabs_on_demand,True,,firefox/browser.yaml,zen
+browser.sessionstore.restore_pinned_tabs_on_demand,true,commented,,betterfox/fastfox
+browser.sessionstore.restore_tabs_lazily,true,commented,,betterfox/fastfox
+browser.sessionstore.resume_from_crash,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.settings-redesign.enabled,True,,firefox/browser.yaml,zen
+browser.shareqrcode.embed_logo,false,defaultPref,,librewolf
+browser.shell.checkDefaultBrowser,false,user_pref,,betterfox/peskyfox
+browser.shell.customIcon.enabled,False,,firefox/browser.yaml,zen
+browser.shell.displayKitImageBehindSetDefaultBrowserButton,"""off""",defaultPref,,librewolf
+browser.shell.shortcutFavicons,false,commented,,betterfox/securefox
+browser.shell.shortcutFavicons,false,defaultPref,,librewolf
+browser.shell.shortcutFavicons,false,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+browser.startup.blankWindow,false,commented,,betterfox/securefox
+browser.startup.homepage,"""about:blank""",commented,,betterfox/peskyfox
+browser.startup.homepage,"""chrome://browser/content/blanktab.html""",user_pref,[SECTION 0100]: STARTUP,arkenfox
+browser.startup.homepage_override.mstone,"""ignore""",defaultPref,,librewolf
+browser.startup.homepage_override.mstone,"""ignore""",user_pref,,betterfox/peskyfox
+browser.startup.homepage_override.mstone,"""ignore""",user_pref,[SECTION 9000]: NON-PROJECT RELATED,arkenfox
+browser.startup.page,0,user_pref,[SECTION 0100]: STARTUP,arkenfox
+browser.startup.page,3,,firefox/browser.yaml,zen
+browser.startup.page,3,commented,,betterfox/peskyfox
+browser.startup.preXulSkeletonUI,False,,firefox/browser.yaml,zen
+browser.startup.preXulSkeletonUI,false,commented,,betterfox/fastfox
+browser.startup.windowsLaunchOnLogin.defaultEnabled,false,defaultPref,,librewolf
+browser.startup.windowsLaunchOnLogin.disableLaunchOnLoginPrompt,true,defaultPref,,librewolf
+browser.tabs.closeWindowWithLastTab,False,,firefox/browser.yaml,zen
+browser.tabs.closeWindowWithLastTab,false,commented,,betterfox/peskyfox
+browser.tabs.crashReporting.sendReport,False,,privatefox/privacy.yaml,zen
+browser.tabs.crashReporting.sendReport,false,lockPref,,librewolf
+browser.tabs.crashReporting.sendReport,false,user_pref,,betterfox/securefox
+browser.tabs.crashReporting.sendReport,false,user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+browser.tabs.dragDrop.dragToPin.enabled,False,,firefox/browser.yaml,zen
+browser.tabs.dragDrop.moveOverThresholdPercent,50,,firefox/browser.yaml,zen
+browser.tabs.dragDrop.multiselectStacking,False,,firefox/browser.yaml,zen
+browser.tabs.fadeOutExplicitlyUnloadedTabs,True,,firefox/browser.yaml,zen
+browser.tabs.groups.enabled,False,,firefox/browser.yaml,zen
+browser.tabs.groups.hoverPreview.enabled,False,,firefox/browser.yaml,zen
+browser.tabs.groups.smart.enabled,false,defaultPref,,librewolf
+browser.tabs.groups.smart.enabled,false,user_pref,,betterfox/peskyfox
+browser.tabs.hoverPreview.enabled,False,,firefox/browser.yaml,zen
+browser.tabs.hoverPreview.enabled,true,commented,,betterfox/peskyfox
+browser.tabs.hoverPreview.showThumbnails,true,commented,,betterfox/peskyfox
+browser.tabs.insertAfterCurrent,true,commented,,betterfox/peskyfox
+browser.tabs.insertRelatedAfterCurrent,true,commented,,betterfox/peskyfox
+browser.tabs.loadBookmarksInBackground,true,commented,,betterfox/peskyfox
+browser.tabs.loadBookmarksInTabs,true,commented,,betterfox/peskyfox
+browser.tabs.loadDivertedInBackground,false,commented,,betterfox/peskyfox
+browser.tabs.loadInBackground,true,commented,,betterfox/peskyfox
+browser.tabs.min_inactive_duration_before_unload,300000,commented,,betterfox/fastfox
+browser.tabs.notes.enabled,False,,firefox/browser.yaml,zen
+browser.tabs.searchclipboardfor.middleclick,false,commented,,betterfox/securefox
+browser.tabs.searchclipboardfor.middleclick,false,defaultPref,,librewolf
+browser.tabs.searchclipboardfor.middleclick,false,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+browser.tabs.splitView.enabled,False,,firefox/browser.yaml,zen
+browser.tabs.tabMinWidth,120,commented,,betterfox/peskyfox
+browser.tabs.unloadOnLowMemory,true,commented,,betterfox/fastfox
+browser.tabs.unloadTabInContextMenu,True,,firefox/browser.yaml,zen
+browser.tabs.warnOnClose,false,commented,,betterfox/peskyfox
+browser.tabs.warnOnCloseOtherTabs,true,commented,,betterfox/peskyfox
+browser.tabs.warnOnOpen,true,commented,,betterfox/peskyfox
+browser.taskbar.lists.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.taskbar.lists.frequent.enabled,false,commented,,betterfox/peskyfox
+browser.taskbar.lists.frequent.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.taskbar.lists.recent.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.taskbar.lists.tasks.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.taskbarTabs.enabled,False,,privatefox/disablemozilla.yaml,zen
+browser.theme.dark-private-windows,false,commented,,betterfox/peskyfox
+browser.toolbars.bookmarks.visibility,"""always""",defaultPref,,librewolf
+browser.toolbars.bookmarks.visibility,"""newtab""",commented,,betterfox/peskyfox
+browser.toolbars.bookmarks.visibility,never,,firefox/browser.yaml,zen
+browser.topsites.contile.enabled,False,,firefox/newtab.yaml,zen
+browser.topsites.contile.enabled,false,defaultPref,,librewolf
+browser.topsites.useRemoteSetting,false,defaultPref,,librewolf
+browser.translations.autoTranslate,true,commented,,betterfox/peskyfox
+browser.translations.enable,true,commented,,betterfox/peskyfox
+browser.translations.newSettingsUI.enable,True,,firefox/newtab.yaml,zen
+browser.uitour.enabled,False,,privatefox/privacy.yaml,zen
+browser.uitour.enabled,false,lockPref,,librewolf
+browser.uitour.enabled,false,user_pref,,betterfox/securefox
+browser.uitour.enabled,false,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+browser.uitour.url,"""""",commented,,betterfox/securefox
+browser.uitour.url,"""""",commented,[SECTION 2600]: MISCELLANEOUS,arkenfox
+browser.uitour.url,"""""",lockPref,,librewolf
+browser.urlbar.addons.featureGate,false,commented,,betterfox/peskyfox
+browser.urlbar.addons.featureGate,false,defaultPref,,librewolf
+browser.urlbar.addons.featureGate,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.amp.featureGate,false,commented,,betterfox/peskyfox
+browser.urlbar.amp.featureGate,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.autoFill,false,commented,,betterfox/securefox
+browser.urlbar.autoFill,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.urlbar.autoFill,true,commented,,betterfox/peskyfox
+browser.urlbar.autoFill.adaptiveHistory.enabled,false,commented,,betterfox/peskyfox
+browser.urlbar.clipboard.featureGate,false,commented,,betterfox/peskyfox
+browser.urlbar.clipboard.featureGate,false,commented,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.clipboard.featureGate,True,,firefox/urlbar.yaml,zen
+browser.urlbar.closeOnWindowBlur,False,,firefox/urlbar.yaml,zen
+browser.urlbar.decodeURLsOnCopy,false,commented,,betterfox/securefox
+browser.urlbar.fakespot.featureGate,"""""",commented,[SECTION 6000]: DON'T TOUCH,arkenfox
+browser.urlbar.fakespot.featureGate,false,commented,,betterfox/peskyfox
+browser.urlbar.groupLabels.enabled,False,,firefox/urlbar.yaml,zen
+browser.urlbar.groupLabels.enabled,false,user_pref,,betterfox/securefox
+browser.urlbar.importantDates.featureGate,false,defaultPref,,librewolf
+browser.urlbar.importantDates.featureGate,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.keepPanelOpenDuringImeComposition,True,,firefox/urlbar.yaml,zen
+browser.urlbar.market.featureGate,false,defaultPref,,librewolf
+browser.urlbar.market.featureGate,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.maxRichResults,0,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.urlbar.maxRichResults,5,commented,,betterfox/peskyfox
+browser.urlbar.mdn.featureGate,false,commented,,betterfox/peskyfox
+browser.urlbar.mdn.featureGate,false,defaultPref,,librewolf
+browser.urlbar.mdn.featureGate,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.openintab,true,commented,,betterfox/peskyfox
+browser.urlbar.quickactions.enabled,false,commented,,betterfox/peskyfox
+browser.urlbar.quickactions.enabled,True,,firefox/urlbar.yaml,zen
+browser.urlbar.quicksuggest.enabled,False,,firefox/urlbar.yaml,zen
+browser.urlbar.quicksuggest.enabled,false,pref,,librewolf
+browser.urlbar.quicksuggest.enabled,false,user_pref,,betterfox/securefox
+browser.urlbar.quicksuggest.enabled,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.recentsearches.featureGate,false,commented,,betterfox/peskyfox
+browser.urlbar.recentsearches.featureGate,false,commented,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.scotchBonnet.enableOverride,False,,firefox/browser.yaml,zen
+browser.urlbar.scotchBonnet.enableOverride,false,commented,,betterfox/peskyfox
+browser.urlbar.shortcuts.workspaces,True,,zen/zen-urlbar.yaml,zen
+browser.urlbar.showSearchTerms.enabled,false,commented,,betterfox/securefox
+browser.urlbar.showSearchTerms.enabled,false,user_pref,[SECTION 9000]: NON-PROJECT RELATED,arkenfox
+browser.urlbar.showSearchTerms.featureGate,false,commented,,betterfox/securefox
+browser.urlbar.speculativeConnect.enabled,false,defaultPref,,librewolf
+browser.urlbar.speculativeConnect.enabled,false,user_pref,,betterfox/securefox
+browser.urlbar.speculativeConnect.enabled,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.suggest.bookmark,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.urlbar.suggest.bookmark,true,commented,,betterfox/peskyfox
+browser.urlbar.suggest.calculator,true,commented,,betterfox/peskyfox
+browser.urlbar.suggest.clipboard,false,commented,,betterfox/peskyfox
+browser.urlbar.suggest.engines,false,commented,,betterfox/peskyfox
+browser.urlbar.suggest.engines,false,commented,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.suggest.engines,false,user_pref,,betterfox/peskyfox
+browser.urlbar.suggest.history,false,commented,,betterfox/peskyfox
+browser.urlbar.suggest.history,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.urlbar.suggest.mdn,true,defaultPref,,librewolf
+browser.urlbar.suggest.openpage,false,commented,,betterfox/peskyfox
+browser.urlbar.suggest.openpage,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.urlbar.suggest.quicksuggest.nonsponsored,False,,firefox/urlbar.yaml,zen
+browser.urlbar.suggest.quicksuggest.nonsponsored,false,commented,,betterfox/securefox
+browser.urlbar.suggest.quicksuggest.nonsponsored,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.suggest.quicksuggest.sponsored,False,,firefox/urlbar.yaml,zen
+browser.urlbar.suggest.quicksuggest.sponsored,false,commented,,betterfox/securefox
+browser.urlbar.suggest.quicksuggest.sponsored,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.suggest.recentsearches,false,commented,,betterfox/securefox
+browser.urlbar.suggest.searches,false,commented,,betterfox/peskyfox
+browser.urlbar.suggest.searches,false,defaultPref,,librewolf
+browser.urlbar.suggest.searches,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.suggest.topsites,false,commented,,betterfox/peskyfox
+browser.urlbar.suggest.topsites,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+browser.urlbar.suggest.topsites,True,,firefox/urlbar.yaml,zen
+browser.urlbar.suggest.trending,false,commented,,betterfox/peskyfox
+browser.urlbar.suggest.weather,false,defaultPref,,librewolf
+browser.urlbar.suggest.weather,true,commented,,betterfox/peskyfox
+browser.urlbar.trending.featureGate,False,,firefox/urlbar.yaml,zen
+browser.urlbar.trending.featureGate,false,defaultPref,,librewolf
+browser.urlbar.trending.featureGate,false,user_pref,,betterfox/peskyfox
+browser.urlbar.trending.featureGate,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.trimHttps,True,,firefox/urlbar.yaml,zen
+browser.urlbar.trimHttps,true,user_pref,,betterfox/securefox
+browser.urlbar.trimURLs,true,commented,,betterfox/securefox
+browser.urlbar.trustPanel.breachAlerts,false,defaultPref,,librewolf
+browser.urlbar.trustPanel.breachAlerts.featureGate,false,defaultPref,,librewolf
+browser.urlbar.trustPanel.featureGate,False,,firefox/urlbar.yaml,zen
+browser.urlbar.unitConversion.enabled,true,commented,,betterfox/peskyfox
+browser.urlbar.untrimOnUserInteraction.featureGate,True,,firefox/urlbar.yaml,zen
+browser.urlbar.untrimOnUserInteraction.featureGate,true,user_pref,,betterfox/securefox
+browser.urlbar.update2.engineAliasRefresh,true,commented,,betterfox/securefox
+browser.urlbar.weather.featureGate,False,,firefox/urlbar.yaml,zen
+browser.urlbar.weather.featureGate,false,commented,,betterfox/peskyfox
+browser.urlbar.weather.featureGate,false,defaultPref,,librewolf
+browser.urlbar.weather.featureGate,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.weather.ignoreVPN,false,commented,,betterfox/peskyfox
+browser.urlbar.wikipedia.featureGate,false,commented,,betterfox/peskyfox
+browser.urlbar.wikipedia.featureGate,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.yelp.featureGate,false,commented,,betterfox/peskyfox
+browser.urlbar.yelp.featureGate,false,defaultPref,,librewolf
+browser.urlbar.yelp.featureGate,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.urlbar.yelpRealtime.featureGate,false,defaultPref,,librewolf
+browser.urlbar.yelpRealtime.featureGate,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+browser.vpn_promo.enabled,False,,privatefox/disablemozilla.yaml,zen
+browser.vpn_promo.enabled,false,lockPref,,librewolf
+browser.xul.error_pages.expert_bad_cert,true,defaultPref,,librewolf
+browser.xul.error_pages.expert_bad_cert,true,user_pref,,betterfox/securefox
+browser.xul.error_pages.expert_bad_cert,true,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+browser.zoom.full,false,commented,,betterfox/peskyfox
+browser.zoom.siteSpecific,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+captivedetect.canonicalURL,"""""",commented,,betterfox/securefox
+captivedetect.canonicalURL,"""""",pref,,librewolf
+captivedetect.canonicalURL,"""""",user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+content.interrupt.parsing,true,commented,,betterfox/fastfox
+content.max.tokenizing.time,1000000,commented,,betterfox/fastfox
+content.notify.interval,100000,user_pref,,betterfox/fastfox
+content.notify.ontimer,true,commented,,betterfox/fastfox
+content.switch.threshold,300000,commented,,betterfox/fastfox
+cookiebanners.service.mode,1,defaultPref,,librewolf
+cookiebanners.service.mode.privateBrowsing,1,defaultPref,,librewolf
+datareporting.healthreport.uploadEnabled,False,,privatefox/privacy.yaml,zen
+datareporting.healthreport.uploadEnabled,false,lockPref,,librewolf
+datareporting.healthreport.uploadEnabled,false,user_pref,,betterfox/securefox
+datareporting.healthreport.uploadEnabled,false,user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+datareporting.policy.dataSubmissionEnabled,False,,privatefox/privacy.yaml,zen
+datareporting.policy.dataSubmissionEnabled,false,lockPref,,librewolf
+datareporting.policy.dataSubmissionEnabled,false,user_pref,,betterfox/securefox
+datareporting.policy.dataSubmissionEnabled,false,user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+datareporting.policy.dataSubmissionPolicyAcceptedVersion,999,lockPref,,librewolf
+datareporting.policy.dataSubmissionPolicyBypassNotification,true,lockPref,,librewolf
+datareporting.usage.uploadEnabled,false,lockPref,,librewolf
+datareporting.usage.uploadEnabled,false,user_pref,,betterfox/securefox
+default-browser-agent.enabled,false,commented,,betterfox/securefox
+default-browser-agent.enabled,false,lockPref,,librewolf
+device.sensors.enabled,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+devtools.aboutdebugging.showHiddenAddons,true,defaultPref,,librewolf
+devtools.accessibility.enabled,false,commented,,betterfox/securefox
+devtools.console.stdout.chrome,false,pref,,librewolf
+devtools.debugger.remote-enabled,false,commented,,betterfox/securefox
+devtools.debugger.remote-enabled,false,pref,,librewolf
+devtools.debugger.remote-enabled,false,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+devtools.debugger.ui.editor-wrapping,true,commented,,betterfox/peskyfox
+devtools.inspector.showAllAnonymousContent,true,commented,,betterfox/peskyfox
+devtools.inspector.showUserAgentStyles,true,commented,,betterfox/peskyfox
+devtools.selfxss.count,0,defaultPref,,librewolf
+devtools.selfxss.count,5,commented,,betterfox/securefox
+doh-rollout.enabled,false,defaultPref,,librewolf
+dom.battery.enabled,false,commented,,betterfox/securefox
+dom.disable_beforeunload,true,commented,,betterfox/peskyfox
+dom.disable_open_during_load,true,commented,,betterfox/peskyfox
+dom.disable_window_move_resize,true,commented,,betterfox/peskyfox
+dom.disable_window_move_resize,true,defaultPref,,librewolf
+dom.disable_window_move_resize,true,user_pref,[SECTION 2400]: DOM (DOCUMENT OBJECT MODEL),arkenfox
+dom.enable_performance,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+dom.enable_resource_timing,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+dom.event.clipboardevents.enabled,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+dom.event.contextmenu.enabled,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+dom.fs.enabled,false,commented,,betterfox/securefox
+dom.fs.writable_file_stream.enabled,false,commented,,betterfox/securefox
+dom.gamepad.enabled,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+dom.ipc.keepProcessesAlive.web,4,commented,,betterfox/fastfox
+dom.ipc.processCount,8,commented,,betterfox/fastfox
+dom.ipc.processCount,8,commented,,betterfox/fastfox
+dom.ipc.processCount,8,commented,,betterfox/fastfox
+dom.ipc.processCount.webIsolated,1,commented,,betterfox/fastfox
+dom.ipc.processCount.webIsolated,1,commented,,betterfox/fastfox
+dom.ipc.processCount.webIsolated,1,commented,,betterfox/fastfox
+dom.ipc.processPrelaunch.fission.number,1,commented,,betterfox/fastfox
+dom.ipc.processPriorityManager.backgroundUsesEcoQoS,false,commented,,betterfox/fastfox
+dom.maxHardwareConcurrency,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+dom.popup_allowed_events,"""click dblclick mousedown pointerdown""",commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+dom.popup_allowed_events,"""click dblclick""",commented,,betterfox/peskyfox
+dom.prefetch_dns_for_anchor_http_document,false,commented,,betterfox/securefox
+dom.prefetch_dns_for_anchor_https_document,false,commented,,betterfox/securefox
+dom.private-attribution.submission.enabled,false,commented,,betterfox/securefox
+dom.private-attribution.submission.enabled,false,pref,,librewolf
+dom.push.enabled,false,commented,,betterfox/securefox
+dom.push.enabled,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+dom.push.userAgentID,"""""",commented,,betterfox/securefox
+dom.script_loader.bytecode_cache.enabled,true,commented,,betterfox/fastfox
+dom.script_loader.bytecode_cache.strategy,0,commented,,betterfox/fastfox
+dom.security.https_first,true,commented,,betterfox/securefox
+dom.security.https_first_pbm,true,commented,,betterfox/securefox
+dom.security.https_first_schemeless,true,commented,,betterfox/securefox
+dom.security.https_only_mode,true,user_pref,,betterfox/securefox
+dom.security.https_only_mode,true,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+dom.security.https_only_mode.upgrade_local,true,commented,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+dom.security.https_only_mode.upgrade_local,true,defaultPref,,librewolf
+dom.security.https_only_mode_error_page_user_suggestions,true,defaultPref,,librewolf
+dom.security.https_only_mode_error_page_user_suggestions,true,user_pref,,betterfox/securefox
+dom.security.https_only_mode_pbm,true,commented,,betterfox/securefox
+dom.security.https_only_mode_pbm,true,commented,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+dom.security.https_only_mode_send_http_background_request,false,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+dom.security.https_only_mode_send_http_background_request,true,commented,,betterfox/securefox
+dom.security.unexpected_system_load_telemetry_enabled,false,commented,,betterfox/securefox
+dom.serviceWorkers.enabled,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+dom.storage.default_quota,20480,commented,,betterfox/fastfox
+dom.storage.shadow_writes,true,commented,,betterfox/fastfox
+dom.text_fragments.create_text_fragment.enabled,true,commented,,betterfox/peskyfox
+dom.text_fragments.enabled,true,commented,,betterfox/peskyfox
+dom.w3c_touch_events.enabled,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+dom.webaudio.enabled,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+dom.webgpu.enabled,false,defaultPref,,librewolf
+dom.webnotifications.enabled,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+dom.webserial.enabled,false,defaultPref,,librewolf
+dom.webserial.gated,true,defaultPref,,librewolf
+editor.truncate_user_pastes,false,user_pref,,betterfox/securefox
+editor.word_select.delete_space_after_doubleclick_selection,true,commented,,betterfox/peskyfox
+extensions.abuseReport.enabled,false,commented,,betterfox/securefox
+extensions.autoDisableScopes,15,commented,,betterfox/securefox
+extensions.autoDisableScopes,15,commented,[SECTION 2600]: MISCELLANEOUS,arkenfox
+extensions.blocklist.enabled,true,commented,,betterfox/securefox
+extensions.blocklist.enabled,true,user_pref,[SECTION 6000]: DON'T TOUCH,arkenfox
+extensions.enabledScopes,5,defaultPref,,librewolf
+extensions.enabledScopes,5,user_pref,,betterfox/securefox
+extensions.enabledScopes,5,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+extensions.formautofill.addresses.enabled,false,commented,,betterfox/securefox
+extensions.formautofill.addresses.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+extensions.formautofill.addresses.enabled,false,defaultPref,,librewolf
+extensions.formautofill.creditCards.enabled,false,commented,,betterfox/securefox
+extensions.formautofill.creditCards.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+extensions.formautofill.creditCards.enabled,false,defaultPref,,librewolf
+extensions.getAddons.cache.enabled,False,,privatefox/privacy.yaml,zen
+extensions.getAddons.cache.enabled,false,user_pref,,betterfox/securefox
+extensions.getAddons.langpacks.url,"""""",defaultPref,,librewolf
+extensions.getAddons.showPane,False,,privatefox/disablemozilla.yaml,zen
+extensions.getAddons.showPane,false,defaultPref,,librewolf
+extensions.getAddons.showPane,false,user_pref,,betterfox/peskyfox
+extensions.getAddons.showPane,false,user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+extensions.gleanPingAddons.daily.interval,2147483647,lockPref,,librewolf
+extensions.gleanPingAddons.updated.delay,2147483647,lockPref,,librewolf
+extensions.gleanPingAddons.updated.idleTimeout,2147483647,lockPref,,librewolf
+extensions.gleanPingAddons.updated.testing,false,lockPref,,librewolf
+extensions.htmlaboutaddons.recommendations.enabled,False,,privatefox/disablemozilla.yaml,zen
+extensions.htmlaboutaddons.recommendations.enabled,false,defaultPref,,librewolf
+extensions.htmlaboutaddons.recommendations.enabled,false,user_pref,,betterfox/peskyfox
+extensions.htmlaboutaddons.recommendations.enabled,false,user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+extensions.pocket.api,""" """,commented,,betterfox/peskyfox
+extensions.pocket.enabled,false,commented,,betterfox/peskyfox
+extensions.pocket.oAuthConsumerKey,""" """,commented,,betterfox/peskyfox
+extensions.pocket.showHome,false,commented,,betterfox/peskyfox
+extensions.pocket.site,""" """,commented,,betterfox/peskyfox
+extensions.postDownloadThirdPartyPrompt,false,commented,,betterfox/securefox
+extensions.postDownloadThirdPartyPrompt,false,defaultPref,,librewolf
+extensions.postDownloadThirdPartyPrompt,false,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+extensions.quarantinedDomains.enabled,true,commented,,betterfox/securefox
+extensions.quarantinedDomains.enabled,true,user_pref,[SECTION 6000]: DON'T TOUCH,arkenfox
+extensions.systemAddon.update.enabled,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+extensions.systemAddon.update.url,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+extensions.ui.mlmodel.hidden,true,defaultPref,,librewolf
+extensions.update.enabled,false,commented,,betterfox/securefox
+extensions.webcompat-reporter.enabled,false,lockPref,,librewolf
+extensions.webcompat-reporter.enabled,false,user_pref,[SECTION 6000]: DON'T TOUCH,arkenfox
+extensions.webcompat-reporter.newIssueEndpoint,"""""",lockPref,,librewolf
+extensions.webcompat.enable_shims,true,commented,,betterfox/securefox
+extensions.webcompat.enable_shims,true,user_pref,[SECTION 6000]: DON'T TOUCH,arkenfox
+extensions.webcompat.smartblockEmbeds.enabled,true,commented,,betterfox/securefox
+extensions.webextensions.restrictedDomains,"""""",commented,,betterfox/securefox
+extensions.webextensions.restrictedDomains,"""""",commented,[SECTION 2600]: MISCELLANEOUS,arkenfox
+extensions.webextensions.restrictedDomains,"""""",defaultPref,,librewolf
+findbar.highlightAll,true,user_pref,,betterfox/peskyfox
+fission.autostart,true,commented,,betterfox/securefox
+fission.webContentIsolationStrategy,0,commented,,betterfox/fastfox
+fission.webContentIsolationStrategy,1,commented,,betterfox/fastfox
+fission.webContentIsolationStrategy,1,commented,,betterfox/securefox
+fission.webContentIsolationStrategy,2,commented,,betterfox/fastfox
+font.system.whitelist,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+full-screen-api.enabled,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+full-screen-api.transition-duration.enter,"""0 0""",user_pref,,betterfox/peskyfox
+full-screen-api.transition-duration.leave,"""0 0""",user_pref,,betterfox/peskyfox
+full-screen-api.warning.delay,-1,commented,,betterfox/peskyfox
+full-screen-api.warning.timeout,0,commented,,betterfox/peskyfox
+gecko.handlerService.defaultHandlersVersion,999,lockPref,,librewolf
+general.appname.override,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+general.appversion.override,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+general.buildID.override,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+general.oscpu.override,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+general.platform.override,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+general.smoothScroll,true,user_pref,,betterfox/smoothfox
+general.smoothScroll,true,user_pref,,betterfox/smoothfox
+general.smoothScroll,true,user_pref,,betterfox/smoothfox
+general.smoothScroll,true,user_pref,,betterfox/smoothfox
+general.smoothScroll.currentVelocityWeighting,"""0.15""",user_pref,,betterfox/smoothfox
+general.smoothScroll.currentVelocityWeighting,"""0.15""",user_pref,,betterfox/smoothfox
+general.smoothScroll.currentVelocityWeighting,"""1""",user_pref,,betterfox/smoothfox
+general.smoothScroll.currentVelocityWeighting,0.15,,fastfox/smoothscroll.yaml,zen
+general.smoothScroll.mouseWheel.durationMinMS,80,,fastfox/smoothscroll.yaml,zen
+general.smoothScroll.mouseWheel.durationMinMS,80,user_pref,,betterfox/smoothfox
+general.smoothScroll.mouseWheel.durationMinMS,80,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.continuousMotionMaxDeltaMS,12,,fastfox/smoothscroll.yaml,zen
+general.smoothScroll.msdPhysics.continuousMotionMaxDeltaMS,12,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.continuousMotionMaxDeltaMS,12,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.enabled,false,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.enabled,false,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.enabled,True,,fastfox/smoothscroll.yaml,zen
+general.smoothScroll.msdPhysics.enabled,true,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.enabled,true,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.enabled,true,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.motionBeginSpringConstant,600,,fastfox/smoothscroll.yaml,zen
+general.smoothScroll.msdPhysics.motionBeginSpringConstant,600,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.motionBeginSpringConstant,600,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.regularSpringConstant,650,,fastfox/smoothscroll.yaml,zen
+general.smoothScroll.msdPhysics.regularSpringConstant,650,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.regularSpringConstant,650,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.slowdownMinDeltaMS,25,,fastfox/smoothscroll.yaml,zen
+general.smoothScroll.msdPhysics.slowdownMinDeltaMS,25,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.slowdownMinDeltaMS,25,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.slowdownMinDeltaRatio,"""2""",user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.slowdownSpringConstant,250,,fastfox/smoothscroll.yaml,zen
+general.smoothScroll.msdPhysics.slowdownSpringConstant,250,user_pref,,betterfox/smoothfox
+general.smoothScroll.msdPhysics.slowdownSpringConstant,250,user_pref,,betterfox/smoothfox
+general.smoothScroll.stopDecelerationWeighting,"""0.6""",user_pref,,betterfox/smoothfox
+general.smoothScroll.stopDecelerationWeighting,"""0.6""",user_pref,,betterfox/smoothfox
+general.smoothScroll.stopDecelerationWeighting,"""1""",user_pref,,betterfox/smoothfox
+general.smoothScroll.stopDecelerationWeighting,0.6,,fastfox/smoothscroll.yaml,zen
+general.useragent.override,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+geo.enabled,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+geo.provider.ms-windows-location,false,commented,,betterfox/securefox
+geo.provider.ms-windows-location,false,defaultPref,,librewolf
+geo.provider.ms-windows-location,false,user_pref,[SECTION 0200]: GEOLOCATION,arkenfox
+geo.provider.network.logging.enabled,true,commented,,betterfox/securefox
+geo.provider.network.url,"""https://beacondb.net/v1/geolocate""",user_pref,,betterfox/securefox
+geo.provider.use_corelocation,false,commented,,betterfox/securefox
+geo.provider.use_corelocation,false,defaultPref,,librewolf
+geo.provider.use_corelocation,false,user_pref,[SECTION 0200]: GEOLOCATION,arkenfox
+geo.provider.use_geoclue,false,commented,,betterfox/securefox
+geo.provider.use_geoclue,false,defaultPref,,librewolf
+geo.provider.use_geoclue,false,user_pref,[SECTION 0200]: GEOLOCATION,arkenfox
+gfx.canvas.accelerated,true,commented,,betterfox/fastfox
+gfx.canvas.accelerated.cache-items,8192,commented,,betterfox/fastfox
+gfx.canvas.accelerated.cache-size,512,user_pref,,betterfox/fastfox
+gfx.canvas.max-size,65535,commented,,betterfox/fastfox
+gfx.content.skia-font-cache-size,20,user_pref,,betterfox/fastfox
+gfx.downloadable_fonts.enabled,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+gfx.downloadable_fonts.fallback_delay,-1,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+gfx.font_rendering.cleartype_params.cleartype_level,100,commented,,betterfox/peskyfox
+gfx.font_rendering.cleartype_params.enhanced_contrast,100,commented,,betterfox/peskyfox
+gfx.font_rendering.cleartype_params.force_gdi_classic_for_families,"""""",commented,,betterfox/peskyfox
+gfx.font_rendering.cleartype_params.gamma,1750,commented,,betterfox/peskyfox
+gfx.font_rendering.cleartype_params.pixel_structure,1,commented,,betterfox/peskyfox
+gfx.font_rendering.cleartype_params.rendering_mode,5,commented,,betterfox/peskyfox
+gfx.font_rendering.directwrite.use_gdi_table_loading,false,commented,,betterfox/peskyfox
+gfx.font_rendering.graphite.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+gfx.font_rendering.opentype_svg.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+gfx.use_text_smoothing_setting,true,commented,,betterfox/peskyfox
+gfx.webrender.all,true,commented,,betterfox/fastfox
+gfx.webrender.compositor,@cond,,firefox/performance.yaml,zen
+gfx.webrender.compositor,true,commented,,betterfox/fastfox
+gfx.webrender.compositor.force-enabled,true,commented,,betterfox/fastfox
+gfx.webrender.layer-compositor,true,commented,,betterfox/fastfox
+gfx.webrender.precache-shaders,true,commented,,betterfox/fastfox
+gfx.webrender.quality.force-subpixel-aa-where-possible,true,commented,,betterfox/peskyfox
+gfx.webrender.software,true,commented,,betterfox/fastfox
+gfx.webrender.software.opengl,true,commented,,betterfox/fastfox
+identity.fxaccounts.autoconfig.uri,"""""",commented,,betterfox/securefox
+identity.fxaccounts.enabled,false,commented,,betterfox/securefox
+identity.fxaccounts.enabled,false,defaultPref,,librewolf
+identity.fxaccounts.toolbar.pxiToolbarEnabled,false,lockPref,,librewolf
+image.cache.size,20971520,commented,,betterfox/fastfox
+image.jxl.enabled,true,commented,,betterfox/peskyfox
+image.mem.decode_bytes_at_a_time,32768,user_pref,,betterfox/fastfox
+image.mem.max_decoded_image_kb,512000,commented,,betterfox/fastfox
+image.mem.shared.unmap.min_expiration_ms,120000,commented,,betterfox/fastfox
+intl.accept_languages,"""en-US, en""",commented,,librewolf
+intl.locale.requested,"""""",defaultPref,,librewolf
+intl.multilingual.downloadEnabled,False,,firefox/multilingual.yaml,zen
+intl.multilingual.downloadEnabled,false,defaultPref,,librewolf
+intl.multilingual.enabled,true,defaultPref,,librewolf
+javascript.options.asmjs,false,commented,,betterfox/securefox
+javascript.options.asmjs,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+javascript.options.baselinejit,false,commented,,betterfox/securefox
+javascript.options.baselinejit,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+javascript.options.baselinejit.threshold,50,commented,,betterfox/fastfox
+javascript.options.blinterp,false,commented,,betterfox/securefox
+javascript.options.concurrent_multiprocess_gcs.cpu_divisor,4,commented,,betterfox/fastfox
+javascript.options.ion,false,commented,,betterfox/securefox
+javascript.options.ion,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+javascript.options.ion.threshold,1500,commented,,betterfox/fastfox
+javascript.options.jit_trustedprincipals,true,commented,,betterfox/securefox
+javascript.options.jit_trustedprincipals,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+javascript.options.mem.high_water_mark,128,commented,,betterfox/fastfox
+javascript.options.wasm,false,commented,,betterfox/securefox
+javascript.options.wasm,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+javascript.options.wasm_baselinejit,true,commented,,betterfox/securefox
+javascript.options.wasm_optimizingjit,false,commented,,betterfox/securefox
+javascript.options.wasm_trustedprincipals,false,commented,,betterfox/securefox
+layout.css.always_underline_links,false,commented,,betterfox/peskyfox
+layout.css.corner-shape.enabled,True,,firefox/browser.yaml,zen
+layout.css.moz-document.content.enabled,true,commented,,betterfox/peskyfox
+layout.css.prefers-color-scheme.content-override,2,user_pref,,betterfox/peskyfox
+layout.css.visited_links_enabled,false,commented,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+layout.forms.reveal-password-button.enabled,true,commented,,betterfox/securefox
+layout.forms.reveal-password-context-menu.enabled,true,commented,,betterfox/securefox
+layout.spellcheckDefault,1,commented,,betterfox/peskyfox
+layout.word_select.eat_space_to_next_word,false,commented,,betterfox/peskyfox
+librewolf.aboutMenu.checkVersion,false,defaultPref,,librewolf
+librewolf.cfg.version,"""8.6""",lockPref,,librewolf
+librewolf.console.logging_disabled,false,defaultPref,,librewolf
+librewolf.debugger.force_detach,false,defaultPref,,librewolf
+librewolf.devHelpers,false,defaultPref,,librewolf
+librewolf.eme.gmp-clearkey.enabled,false,defaultPref,,librewolf
+librewolf.eme.warning.infoURL,"""https://librewolf.net/docs/faq/#how-do-i-allow-playback-of-drm-controlled-content-when-should-i-allow-it""",defaultPref,,librewolf
+librewolf.externalWallpapers.enabled,false,defaultPref,,librewolf
+librewolf.getBrowserInfo.setToFirefoxDefaults,true,defaultPref,,librewolf
+mathml.disabled,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+media.autoplay.blocking_policy,2,commented,,betterfox/peskyfox
+media.autoplay.default,1,commented,,betterfox/peskyfox
+media.autoplay.default,5,defaultPref,,librewolf
+media.block-autoplay-until-in-foreground,true,commented,,betterfox/peskyfox
+media.cache_readahead_limit,3600,user_pref,,betterfox/fastfox
+media.cache_resume_threshold,1800,user_pref,,betterfox/fastfox
+media.cache_size,512000,commented,,betterfox/fastfox
+media.eme.enabled,false,commented,,betterfox/securefox
+media.eme.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+media.eme.enabled,True,,zen/media.yaml,zen
+media.eme.require-app-approval,true,defaultPref,,librewolf
+media.gmp-gmpopenh264.enabled,false,defaultPref,,librewolf
+media.gmp-manager.url,"""data:text/plain,""",defaultPref,,librewolf
+media.gmp-provider.enabled,false,commented,,betterfox/securefox
+media.gmp-provider.enabled,false,commented,[SECTION 2000]: PLUGINS / MEDIA / WEBRTC,arkenfox
+media.gmp-provider.enabled,false,defaultPref,,librewolf
+media.gmp-widevinecdm.enabled,false,commented,,betterfox/securefox
+media.mediasource.enabled,true,commented,,betterfox/fastfox
+media.memory_cache_max_size,65536,defaultPref,,librewolf
+media.memory_cache_max_size,65536,user_pref,,betterfox/securefox
+media.memory_cache_max_size,65536,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+media.memory_caches_combined_limit_kb,1048576,commented,,betterfox/fastfox
+media.memory_caches_combined_limit_pc_sysmem,5,commented,,betterfox/fastfox
+media.navigator.enabled,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+media.peerconnection.enabled,false,commented,,betterfox/securefox
+media.peerconnection.enabled,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+media.peerconnection.ice.default_address_only,false,defaultPref,,librewolf
+media.peerconnection.ice.default_address_only,true,commented,,betterfox/securefox
+media.peerconnection.ice.default_address_only,true,user_pref,[SECTION 2000]: PLUGINS / MEDIA / WEBRTC,arkenfox
+media.peerconnection.ice.no_host,true,commented,,betterfox/securefox
+media.peerconnection.ice.no_host,true,commented,[SECTION 2000]: PLUGINS / MEDIA / WEBRTC,arkenfox
+media.peerconnection.ice.proxy_only_if_behind_proxy,true,commented,,betterfox/securefox
+media.peerconnection.ice.proxy_only_if_behind_proxy,true,defaultPref,,librewolf
+media.peerconnection.ice.proxy_only_if_behind_proxy,true,user_pref,[SECTION 2000]: PLUGINS / MEDIA / WEBRTC,arkenfox
+media.video_stats.enabled,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled,False,,firefox/pip.yaml,zen
+media.videocontrols.picture-in-picture.urlbar-button.enabled,True,,firefox/urlbar.yaml,zen
+media.videocontrols.picture-in-picture.video-toggle.enabled,True,,firefox/pip.yaml,zen
+media.webrtc.hw.h264.enabled,true,defaultPref,,librewolf
+media.webspeech.synth.enabled,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+media.wmf.zero-copy-nv12-textures-force-enabled,true,commented,,betterfox/fastfox
+messaging-system.askForFeedback,true,commented,,betterfox/securefox
+messaging-system.rsexperimentloader.enabled,false,commented,,betterfox/securefox
+middlemouse.contentLoadURL,false,commented,,betterfox/peskyfox
+mousewheel.default.delta_multiplier_y,200,,fastfox/smoothscroll.yaml,zen
+mousewheel.default.delta_multiplier_y,200,user_pref,,betterfox/smoothfox
+mousewheel.default.delta_multiplier_y,275,user_pref,,betterfox/smoothfox
+mousewheel.default.delta_multiplier_y,300,user_pref,,betterfox/smoothfox
+mousewheel.default.delta_multiplier_y,300,user_pref,,betterfox/smoothfox
+mousewheel.min_line_scroll_amount,10,,fastfox/smoothscroll.yaml,zen
+mousewheel.min_line_scroll_amount,10,user_pref,,betterfox/smoothfox
+mousewheel.min_line_scroll_amount,10,user_pref,,betterfox/smoothfox
+mousewheel.with_control.action,3,commented,,betterfox/peskyfox
+mousewheel.with_meta.action,3,commented,,betterfox/peskyfox
+network.auth.subresource-http-auth-allow,1,defaultPref,,librewolf
+network.auth.subresource-http-auth-allow,1,user_pref,,betterfox/securefox
+network.auth.subresource-http-auth-allow,1,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+network.buffer.cache.count,48,user_pref,,betterfox/fastfox
+network.buffer.cache.size,65535,user_pref,,betterfox/fastfox
+network.captive-portal-service.enabled,false,commented,,betterfox/securefox
+network.captive-portal-service.enabled,false,pref,,librewolf
+network.captive-portal-service.enabled,false,user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+network.connectivity-service.enabled,false,commented,,betterfox/securefox
+network.connectivity-service.enabled,false,pref,,librewolf
+network.connectivity-service.enabled,false,user_pref,[SECTION 0300]: QUIETER FOX,arkenfox
+network.cookie.cookieBehavior,5,commented,,betterfox/securefox
+network.cookie.cookieBehavior,5,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+network.cookie.cookieBehavior.optInPartitioning,false,commented,,betterfox/securefox
+network.cookie.cookieBehavior.optInPartitioning,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+network.cookie.cookieBehavior.optInPartitioning,true,defaultPref,,librewolf
+network.cookie.cookieBehavior.optInPartitioning.pbmode,true,defaultPref,,librewolf
+network.cookie.sameSite.laxByDefault,true,commented,,betterfox/securefox
+network.cookie.sameSite.noneRequiresSecure,true,commented,,betterfox/securefox
+network.cookie.sameSite.schemeful,true,commented,,betterfox/securefox
+network.dns.disableIPv6,true,commented,,betterfox/securefox
+network.dns.disableIPv6,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+network.dns.disablePrefetch,true,defaultPref,,librewolf
+network.dns.disablePrefetch,true,user_pref,,betterfox/securefox
+network.dns.disablePrefetch,true,user_pref,[SECTION 0600]: BLOCK IMPLICIT OUTBOUND [not explicitly asked for - e.g. clicked,arkenfox
+network.dns.disablePrefetchFromHTTPS,true,defaultPref,,librewolf
+network.dns.disablePrefetchFromHTTPS,true,user_pref,,betterfox/securefox
+network.dns.disablePrefetchFromHTTPS,true,user_pref,[SECTION 0600]: BLOCK IMPLICIT OUTBOUND [not explicitly asked for - e.g. clicked,arkenfox
+network.dns.echconfig.enabled,true,commented,,betterfox/securefox
+network.dns.echconfig.fallback_to_origin_when_all_failed,false,commented,,betterfox/securefox
+network.dns.http3_echconfig.enabled,true,commented,,betterfox/securefox
+network.dns.max_any_priority_threads,24,commented,,betterfox/fastfox
+network.dns.max_high_priority_threads,40,commented,,betterfox/fastfox
+network.dns.preferIPv6,true,defaultPref,,librewolf
+network.dnsCacheEntries,1600,commented,,betterfox/fastfox
+network.dnsCacheExpiration,3600,user_pref,,betterfox/fastfox
+network.dnsCacheExpirationGracePeriod,120,commented,,betterfox/fastfox
+network.early-hints.enabled,true,commented,,betterfox/securefox
+network.early-hints.preconnect.enabled,true,commented,,betterfox/securefox
+network.early-hints.preconnect.max_connections,0,pref,,librewolf
+network.early-hints.preconnect.max_connections,10,commented,,betterfox/securefox
+network.fetchpriority.enabled,true,commented,,betterfox/securefox
+network.file.disable_unc_paths,true,commented,,betterfox/securefox
+network.file.disable_unc_paths,true,defaultPref,,librewolf
+network.file.disable_unc_paths,true,user_pref,[SECTION 0700]: DNS / DoH / PROXY / SOCKS,arkenfox
+network.gio.supported-protocols,"""""",commented,,betterfox/securefox
+network.gio.supported-protocols,"""""",defaultPref,,librewolf
+network.gio.supported-protocols,"""""",user_pref,[SECTION 0700]: DNS / DoH / PROXY / SOCKS,arkenfox
+network.http.altsvc.enabled,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+network.http.http3.enable_0rtt,false,pref,,librewolf
+network.http.http3.enable_kyber,true,commented,,betterfox/securefox
+network.http.max-connections,1800,user_pref,,betterfox/fastfox
+network.http.max-persistent-connections-per-proxy,32,commented,,betterfox/fastfox
+network.http.max-persistent-connections-per-server,10,user_pref,,betterfox/fastfox
+network.http.max-urgent-start-excessive-connections-per-host,5,user_pref,,betterfox/fastfox
+network.http.microsoft-entra-sso.enabled,false,commented,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+network.http.pacing.requests.burst,20,commented,,betterfox/fastfox
+network.http.pacing.requests.enabled,false,commented,,betterfox/fastfox
+network.http.pacing.requests.min-parallelism,12,commented,,betterfox/fastfox
+network.http.prompt-temp-redirect,true,defaultPref,,librewolf
+network.http.referer.defaultPolicy,2,commented,,betterfox/securefox
+network.http.referer.defaultPolicy,2,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+network.http.referer.defaultPolicy.pbmode,2,commented,,betterfox/securefox
+network.http.referer.defaultPolicy.pbmode,2,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+network.http.referer.defaultPolicy.trackers,1,commented,,betterfox/securefox
+network.http.referer.defaultPolicy.trackers.pbmode,1,commented,,betterfox/securefox
+network.http.referer.disallowCrossSiteRelaxingDefault,true,commented,,betterfox/securefox
+network.http.referer.disallowCrossSiteRelaxingDefault,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+network.http.referer.disallowCrossSiteRelaxingDefault.pbmode,true,commented,,betterfox/securefox
+network.http.referer.disallowCrossSiteRelaxingDefault.pbmode.top_navigation,true,commented,,betterfox/securefox
+network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation,true,commented,,betterfox/securefox
+network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+network.http.referer.spoofSource,false,user_pref,[SECTION 6000]: DON'T TOUCH,arkenfox
+network.http.referer.trimmingPolicy,0,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+network.http.referer.XOriginPolicy,0,commented,,betterfox/securefox
+network.http.referer.XOriginPolicy,2,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+network.http.referer.XOriginTrimmingPolicy,2,defaultPref,,librewolf
+network.http.referer.XOriginTrimmingPolicy,2,user_pref,,betterfox/securefox
+network.http.referer.XOriginTrimmingPolicy,2,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+network.http.request.max-start-delay,5,user_pref,,betterfox/fastfox
+network.http.sendRefererHeader,2,commented,,betterfox/securefox
+network.http.sendRefererHeader,2,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+network.http.speculative-parallel-limit,0,pref,,librewolf
+network.http.speculative-parallel-limit,0,user_pref,,betterfox/securefox
+network.http.speculative-parallel-limit,0,user_pref,[SECTION 0600]: BLOCK IMPLICIT OUTBOUND [not explicitly asked for - e.g. clicked,arkenfox
+network.http.windows-sso.enabled,false,commented,,betterfox/securefox
+network.http.windows-sso.enabled,false,commented,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+network.IDN_show_punycode,true,defaultPref,,librewolf
+network.IDN_show_punycode,true,user_pref,,betterfox/securefox
+network.IDN_show_punycode,true,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+network.lna.allow_top_level_navigation,false,commented,,librewolf
+network.lna.local-network-to-localhost.skip-checks,false,defaultPref,,librewolf
+network.lna.websocket.enabled,true,defaultPref,,librewolf
+network.modulepreload,true,commented,,betterfox/securefox
+network.notify.checkForProxies,false,commented,,betterfox/securefox
+network.preconnect,true,commented,,betterfox/securefox
+network.predictor.enable-prefetch,false,user_pref,[SECTION 9999]: DEPRECATED / RENAMED,arkenfox
+network.predictor.enabled,false,user_pref,[SECTION 9999]: DEPRECATED / RENAMED,arkenfox
+network.prefetch-next,false,pref,,librewolf
+network.prefetch-next,false,user_pref,,betterfox/securefox
+network.prefetch-next,false,user_pref,[SECTION 0600]: BLOCK IMPLICIT OUTBOUND [not explicitly asked for - e.g. clicked,arkenfox
+network.proxy.allow_bypass,false,commented,[SECTION 0700]: DNS / DoH / PROXY / SOCKS,arkenfox
+network.proxy.failover_direct,false,commented,[SECTION 0700]: DNS / DoH / PROXY / SOCKS,arkenfox
+network.proxy.socks_remote_dns,true,commented,,betterfox/securefox
+network.proxy.socks_remote_dns,true,defaultPref,,librewolf
+network.proxy.socks_remote_dns,true,user_pref,[SECTION 0700]: DNS / DoH / PROXY / SOCKS,arkenfox
+network.ssl_tokens_cache_capacity,8192,commented,,betterfox/fastfox
+network.trr.allow-rfc1918,false,commented,,betterfox/securefox
+network.trr.bootstrapAddr,"""10.0.0.1""",commented,,betterfox/securefox
+network.trr.bootstrapAddr,"""10.0.0.1""",commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+network.trr.builtin-excluded-domains,"""localhost,local""",commented,,betterfox/securefox
+network.trr.clear-cache-on-pref-change,true,commented,,betterfox/securefox
+network.trr.confirmation_telemetry_enabled,false,commented,,betterfox/securefox
+network.trr.confirmationNS,"""skip""",commented,,betterfox/securefox
+network.trr.custom_uri,"""https://example.dns""",commented,[SECTION 0700]: DNS / DoH / PROXY / SOCKS,arkenfox
+network.trr.custom_uri,"""https://xxxx/dns-query""",commented,,betterfox/securefox
+network.trr.disable-ECS,true,commented,,betterfox/securefox
+network.trr.display_fallback_warning,false,commented,,betterfox/securefox
+network.trr.excluded-domains,"""""",commented,,betterfox/securefox
+network.trr.max-fails,5,commented,,betterfox/securefox
+network.trr.mode,0,commented,,betterfox/securefox
+network.trr.mode,2,commented,,betterfox/securefox
+network.trr.mode,3,commented,[SECTION 0700]: DNS / DoH / PROXY / SOCKS,arkenfox
+network.trr.mode,5,defaultPref,,librewolf
+network.trr.ohttp.config_uri,"""https://dooh.cloudflare-dns.com/.well-known/doohconfig""",commented,,betterfox/securefox
+network.trr.ohttp.relay_uri,"""""",commented,,betterfox/securefox
+network.trr.ohttp.uri,"""https://dooh.cloudflare-dns.com/dns-query""",commented,,betterfox/securefox
+network.trr.resolvers,"'[{ ""name"": ""Cloudflare"", ""url"": ""https://mozilla.cloudflare-dns.com/dns-query"" },{ ""name"": ""SecureDNS"", ""url"": ""https://doh.securedns.eu/dns-query"" },{ ""name"": ""AppliedPrivacy"", ""url"": ""https://doh.appliedprivacy.net/query"" },{ ""name"": ""Digitale Gesellschaft (CH)"", ""url"": ""https://dns.digitale-gesellschaft.ch/dns-query"" }, { ""name"": ""Quad9"", ""url"": ""https://dns.quad9.net/dns-query"" }]'",commented,,betterfox/securefox
+network.trr.skip-AAAA-when-not-supported,true,commented,,betterfox/securefox
+network.trr.uri,"""https://dns10.quad9.net/dns-query""",defaultPref,,librewolf
+network.trr.uri,"""https://example.dns""",commented,[SECTION 0700]: DNS / DoH / PROXY / SOCKS,arkenfox
+network.trr.uri,"""https://xxxx/dns-query""",commented,,betterfox/securefox
+network.trr.use_ohttp,true,commented,,betterfox/securefox
+network.trr.useGET,false,defaultPref,,librewolf
+network.trr.wait-for-portal,false,commented,,betterfox/securefox
+network.trr_ui.show_fallback_warning_option,false,commented,,betterfox/securefox
+network.websocket.max-connections,200,commented,,betterfox/fastfox
+nglayout.initialpaint.delay,5,commented,,betterfox/fastfox
+nglayout.initialpaint.delay_in_oopif,5,commented,,betterfox/fastfox
+nimbus.rollouts.enabled,false,lockPref,,librewolf
+nimbus.rollouts.enabled,false,user_pref,,betterfox/securefox
+pdfjs.defaultZoomValue,page-width,commented,,betterfox/peskyfox
+pdfjs.disabled,false,commented,,betterfox/peskyfox
+pdfjs.disabled,false,commented,,betterfox/securefox
+pdfjs.disabled,false,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+pdfjs.enableHighlightEditor,True,,firefox/pdf.yaml,zen
+pdfjs.enableHighlightFloatingButton,True,,firefox/pdf.yaml,zen
+pdfjs.enableNova,False,,firefox/browser.yaml,zen
+pdfjs.enableScripting,False,,firefox/pdf.yaml,zen
+pdfjs.enableScripting,false,defaultPref,,librewolf
+pdfjs.enableScripting,false,user_pref,,betterfox/securefox
+pdfjs.enableScripting,false,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+pdfjs.enableWebGPU,false,defaultPref,,librewolf
+pdfjs.sidebarViewOnLoad,2,commented,,betterfox/peskyfox
+permissions.default.camera,0,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+permissions.default.desktop-notification,0,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+permissions.default.desktop-notification,2,user_pref,,betterfox/securefox
+permissions.default.geo,0,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+permissions.default.geo,2,user_pref,,betterfox/securefox
+permissions.default.media-key-system-access,0,defaultPref,,librewolf
+permissions.default.microphone,0,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+permissions.default.shortcuts,2,commented,,betterfox/peskyfox
+permissions.default.shortcuts,2,commented,[SECTION 2600]: MISCELLANEOUS,arkenfox
+permissions.default.xr,0,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+permissions.manager.defaultsUrl,"""""",pref,,librewolf
+permissions.manager.defaultsUrl,"""""",user_pref,,betterfox/securefox
+permissions.manager.defaultsUrl,"""""",user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+permissions.memory_only,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+places.history.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.annotate_channels.strict_list.enabled,true,commented,,betterfox/securefox
+privacy.annotate_channels.strict_list.pbmode.enabled,true,commented,,betterfox/securefox
+privacy.antitracking.enableWebcompat,false,commented,,betterfox/securefox
+privacy.antitracking.enableWebcompat,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.antitracking.isolateContentScriptResources,true,defaultPref,,librewolf
+privacy.antitracking.isolateContentScriptResources,true,user_pref,,betterfox/securefox
+privacy.antitracking.isolateContentScriptResources,true,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+privacy.baselineFingerprintingProtection,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.baselineFingerprintingProtection.granularOverrides,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.baselineFingerprintingProtection.overrides,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.bounceTrackingProtection.mode,1,commented,,betterfox/securefox
+privacy.bounceTrackingProtection.mode,1,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.clearHistory.browsingHistoryAndDownloads,false,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearHistory.cache,true,commented,,betterfox/securefox
+privacy.clearHistory.cache,true,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearHistory.cookiesAndStorage,false,commented,,betterfox/securefox
+privacy.clearHistory.cookiesAndStorage,false,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearHistory.formdata,true,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearHistory.historyFormDataAndDownloads,false,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearHistory.historyFormDataAndDownloads,true,commented,,betterfox/securefox
+privacy.clearHistory.siteSettings,false,commented,,betterfox/securefox
+privacy.clearHistory.siteSettings,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearOnShutdown.cache,true,commented,,betterfox/securefox
+privacy.clearOnShutdown.cookies,true,commented,,betterfox/securefox
+privacy.clearOnShutdown.downloads,true,commented,,betterfox/securefox
+privacy.clearOnShutdown.formdata,true,commented,,betterfox/securefox
+privacy.clearOnShutdown.history,true,commented,,betterfox/securefox
+privacy.clearOnShutdown.offlineApps,true,commented,,betterfox/securefox
+privacy.clearOnShutdown.openWindows,true,commented,,betterfox/securefox
+privacy.clearOnShutdown.openWindows,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearOnShutdown.sessions,true,commented,,betterfox/securefox
+privacy.clearOnShutdown.siteSettings,false,commented,,betterfox/securefox
+privacy.clearOnShutdown_v2.browsingHistoryAndDownloads,false,defaultPref,,librewolf
+privacy.clearOnShutdown_v2.browsingHistoryAndDownloads,false,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearOnShutdown_v2.cache,true,commented,,betterfox/securefox
+privacy.clearOnShutdown_v2.cache,true,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearOnShutdown_v2.cookiesAndStorage,true,commented,,betterfox/securefox
+privacy.clearOnShutdown_v2.cookiesAndStorage,true,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearOnShutdown_v2.downloads,false,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearOnShutdown_v2.formdata,true,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearOnShutdown_v2.historyFormDataAndDownloads,false,defaultPref,,librewolf
+privacy.clearOnShutdown_v2.historyFormDataAndDownloads,false,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearOnShutdown_v2.historyFormDataAndDownloads,true,commented,,betterfox/securefox
+privacy.clearOnShutdown_v2.siteSettings,false,commented,,betterfox/securefox
+privacy.clearOnShutdown_v2.siteSettings,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearSiteData.browsingHistoryAndDownloads,false,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearSiteData.cache,true,commented,,betterfox/securefox
+privacy.clearSiteData.cache,true,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearSiteData.cookiesAndStorage,false,commented,,betterfox/securefox
+privacy.clearSiteData.cookiesAndStorage,false,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearSiteData.formdata,true,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearSiteData.historyFormDataAndDownloads,false,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.clearSiteData.historyFormDataAndDownloads,true,commented,,betterfox/securefox
+privacy.clearSiteData.siteSettings,false,commented,,betterfox/securefox
+privacy.clearSiteData.siteSettings,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.cpd.cache,true,commented,,betterfox/securefox
+privacy.cpd.cookies,false,commented,,betterfox/securefox
+privacy.cpd.downloads,true,commented,,betterfox/securefox
+privacy.cpd.formdata,true,commented,,betterfox/securefox
+privacy.cpd.history,true,commented,,betterfox/securefox
+privacy.cpd.offlineApps,false,commented,,betterfox/securefox
+privacy.cpd.openWindows,false,commented,,betterfox/securefox
+privacy.cpd.passwords,false,commented,,betterfox/securefox
+privacy.cpd.sessions,true,commented,,betterfox/securefox
+privacy.cpd.siteSettings,false,commented,,betterfox/securefox
+privacy.donottrackheader.enabled,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.fingerprintingProtection,true,commented,,betterfox/securefox
+privacy.fingerprintingProtection,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.fingerprintingProtection.granularOverrides,"""""",commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.fingerprintingProtection.overrides,"""""",commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.fingerprintingProtection.pbmode,true,commented,,betterfox/securefox
+privacy.fingerprintingProtection.pbmode,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.fingerprintingProtection.remoteOverrides.enabled,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.firstparty.isolate,false,user_pref,[SECTION 6000]: DON'T TOUCH,arkenfox
+privacy.globalprivacycontrol.enabled,True,,privatefox/privacy.yaml,zen
+privacy.globalprivacycontrol.enabled,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.globalprivacycontrol.enabled,true,defaultPref,,librewolf
+privacy.globalprivacycontrol.enabled,true,user_pref,,betterfox/securefox
+privacy.globalprivacycontrol.functionality.enabled,true,commented,,betterfox/securefox
+privacy.globalprivacycontrol.functionality.enabled,true,defaultPref,,librewolf
+privacy.globalprivacycontrol.pbmode.enabled,true,commented,,betterfox/securefox
+privacy.globalprivacycontrol.pbmode.enabled,true,defaultPref,,librewolf
+privacy.history.custom,true,pref,,librewolf
+privacy.history.custom,true,user_pref,,betterfox/securefox
+privacy.partition.always_partition_third_party_non_cookie_storage,true,commented,,betterfox/securefox
+privacy.partition.always_partition_third_party_non_cookie_storage.exempt_sessionstorage,false,commented,,betterfox/securefox
+privacy.partition.bloburl_per_partition_key,true,commented,,betterfox/securefox
+privacy.partition.network_state,true,commented,,betterfox/securefox
+privacy.partition.network_state.ocsp_cache,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.partition.serviceWorkers,true,commented,,betterfox/securefox
+privacy.popups.showBrowserMessage,true,commented,,betterfox/peskyfox
+privacy.purge_trackers.enabled,true,commented,,betterfox/securefox
+privacy.query_stripping.allow_list,"""urldefense.com""",defaultPref,,librewolf
+privacy.query_stripping.enabled,true,commented,,betterfox/securefox
+privacy.query_stripping.enabled,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.query_stripping.enabled.pbmode,true,commented,,betterfox/securefox
+privacy.query_stripping.strip_list,"""""",commented,,betterfox/securefox
+privacy.query_stripping.strip_on_share.enabled,true,commented,,betterfox/securefox
+privacy.resistFingerprinting,true,commented,,betterfox/securefox
+privacy.resistFingerprinting,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.resistFingerprinting,true,defaultPref,,librewolf
+privacy.resistFingerprinting.block_mozAddonManager,true,commented,,betterfox/securefox
+privacy.resistFingerprinting.block_mozAddonManager,true,defaultPref,,librewolf
+privacy.resistFingerprinting.block_mozAddonManager,true,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.resistFingerprinting.exemptedDomains,"""*.example.invalid""",commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.resistFingerprinting.letterboxing,false,defaultPref,,librewolf
+privacy.resistFingerprinting.letterboxing,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.resistFingerprinting.letterboxing.dimensions,"""""",commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.resistFingerprinting.pbmode,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.resistFingerprinting.randomization.daily_reset.enabled,true,commented,,betterfox/securefox
+privacy.resistFingerprinting.randomization.daily_reset.private.enabled,true,commented,,betterfox/securefox
+privacy.resistFingerprinting.skipEarlyBlankFirstPaint,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.restrict3rdpartystorage.heuristic.navigation,false,commented,,betterfox/securefox
+privacy.restrict3rdpartystorage.heuristic.opened_window_after_interaction,false,commented,,betterfox/securefox
+privacy.restrict3rdpartystorage.heuristic.recently_visited,false,commented,,betterfox/securefox
+privacy.restrict3rdpartystorage.heuristic.redirect,false,commented,,betterfox/securefox
+privacy.restrict3rdpartystorage.heuristic.window_open,false,commented,,betterfox/securefox
+privacy.sanitize.clearOnShutdown.hasMigratedToNewPrefs3,true,defaultPref,,librewolf
+privacy.sanitize.sanitizeOnShutdown,true,commented,,betterfox/securefox
+privacy.sanitize.sanitizeOnShutdown,true,defaultPref,,librewolf
+privacy.sanitize.sanitizeOnShutdown,true,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.sanitize.timeSpan,0,commented,,betterfox/securefox
+privacy.sanitize.timeSpan,0,defaultPref,,librewolf
+privacy.sanitize.timeSpan,0,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.socialtracking.block_cookies.enabled,true,commented,,betterfox/securefox
+privacy.spoof_english,1,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.spoof_english,2,commented,,librewolf
+privacy.trackingprotection.allow_list.baseline.enabled,true,commented,,betterfox/securefox
+privacy.trackingprotection.allow_list.baseline.enabled,true,defaultPref,,librewolf
+privacy.trackingprotection.allow_list.baseline.enabled,true,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.trackingprotection.allow_list.convenience.enabled,false,defaultPref,,librewolf
+privacy.trackingprotection.allow_list.convenience.enabled,true,commented,,betterfox/securefox
+privacy.trackingprotection.allow_list.convenience.enabled,true,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.trackingprotection.allow_list.hasMigratedCategoryPrefs,true,lockPref,,librewolf
+privacy.trackingprotection.cryptomining.enabled,true,commented,,betterfox/securefox
+privacy.trackingprotection.cryptomining.enabled,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.trackingprotection.emailtracking.data_collection.enabled,false,commented,,betterfox/securefox
+privacy.trackingprotection.emailtracking.enabled,true,commented,,betterfox/securefox
+privacy.trackingprotection.enabled,true,commented,,betterfox/securefox
+privacy.trackingprotection.enabled,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.trackingprotection.fingerprinting.enabled,true,commented,,betterfox/securefox
+privacy.trackingprotection.fingerprinting.enabled,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.trackingprotection.lower_network_priority,true,commented,,betterfox/securefox
+privacy.trackingprotection.pbmode.enabled,true,commented,,betterfox/securefox
+privacy.trackingprotection.socialtracking.enabled,true,commented,,betterfox/securefox
+privacy.trackingprotection.socialtracking.enabled,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+privacy.userContext.enabled,True,,privatefox/privacy.yaml,zen
+privacy.userContext.enabled,true,commented,,betterfox/securefox
+privacy.userContext.enabled,true,defaultPref,,librewolf
+privacy.userContext.enabled,true,user_pref,[SECTION 1700]: CONTAINERS,arkenfox
+privacy.userContext.newTabContainerOnLeftClick.enabled,true,commented,,betterfox/securefox
+privacy.userContext.newTabContainerOnLeftClick.enabled,true,commented,[SECTION 1700]: CONTAINERS,arkenfox
+privacy.userContext.ui.enabled,True,,privatefox/privacy.yaml,zen
+privacy.userContext.ui.enabled,true,commented,,betterfox/securefox
+privacy.userContext.ui.enabled,true,defaultPref,,librewolf
+privacy.userContext.ui.enabled,true,user_pref,[SECTION 1700]: CONTAINERS,arkenfox
+privacy.webrtc.globalMuteToggles,true,commented,,betterfox/securefox
+privacy.window.maxInnerHeight,900,commented,,betterfox/securefox
+privacy.window.maxInnerHeight,900,defaultPref,,librewolf
+privacy.window.maxInnerHeight,900,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+privacy.window.maxInnerWidth,1600,commented,,betterfox/securefox
+privacy.window.maxInnerWidth,1600,defaultPref,,librewolf
+privacy.window.maxInnerWidth,1600,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+reader.parse-on-load.enabled,false,commented,,betterfox/peskyfox
+security.app_menu.recordEventTelemetry,false,commented,,betterfox/securefox
+security.cert_pinning.enforcement_level,2,commented,,betterfox/securefox
+security.cert_pinning.enforcement_level,2,defaultPref,,librewolf
+security.cert_pinning.enforcement_level,2,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+security.certerrors.mitm.auto_enable_enterprise_roots,false,commented,,betterfox/securefox
+security.certerrors.mitm.auto_enable_enterprise_roots,false,defaultPref,,librewolf
+security.certerrors.mitm.priming.enabled,false,commented,,betterfox/securefox
+security.certerrors.recordEventTelemetry,false,commented,,betterfox/securefox
+security.csp.reporting.enabled,false,defaultPref,,librewolf
+security.csp.reporting.enabled,false,user_pref,,betterfox/securefox
+security.csp.reporting.enabled,false,user_pref,[SECTION 2600]: MISCELLANEOUS,arkenfox
+security.dialog_enable_delay,1000,user_pref,[SECTION 6000]: DON'T TOUCH,arkenfox
+security.enterprise_roots.enabled,false,commented,,betterfox/securefox
+security.enterprise_roots.enabled,false,defaultPref,,librewolf
+security.insecure_connection_text.enabled,true,commented,,betterfox/securefox
+security.insecure_connection_text.pbmode.enabled,true,commented,,betterfox/securefox
+security.insecure_field_warning.ignore_local_ip_address,false,defaultPref,,librewolf
+security.mixed_content.block_display_content,true,commented,,betterfox/securefox
+security.mixed_content.block_display_content,true,commented,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+security.nocertdb,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+security.OCSP.enabled,"""""",commented,[SECTION 6000]: DON'T TOUCH,arkenfox
+security.OCSP.enabled,0,defaultPref,,librewolf
+security.OCSP.enabled,0,user_pref,,betterfox/securefox
+security.OCSP.require,"""""",commented,[SECTION 6000]: DON'T TOUCH,arkenfox
+security.OCSP.require,false,defaultPref,,librewolf
+security.OCSP.require,true,commented,,betterfox/securefox
+security.pki.crlite_mode,2,commented,,betterfox/securefox
+security.pki.crlite_mode,2,defaultPref,,librewolf
+security.pki.crlite_mode,2,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+security.protectionspopup.recordEventTelemetry,false,commented,,betterfox/securefox
+security.qwacs.enabled,false,defaultPref,,librewolf
+security.remote_settings.crlite_filters.enabled,true,commented,,betterfox/securefox
+security.remote_settings.crlite_filters.enabled,true,defaultPref,,librewolf
+security.remote_settings.crlite_filters.enabled,true,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+security.sandbox.gpu.level,1,commented,,betterfox/securefox
+security.ssl.disable_session_identifiers,true,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+security.ssl.require_safe_negotiation,true,commented,,betterfox/securefox
+security.ssl.require_safe_negotiation,true,defaultPref,,librewolf
+security.ssl.require_safe_negotiation,true,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+security.ssl.treat_unsafe_negotiation_as_broken,true,defaultPref,,librewolf
+security.ssl.treat_unsafe_negotiation_as_broken,true,user_pref,,betterfox/securefox
+security.ssl.treat_unsafe_negotiation_as_broken,true,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+security.ssl3.ecdhe_ecdsa_aes_128_sha,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+security.ssl3.ecdhe_ecdsa_aes_256_sha,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+security.ssl3.ecdhe_ecdsa_aes_256_sha,false,defaultPref,,librewolf
+security.ssl3.ecdhe_rsa_aes_128_sha,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+security.ssl3.ecdhe_rsa_aes_256_sha,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+security.ssl3.rsa_aes_128_gcm_sha256,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+security.ssl3.rsa_aes_128_sha,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+security.ssl3.rsa_aes_256_gcm_sha384,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+security.ssl3.rsa_aes_256_sha,false,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+security.tls.enable_0rtt_data,false,pref,,librewolf
+security.tls.enable_0rtt_data,false,user_pref,,betterfox/securefox
+security.tls.enable_0rtt_data,false,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+security.tls.enable_kyber,true,commented,,betterfox/securefox
+security.tls.enable_mlkem1024,true,defaultPref,,librewolf
+security.tls.version.enable-deprecated,false,pref,,librewolf
+security.tls.version.enable-deprecated,false,user_pref,[SECTION 6000]: DON'T TOUCH,arkenfox
+security.tls.version.max,4,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+security.tls.version.min,3,commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+security.webauth.webauthn,false,commented,,betterfox/securefox
+security.webauthn.always_allow_direct_attestation,false,commented,,betterfox/securefox
+security.webauthn.always_allow_direct_attestation,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+services.sync.engine.spaces,@cond,,zen/sync.yaml,zen
+services.sync.prefs.sync.browser.urlbar.shortcuts.workspaces,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.ctrlTab.show-pending-tabs,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.glance.enable-contextmenu-search,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.glance.open-essential-external-links,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.share.display-name,True,,zen/share.yaml,zen
+services.sync.prefs.sync.zen.spaces-sync.normal-tabs,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.tabs.close-on-back-with-no-history,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.tabs.ctrl-tab.ignore-essential-tabs,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.tabs.ctrl-tab.ignore-pending-tabs,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.tabs.show-newtab-vertical,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.urlbar.behavior,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.urlbar.suggestions.quick-actions,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.view.drag-window-from-content,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.view.enable-loading-indicator,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.view.show-clear-tabs-button,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.view.show-newtab-button-top,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.view.show-scroll-to-selected-tab,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.workspaces.separate-essentials,True,,zen/sync.yaml,zen
+services.sync.prefs.sync.zen.workspaces.wrap-around-navigation,True,,zen/sync.yaml,zen
+sidebar.main.tools,"""history""",defaultPref,,librewolf
+sidebar.revamp,False,,firefox/browser.yaml,zen
+sidebar.verticalTabs,False,,firefox/browser.yaml,zen
+sidebar.verticalTabs.dragToPinPromo.dismissed,True,,privatefox/disablemozilla.yaml,zen
+signon.autofillForms,false,commented,,betterfox/securefox
+signon.autofillForms,false,defaultPref,,librewolf
+signon.autofillForms,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+signon.autofillForms.autocompleteOff,true,commented,,betterfox/securefox
+signon.autofillForms.http,false,commented,,betterfox/securefox
+signon.autologin.proxy,false,commented,,betterfox/securefox
+signon.firefoxRelay.feature,"""""",commented,,betterfox/securefox
+signon.formlessCapture.enabled,false,user_pref,,betterfox/securefox
+signon.formlessCapture.enabled,false,user_pref,[SECTION 0800]: LOCATION BAR / SEARCH BAR / SUGGESTIONS / HISTORY / FORMS,arkenfox
+signon.formlessCapture.enabled,true,defaultPref,,librewolf
+signon.generation.enabled,false,commented,,betterfox/securefox
+signon.management.page.breach-alerts.enabled,false,commented,,betterfox/securefox
+signon.management.page.breachAlertUrl,"""""",commented,,betterfox/securefox
+signon.privateBrowsingCapture.enabled,false,user_pref,,betterfox/securefox
+signon.recipes.remoteRecipes.enabled,false,commented,,betterfox/securefox
+signon.rememberSignons,false,commented,,betterfox/securefox
+signon.rememberSignons,false,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+signon.rememberSignons,false,defaultPref,,librewolf
+signon.schemeUpgrades,true,commented,,betterfox/securefox
+signon.showAutoCompleteFooter,true,commented,,betterfox/securefox
+signon.storeWhenAutocompleteOff,false,commented,,betterfox/securefox
+startup.homepage_override_nimbus_disable_wnp,true,lockPref,,librewolf
+startup.homepage_override_url,"""""",commented,,betterfox/peskyfox
+startup.homepage_welcome_url,"""""",commented,,betterfox/peskyfox
+startup.homepage_welcome_url,"""about:blank""",defaultPref,,librewolf
+startup.homepage_welcome_url.additional,"""""",commented,,betterfox/peskyfox
+startup.homepage_welcome_url.additional,"""""",defaultPref,,librewolf
+svg.disabled,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+termsofuse.bypassNotification,True,,privatefox/disablemozilla.yaml,zen
+termsofuse.bypassNotification,true,lockPref,,librewolf
+toolkit.coverage.enabled,false,lockPref,,librewolf
+toolkit.coverage.endpoint.base,,,privatefox/privacy.yaml,zen
+toolkit.coverage.endpoint.base,"""""",lockPref,,librewolf
+toolkit.coverage.endpoint.base,"""""",user_pref,,betterfox/securefox
+toolkit.coverage.endpoint.base,"""""",user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+toolkit.coverage.opt-out,True,,privatefox/privacy.yaml,zen
+toolkit.coverage.opt-out,true,lockPref,,librewolf
+toolkit.coverage.opt-out,true,user_pref,,betterfox/securefox
+toolkit.coverage.opt-out,true,user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+toolkit.legacyUserProfileCustomizations.stylesheets,true,user_pref,,betterfox/peskyfox
+toolkit.telemetry.archive.enabled,False,,privatefox/privacy.yaml,zen
+toolkit.telemetry.archive.enabled,false,lockPref,,librewolf
+toolkit.telemetry.archive.enabled,false,user_pref,,betterfox/securefox
+toolkit.telemetry.archive.enabled,false,user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+toolkit.telemetry.bhrPing.enabled,False,,privatefox/privacy.yaml,zen
+toolkit.telemetry.bhrPing.enabled,false,lockPref,,librewolf
+toolkit.telemetry.bhrPing.enabled,false,user_pref,,betterfox/securefox
+toolkit.telemetry.bhrPing.enabled,false,user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+toolkit.telemetry.cachedClientID,"""""",lockPref,,librewolf
+toolkit.telemetry.coverage.opt-out,True,,privatefox/privacy.yaml,zen
+toolkit.telemetry.coverage.opt-out,true,user_pref,,betterfox/securefox
+toolkit.telemetry.coverage.opt-out,true,user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+toolkit.telemetry.dap_enabled,false,commented,,betterfox/securefox
+toolkit.telemetry.dap_helper,"""""",commented,,betterfox/securefox
+toolkit.telemetry.dap_leader,"""""",commented,,betterfox/securefox
+toolkit.telemetry.enabled,False,,privatefox/privacy.yaml,zen
+toolkit.telemetry.enabled,false,lockPref,,librewolf
+toolkit.telemetry.enabled,false,user_pref,,betterfox/securefox
+toolkit.telemetry.enabled,false,user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+toolkit.telemetry.firstShutdownPing.enabled,False,,privatefox/privacy.yaml,zen
+toolkit.telemetry.firstShutdownPing.enabled,false,lockPref,,librewolf
+toolkit.telemetry.firstShutdownPing.enabled,false,user_pref,,betterfox/securefox
+toolkit.telemetry.firstShutdownPing.enabled,false,user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+toolkit.telemetry.newProfilePing.enabled,False,,privatefox/privacy.yaml,zen
+toolkit.telemetry.newProfilePing.enabled,false,lockPref,,librewolf
+toolkit.telemetry.newProfilePing.enabled,false,user_pref,,betterfox/securefox
+toolkit.telemetry.newProfilePing.enabled,false,user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+toolkit.telemetry.pioneer-new-studies-available,False,,privatefox/privacy.yaml,zen
+toolkit.telemetry.previousBuildID,"""""",lockPref,,librewolf
+toolkit.telemetry.server,"""data:,""",lockPref,,librewolf
+toolkit.telemetry.server,"""data:,""",user_pref,,betterfox/securefox
+toolkit.telemetry.server,"""data:,""",user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+toolkit.telemetry.server,"data:,",,privatefox/privacy.yaml,zen
+toolkit.telemetry.server_owner,"""""",lockPref,,librewolf
+toolkit.telemetry.shutdownPingSender.enabled,False,,privatefox/privacy.yaml,zen
+toolkit.telemetry.shutdownPingSender.enabled,false,lockPref,,librewolf
+toolkit.telemetry.shutdownPingSender.enabled,false,user_pref,,betterfox/securefox
+toolkit.telemetry.shutdownPingSender.enabled,false,user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+toolkit.telemetry.unified,False,,privatefox/privacy.yaml,zen
+toolkit.telemetry.unified,false,lockPref,,librewolf
+toolkit.telemetry.unified,false,user_pref,,betterfox/securefox
+toolkit.telemetry.unified,false,user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+toolkit.telemetry.updatePing.enabled,False,,privatefox/privacy.yaml,zen
+toolkit.telemetry.updatePing.enabled,false,lockPref,,librewolf
+toolkit.telemetry.updatePing.enabled,false,user_pref,,betterfox/securefox
+toolkit.telemetry.updatePing.enabled,false,user_pref,[SECTION 7000]: DON'T BOTHER,arkenfox
+toolkit.winRegisterApplicationRestart,false,commented,,betterfox/securefox
+toolkit.winRegisterApplicationRestart,false,user_pref,[SECTION 1000]: DISK AVOIDANCE,arkenfox
+toolkit.zoomManager.zoomValues,""".3,.5,.67,.8,.9,.95,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,2,2.4,3""",commented,,betterfox/peskyfox
+ui.key.menuAccessKey,0,commented,,betterfox/peskyfox
+ui.key.menuAccessKey,18,commented,,betterfox/peskyfox
+ui.key.menuAccessKeyFocuses,false,commented,,betterfox/peskyfox
+ui.SpellCheckerUnderlineStyle,1,commented,,betterfox/peskyfox
+ui.use_standins_for_native_colors,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+view_source.wrap_long_lines,true,commented,,betterfox/peskyfox
+webchannel.allowObject.urlWhitelist,"""""",commented,,betterfox/securefox
+webgl.disabled,false,pref,,librewolf
+webgl.disabled,true,commented,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+webgl.enable-debug-renderer-info,"""""",commented,[SECTION 7000]: DON'T BOTHER,arkenfox
+widget.gtk.hide-pointer-while-typing.enabled,false,commented,,betterfox/peskyfox
+widget.gtk.non-native-titlebar-buttons.enabled,true,commented,,betterfox/peskyfox
+widget.gtk.rounded-bottom-corners.enabled,True,,zen/gtk.yaml,zen
+widget.macos.native-popovers,True,,zen/macos.yaml,zen
+widget.non-native-theme.scrollbar.style,0,commented,,betterfox/peskyfox
+widget.non-native-theme.scrollbar.style,2,,firefox/browser.yaml,zen
+widget.non-native-theme.use-theme-accent,false,user_pref,[SECTION 2700]: ETP (ENHANCED TRACKING PROTECTION),arkenfox
+widget.non-native-theme.use-theme-accent,True,,firefox/browser.yaml,zen
+widget.windows.mica,True,,zen/windows.yaml,zen
+widget.windows.mica.toplevel-backdrop,2,,zen/windows.yaml,zen
+xpinstall.signatures.required,false,commented,,betterfox/securefox
+xpinstall.signatures.required,True,,firefox/extensions.yaml,zen
+zen.boosts.custom-fonts,False,,zen/boosts.yaml,zen
+zen.boosts.disable-on-anonymous-content,True,,zen/boosts.yaml,zen
+zen.boosts.dissolve-on-zap,True,,zen/boosts.yaml,zen
+zen.boosts.enabled,True,,zen/boosts.yaml,zen
+zen.boosts.invert-channel-floor,15,,zen/boosts.yaml,zen
+zen.containers.create-default-identities,False,,zen/workspaces.yaml,zen
+zen.ctrlTab.show-pending-tabs,False,,zen/zen.yaml,zen
+zen.downloads.download-animation,True,,zen/downloads.yaml,zen
+zen.downloads.download-animation-duration,1000,,zen/downloads.yaml,zen
+zen.downloads.icon-popup-position,0,,zen/downloads.yaml,zen
+zen.folders.max-subfolders,5,,zen/folders.yaml,zen
+zen.folders.owned-tabs-in-folder,False,,zen/folders.yaml,zen
+zen.folders.search.enabled,True,,zen/folders.yaml,zen
+zen.folders.search.hover-delay,500,,zen/folders.yaml,zen
+zen.glance.activation-method,shift,,zen/glance.yaml,zen
+zen.glance.animation-duration,350,,zen/glance.yaml,zen
+zen.glance.deactivate-docshell-during-animation,False,,zen/glance.yaml,zen
+zen.glance.enable-contextmenu-search,True,,zen/glance.yaml,zen
+zen.glance.open-essential-external-links,True,,zen/glance.yaml,zen
+zen.haptic-feedback.enabled,True,,zen/static.yaml,zen
+zen.haptic-feedback.enabled,True,,zen/zen.yaml,zen
+zen.injections.match-urls,http://localhost/*,,zen/mods.yaml,zen
+zen.injections.match-urls,https://zen-browser.app/*,,zen/mods.yaml,zen
+zen.keyboard.global-shortcuts.enabled,True,,zen/static.yaml,zen
+zen.keyboard.shortcuts.override-page-shortcuts,True,,zen/static.yaml,zen
+zen.library.enabled,True,,zen/library.yaml,zen
+zen.library.hidden-tabs,,,zen/library.yaml,zen
+zen.library.history.closed-tabs,False,,zen/library.yaml,zen
+zen.library.last-tab,history,,zen/library.yaml,zen
+zen.library.media.enabled,False,,zen/library.yaml,zen
+zen.library.media.folders,"downloads,documents,pictures",,zen/library.yaml,zen
+zen.little-window.link-activation-method,accel+alt,,zen/little-window.yaml,zen
+zen.live-folders.github.skip-new-pr-ui-check,False,,zen/live-folders.yaml,zen
+zen.mediacontrols.enabled,True,,zen/zen.yaml,zen
+zen.migration.bookmarks-as-pinned-folders,True,,zen/migration.yaml,zen
+zen.migration.bookmarks-as-pinned-folders.max-tabs,250,,zen/migration.yaml,zen
+zen.mods.updated-value-observer,False,,zen/mods.yaml,zen
+zen.pinned-tab-manager.close-shortcut-behavior,reset-unload-switch,,zen/workspaces.yaml,zen
+zen.pinned-tab-manager.debug,False,,zen/workspaces.yaml,zen
+zen.pinned-tab-manager.restore-pinned-tabs-to-pinned-url,False,,zen/workspaces.yaml,zen
+zen.pinned-tab-manager.wheel-close-if-pending,True,,zen/workspaces.yaml,zen
+zen.session-store.backup-file,True,,zen/session-store.yaml,zen
+zen.session-store.log,True,,zen/session-store.yaml,zen
+zen.session-store.restore-unsynced-windows,True,,zen/session-store.yaml,zen
+zen.share.base-url,https://share.zen-browser.app,,zen/share.yaml,zen
+zen.share.display-name,,,zen/share.yaml,zen
+zen.share.dont-ask-before-sharing,False,,zen/share.yaml,zen
+zen.share.secret-key,,,zen/share.yaml,zen
+zen.spaces-sync.debug,False,,zen/sync.yaml,zen
+zen.spaces-sync.normal-tabs,False,,zen/sync.yaml,zen
+zen.splitView.drag-over-split-delayMC,500,,zen/split-view.yaml,zen
+zen.splitView.drag-over-split-threshold,40,,zen/split-view.yaml,zen
+zen.splitView.enable-drag-over-split,True,,zen/split-view.yaml,zen
+zen.splitView.enable-tab-click-split,True,,zen/split-view.yaml,zen
+zen.splitView.enable-tab-drop,True,,zen/split-view.yaml,zen
+zen.splitView.link-activation-method,alt,,zen/split-view.yaml,zen
+zen.splitView.min-resize-width,7,,zen/split-view.yaml,zen
+zen.splitView.rearrange-hover-size,24,,zen/split-view.yaml,zen
+zen.startup.smooth-scroll-in-tabs,True,,zen/zen.yaml,zen
+zen.tabs.close-on-back-with-no-history,True,,zen/zen.yaml,zen
+zen.tabs.close-window-with-empty,True,,zen/zen.yaml,zen
+zen.tabs.ctrl-tab.ignore-essential-tabs,False,,zen/zen.yaml,zen
+zen.tabs.ctrl-tab.ignore-pending-tabs,False,,zen/zen.yaml,zen
+zen.tabs.dnd-switch-space-delay,500,,zen/zen.yaml,zen
+zen.tabs.essentials.max,12,,zen/zen.yaml,zen
+zen.tabs.folder-dragover-threshold-percent,20,,zen/zen.yaml,zen
+zen.tabs.open-pinned-in-new-tab,True,,zen/zen.yaml,zen
+zen.tabs.rename-tabs,True,,zen/zen.yaml,zen
+zen.tabs.select-recently-used-on-close,True,,zen/zen.yaml,zen
+zen.tabs.show-newtab-vertical,True,,zen/zen.yaml,zen
+zen.tabs.vertical,True,,zen/zen.yaml,zen
+zen.tabs.vertical.right-side,False,,zen/zen.yaml,zen
+zen.theme.accent-color,AccentColor,,zen/theme.yaml,zen
+zen.theme.acrylic-sidebar,@IS_TWILIGHT@,,zen/theme.yaml,zen
+zen.theme.acrylic-urlbar,True,,zen/theme.yaml,zen
+zen.theme.border-radius,-1,,zen/theme.yaml,zen
+zen.theme.content-element-separation,8,,zen/theme.yaml,zen
+zen.theme.dark-mode-bias,0.3,,zen/theme.yaml,zen
+zen.theme.disable-lightweight,True,,zen/theme.yaml,zen
+zen.theme.essentials-favicon-bg,True,,zen/theme.yaml,zen
+zen.theme.essentials-unread-dot,@IS_TWILIGHT@,,zen/theme.yaml,zen
+zen.theme.gradient.show-custom-colors,False,,zen/theme.yaml,zen
+zen.theme.hide-tab-throbber,True,,zen/theme.yaml,zen
+zen.theme.hide-unified-extensions-button,True,,zen/theme.yaml,zen
+zen.theme.styled-status-panel,@IS_TWILIGHT@,,zen/theme.yaml,zen
+zen.theme.styled-status-panel,True,,zen/theme.yaml,zen
+zen.theme.use-system-colors,False,,zen/theme.yaml,zen
+zen.updates.show-update-notification,True,,zen/updates.yaml,zen
+zen.urlbar.behavior,floating-on-type,,zen/zen-urlbar.yaml,zen
+zen.urlbar.enable-overrides,False,,zen/zen-urlbar.yaml,zen
+zen.urlbar.hide-one-offs,True,,zen/zen-urlbar.yaml,zen
+zen.urlbar.open-on-startup,True,,zen/zen-urlbar.yaml,zen
+zen.urlbar.replace-newtab,True,,zen/zen-urlbar.yaml,zen
+zen.urlbar.show-contextual-id,False,,zen/zen-urlbar.yaml,zen
+zen.urlbar.show-domain-only-in-sidebar,True,,zen/zen-urlbar.yaml,zen
+zen.urlbar.show-pinned,@cond,,zen/zen-urlbar.yaml,zen
+zen.urlbar.show-pip-button,False,,zen/zen-urlbar.yaml,zen
+zen.urlbar.show-protections-icon,False,,zen/zen-urlbar.yaml,zen
+zen.urlbar.show-sponsored,False,,zen/zen-urlbar.yaml,zen
+zen.urlbar.single-toolbar-show-copy-url,True,,zen/zen-urlbar.yaml,zen
+zen.urlbar.single-toolbar-show-zoom-button,False,,zen/zen-urlbar.yaml,zen
+zen.urlbar.suggestions.quick-actions,True,,zen/zen-urlbar.yaml,zen
+zen.urlbar.wait-to-clear,45000,,zen/zen-urlbar.yaml,zen
+zen.view.borderless-fullscreen,True,,zen/view.yaml,zen
+zen.view.compact.animate-sidebar,True,,zen/compact-mode.yaml,zen
+zen.view.compact.debug,False,,zen/compact-mode.yaml,zen
+zen.view.compact.enable-at-startup,False,,zen/compact-mode.yaml,zen
+zen.view.compact.hide-tabbar,True,,zen/compact-mode.yaml,zen
+zen.view.compact.hide-toolbar,False,,zen/compact-mode.yaml,zen
+zen.view.compact.outside-window-edge-offset.horizontal,200,,zen/compact-mode.yaml,zen
+zen.view.compact.outside-window-edge-offset.vertical,100,,zen/compact-mode.yaml,zen
+zen.view.compact.show-background-tab-toast,True,,zen/compact-mode.yaml,zen
+zen.view.compact.show-sidebar-and-toolbar-on-hover,True,,zen/compact-mode.yaml,zen
+zen.view.compact.sidebar-keep-hover.duration,150,,zen/compact-mode.yaml,zen
+zen.view.compact.toolbar-flash-popup,False,,zen/compact-mode.yaml,zen
+zen.view.compact.toolbar-flash-popup.duration,800,,zen/compact-mode.yaml,zen
+zen.view.compact.toolbar-hide-after-hover.duration,1000,,zen/compact-mode.yaml,zen
+zen.view.context-menu.refresh,@IS_TWILIGHT@,,zen/view.yaml,zen
+zen.view.drag-window-from-content,True,,zen/view.yaml,zen
+zen.view.drag-window-from-content.height-percentage,5,,zen/view.yaml,zen
+zen.view.draggable-sidebar,True,,zen/view.yaml,zen
+zen.view.enable-loading-indicator,True,,zen/view.yaml,zen
+zen.view.experimental-force-window-controls-left,False,,zen/view.yaml,zen
+zen.view.experimental-no-window-controls,False,,zen/view.yaml,zen
+zen.view.grey-out-inactive-windows,True,,zen/view.yaml,zen
+zen.view.hide-window-controls,True,,zen/view.yaml,zen
+zen.view.mac.show-three-dot-menu,False,,zen/view.yaml,zen
+zen.view.overflow-webext-toolbar,True,,zen/view.yaml,zen
+zen.view.overflow-webext-toolbar-threshold,55,,zen/view.yaml,zen
+zen.view.shift-down-site-on-hover,False,,zen/view.yaml,zen
+zen.view.show-clear-tabs-button,True,,zen/view.yaml,zen
+zen.view.show-newtab-button-top,True,,zen/view.yaml,zen
+zen.view.show-scroll-to-selected-tab,True,,zen/view.yaml,zen
+zen.view.sidebar-expanded,True,,zen/view.yaml,zen
+zen.view.sidebar-expanded.max-width,500,,zen/view.yaml,zen
+zen.view.use-single-toolbar,True,,zen/view.yaml,zen
+zen.view.window.scheme,2,,zen/view.yaml,zen
+zen.watermark.enabled,@cond,,zen/watermark.yaml,zen
+zen.welcome-screen.seen,@cond,,zen/welcome.yaml,zen
+zen.widget.linux.transparency,False,,zen/gtk.yaml,zen
+zen.widget.mac.mono-window-controls,True,,zen/view.yaml,zen
+zen.widget.macos.override-system-swipe-gestures,True,,zen/macos.yaml,zen
+zen.widget.macos.window-material,1,,zen/macos.yaml,zen
+zen.widget.macos.window-vibrancy,True,,zen/macos.yaml,zen
+zen.window-sync.enabled,True,,zen/window-sync.yaml,zen
+zen.window-sync.log,False,,zen/window-sync.yaml,zen
+zen.window-sync.open-link-in-new-unsynced-window,True,,zen/window-sync.yaml,zen
+zen.window-sync.prefer-unsynced-windows,False,,zen/window-sync.yaml,zen
+zen.window-sync.sync-only-pinned-tabs,False,,zen/window-sync.yaml,zen
+zen.workspaces.continue-where-left-off,False,,zen/workspaces.yaml,zen
+zen.workspaces.debug,@cond,,zen/workspaces.yaml,zen
+zen.workspaces.dnd-switch-padding,20,,zen/workspaces.yaml,zen
+zen.workspaces.force-container-workspace,False,,zen/workspaces.yaml,zen
+zen.workspaces.hide-default-container-indicator,True,,zen/workspaces.yaml,zen
+zen.workspaces.natural-scroll,False,,zen/workspaces.yaml,zen
+zen.workspaces.open-new-tab-if-last-unpinned-tab-is-closed,False,,zen/workspaces.yaml,zen
+zen.workspaces.scroll-modifier-key,ctrl,,zen/workspaces.yaml,zen
+zen.workspaces.separate-essentials,True,,zen/workspaces.yaml,zen
+zen.workspaces.swipe-actions,True,,zen/workspaces.yaml,zen
+zen.workspaces.swipe-actions.delta-multiplier,100,,zen/workspaces.yaml,zen
+zen.workspaces.swipe-actions.edge-actions,True,,zen/workspaces.yaml,zen
+zen.workspaces.switch-animation-duration,250,,zen/workspaces.yaml,zen
+zen.workspaces.wrap-around-navigation,True,,zen/workspaces.yaml,zen
