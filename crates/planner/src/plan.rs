@@ -1017,7 +1017,7 @@ fn plan_chromium(
 }
 
 /// Policies Chromium browsers honour on Windows only when the computer is managed (joined to a
-/// domain or enrolled in MDM). Verified on Edge 158 and Brave 1.100 (task 0017): the policy page
+/// domain or enrolled in MDM). Verified on Edge 158 and Brave 1.100: the policy page
 /// shows "This policy is blocked, its value will be ignored".
 const MANAGED_ONLY: &[&str] = &[
     "HomepageLocation",

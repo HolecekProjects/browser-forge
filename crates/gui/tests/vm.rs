@@ -361,7 +361,7 @@ fn only_a_yaml_profile_is_saved() {
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
-// ------------------------------------------------------------------ task 0021
+// ------------------------------------------------------------------ window actions
 
 #[test]
 fn the_switches_start_as_what_is_applied() {

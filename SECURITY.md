@@ -26,8 +26,13 @@ every Windows user of the PC, and the browser then says it is "managed by your o
   `--disable-web-security`.
 - It never weakens a browser's security: policies and preferences on the safety list are refused,
   whatever the catalog says.
-- It never sends data anywhere. It has no telemetry and no network access. The extensions you
-  choose are downloaded by the browser itself from its store.
+- It never sends your data anywhere and has no telemetry. The app itself (`browser-forge.exe`,
+  `browser-forge-gui.exe`) uses no network. The one exception is the launcher
+  (`browser-forge-launcher.exe`, started by the Start menu shortcut): since 1.1.0 it contacts
+  `api.github.com` on every start to check for a newer release (no token, no personal data), and
+  downloads an update only from this repository's GitHub releases, verified by SHA-256. To run with
+  no network access at all, start `browser-forge-gui.exe` directly. The extensions you choose are
+  downloaded by the browser itself from its store.
 - It never deletes a file or key it did not create, and a value someone changed after the write
   is left alone on revert.
 

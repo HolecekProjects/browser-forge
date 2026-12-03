@@ -1,5 +1,5 @@
 //! Telling whether a browser runs compares executable paths: the same file under different names
-//! must match (task 0021: Brave in %LOCALAPPDATA% showed as closed while it ran).
+//! must match (Brave in %LOCALAPPDATA% showed as closed while it ran).
 
 use detect::{normalize_exe_path, same_exe};
 use std::path::Path;

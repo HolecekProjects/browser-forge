@@ -383,7 +383,7 @@ fn real_preferences_files_survive_a_round_trip() {
     }
 }
 
-// ------------------------------------------------------------------ chrome://flags (task 0021)
+// ------------------------------------------------------------------ chrome://flags
 
 fn user_data() -> PathBuf {
     PathBuf::from("C:/Users/tester/AppData/Local/Microsoft/Edge/User Data")

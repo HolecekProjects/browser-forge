@@ -1348,7 +1348,7 @@ fn a_revert_that_leaves_our_policy_on_disk_keeps_the_record_applied() {
     assert!(st.records[0].reverted_at.is_none());
 }
 
-// ---------------------------------------------------------------- userChrome.css (task 0021)
+// ---------------------------------------------------------------- userChrome.css
 
 fn css_plan(snippets: Json) -> BrowserPlan {
     let mut plan = plan_of(vec![], vec![pref("userChrome.css", snippets, Action::Add)]);
