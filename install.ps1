@@ -7,8 +7,11 @@
     1. get the release zip and its SHA256SUMS (from GitHub Releases, or from -ZipPath / -SumsPath),
     2. refuse to go on unless the zip's SHA-256 is the one listed in SHA256SUMS,
     3. unpack it into a temporary folder and check that the executable runs,
-    4. copy browserutil.exe and the window, browserutil-gui.exe, to -InstallDir (existing ones are
-       kept as .old), and add a "browserutil" shortcut to the Start menu (not with -NoStartMenu).
+    4. copy browserutil.exe, the window browserutil-gui.exe and the launcher browserutil-launcher.exe
+       to -InstallDir (existing ones are kept as .old), and add a "browserutil" shortcut to the Start
+       menu and the desktop (not with -NoStartMenu / -NoDesktopShortcut).
+  The shortcuts start the launcher: it updates browserutil from GitHub Releases when a newer
+  release exists (checking its SHA-256 the same way), then opens the window as administrator.
   The user PATH is changed only with -AddToPath. Nothing else on the machine is touched; the
   settings browserutil writes later are recorded in %LOCALAPPDATA%\browserutil and can be reverted.
 
@@ -29,11 +32,14 @@
 .PARAMETER AddToPath
   Add -InstallDir to the user PATH.
 .PARAMETER NoStartMenu
-  Do not add the Start menu shortcut of the window.
+  Do not add the Start menu shortcut.
+.PARAMETER NoDesktopShortcut
+  Do not add the desktop shortcut.
 .PARAMETER EnvKeyForTest
   For tests only: the registry key below HKCU that holds the user PATH (default: Environment).
 .PARAMETER Uninstall
-  Remove browserutil.exe (and browserutil.exe.old) from -InstallDir and its entry from the user PATH.
+  Remove the programs (and their .old copies) from -InstallDir, the shortcuts that point there,
+  and the folder's entry in the user PATH.
   The state and backups in %LOCALAPPDATA%\browserutil stay: revert your changes first.
 
 .EXAMPLE
@@ -50,6 +56,7 @@ param(
     [string]$SumsPath,
     [switch]$AddToPath,
     [switch]$NoStartMenu,
+    [switch]$NoDesktopShortcut,
     [switch]$Uninstall,
     [string]$EnvKeyForTest = 'Environment'
 )
@@ -81,13 +88,39 @@ function Set-UserPathEntries([string[]]$entries) {
 }
 
 $StartMenuLink = Join-Path ([Environment]::GetFolderPath('Programs')) 'browserutil.lnk'
+$DesktopLink = Join-Path ([Environment]::GetFolderPath('Desktop')) 'browserutil.lnk'
+$Programs = 'browserutil.exe', 'browserutil-gui.exe', 'browserutil-launcher.exe'
+
+# A shortcut that starts $target, with that program's own icon (the app icon).
+function Set-Shortcut([string]$path, [string]$target) {
+    $shell = New-Object -ComObject WScript.Shell
+    $link = $shell.CreateShortcut($path)
+    $link.TargetPath = $target
+    $link.Arguments = ''
+    $link.WorkingDirectory = Split-Path -Parent $target
+    $link.IconLocation = "$target,0"
+    $link.Description = 'browserutil: browser settings'
+    $link.Save()
+}
 
 if ($Uninstall) {
-    foreach ($name in 'browserutil.exe', 'browserutil.exe.old', 'browserutil-gui.exe', 'browserutil-gui.exe.old') {
-        $f = Join-Path $InstallDir $name
-        if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force; Write-Host "Removed $f" }
+    foreach ($p in $Programs) {
+        foreach ($name in $p, "$p.old") {
+            $f = Join-Path $InstallDir $name
+            if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force; Write-Host "Removed $f" }
+        }
     }
-    if (Test-Path -LiteralPath $StartMenuLink) { Remove-Item -LiteralPath $StartMenuLink -Force; Write-Host "Removed $StartMenuLink" }
+    foreach ($name in 'README.md', 'LICENSE', 'README.md.old', 'LICENSE.old') {
+        $f = Join-Path $InstallDir $name
+        if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force }
+    }
+    foreach ($l in $StartMenuLink, $DesktopLink) {
+        # Only a shortcut that points into this installation.
+        if (Test-Path -LiteralPath $l) {
+            $t = (New-Object -ComObject WScript.Shell).CreateShortcut($l).TargetPath
+            if ($t -and (Test-SamePath (Split-Path -Parent $t) $InstallDir)) { Remove-Item -LiteralPath $l -Force; Write-Host "Removed $l" }
+        }
+    }
     if ((Test-Path -LiteralPath $InstallDir) -and -not (Get-ChildItem -LiteralPath $InstallDir -Force)) {
         Remove-Item -LiteralPath $InstallDir -Force
     }
@@ -169,14 +202,32 @@ try {
         }
         Copy-Item -LiteralPath $gui -Destination $guiTarget -Force
         Write-Host "Installed the window to $guiTarget"
+    }
+
+    # The launcher, when the release has it (1.1.0 and later). The shortcuts start it; with an
+    # older release they start the window directly.
+    $launcher = Join-Path $unpacked 'browserutil-launcher.exe'
+    $start = $null
+    if (Test-Path -LiteralPath $launcher -PathType Leaf) {
+        $launcherTarget = Join-Path $InstallDir 'browserutil-launcher.exe'
+        if (Test-Path -LiteralPath $launcherTarget) {
+            Copy-Item -LiteralPath $launcherTarget -Destination ($launcherTarget + '.old') -Force
+        }
+        Copy-Item -LiteralPath $launcher -Destination $launcherTarget -Force
+        Write-Host "Installed the launcher to $launcherTarget"
+        $start = $launcherTarget
+    }
+    elseif (Test-Path -LiteralPath $gui -PathType Leaf) {
+        $start = Join-Path $InstallDir 'browserutil-gui.exe'
+    }
+    if ($start) {
         if (-not $NoStartMenu) {
-            $shell = New-Object -ComObject WScript.Shell
-            $link = $shell.CreateShortcut($StartMenuLink)
-            $link.TargetPath = $guiTarget
-            $link.WorkingDirectory = $InstallDir
-            $link.Description = 'browserutil: browser settings'
-            $link.Save()
-            Write-Host "Added the Start menu shortcut $StartMenuLink"
+            Set-Shortcut $StartMenuLink $start
+            Write-Host "Added the Start menu shortcut $StartMenuLink -> $start"
+        }
+        if (-not $NoDesktopShortcut) {
+            Set-Shortcut $DesktopLink $start
+            Write-Host "Added the desktop shortcut $DesktopLink -> $start"
         }
     }
 

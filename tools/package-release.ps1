@@ -3,10 +3,12 @@
   Packs a release build of browserutil: a zip with the executable and a SHA256SUMS file.
 
 .DESCRIPTION
-  Used by the release workflow and usable locally. Needs `target\release\browserutil.exe` and
-  `target\release\browserutil-gui.exe`
-  (`cargo build --release --locked -p browserutil-cli -p browserutil-gui`). Writes into -OutDir:
-    browserutil-<Version>-windows-x64.zip      browserutil.exe, browserutil-gui.exe, README.md, LICENSE
+  Used by the release workflow and usable locally. Needs `target\release\browserutil.exe`,
+  `target\release\browserutil-gui.exe` and `target\release\browserutil-launcher.exe`
+  (`cargo build --release --locked -p browserutil-cli -p browserutil-gui -p browserutil-launcher`).
+  Writes into -OutDir:
+    browserutil-<Version>-windows-x64.zip      browserutil.exe, browserutil-gui.exe,
+                                               browserutil-launcher.exe, README.md, LICENSE
     SHA256SUMS                                 "<sha256 hex>  <file name>", one line per file
 
 .EXAMPLE
@@ -16,6 +18,7 @@ param(
     [Parameter(Mandatory = $true)][string]$Version,
     [string]$Exe = 'target\release\browserutil.exe',
     [string]$GuiExe = 'target\release\browserutil-gui.exe',
+    [string]$LauncherExe = 'target\release\browserutil-launcher.exe',
     [string]$OutDir = 'dist'
 )
 $ErrorActionPreference = 'Stop'
@@ -23,9 +26,9 @@ $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?$') {
     throw "Version '$Version' is not a version number like 0.1.0"
 }
-foreach ($f in $Exe, $GuiExe) {
+foreach ($f in $Exe, $GuiExe, $LauncherExe) {
     if (-not (Test-Path -LiteralPath $f -PathType Leaf)) {
-        throw "$f not found: build it first (cargo build --release --locked -p browserutil-cli -p browserutil-gui)"
+        throw "$f not found: build it first (cargo build --release --locked -p browserutil-cli -p browserutil-gui -p browserutil-launcher)"
     }
 }
 $reported = (& $Exe --version) -join ' '
@@ -39,6 +42,7 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 try {
     Copy-Item -LiteralPath $Exe -Destination (Join-Path $stage 'browserutil.exe')
     Copy-Item -LiteralPath $GuiExe -Destination (Join-Path $stage 'browserutil-gui.exe')
+    Copy-Item -LiteralPath $LauncherExe -Destination (Join-Path $stage 'browserutil-launcher.exe')
     Copy-Item -LiteralPath 'README.md' -Destination (Join-Path $stage 'README.md')
     Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $stage 'LICENSE')
     $zipName = "browserutil-$Version-windows-x64.zip"

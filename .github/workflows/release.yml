@@ -49,7 +49,7 @@ jobs:
           Write-Host "Version $version"
 
       - name: Build
-        run: cargo build --release --locked -p browserutil-cli -p browserutil-gui
+        run: cargo build --release --locked -p browserutil-cli -p browserutil-gui -p browserutil-launcher
 
       - name: Pack
         shell: pwsh
@@ -61,9 +61,12 @@ jobs:
           $v = '${{ steps.v.outputs.version }}'
           $zip = "dist\browserutil-$v-windows-x64.zip"
           $dir = Join-Path $env:RUNNER_TEMP 'bu-install'
-          .\install.ps1 -ZipPath $zip -SumsPath dist\SHA256SUMS -InstallDir $dir -NoStartMenu
+          .\install.ps1 -ZipPath $zip -SumsPath dist\SHA256SUMS -InstallDir $dir -NoStartMenu -NoDesktopShortcut
           if (-not (Test-Path "$dir\browserutil.exe")) { throw 'not installed' }
           if (-not (Test-Path "$dir\browserutil-gui.exe")) { throw 'the GUI was not installed' }
+          if (-not (Test-Path "$dir\browserutil-launcher.exe")) { throw 'the launcher was not installed' }
+          $l = (& "$dir\browserutil-launcher.exe" --version | Out-String).Trim()
+          if ($l -ne "browserutil-launcher $v") { throw "the launcher says '$l'" }
           & "$dir\browserutil.exe" --version
           # A checksum that does not match must stop the installation and leave nothing behind.
           $bad = Join-Path $env:RUNNER_TEMP 'SHA256SUMS.bad'

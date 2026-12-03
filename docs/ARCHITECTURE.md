@@ -393,7 +393,7 @@ Alternative if Rust is too much at first: PowerShell + WPF exactly like WinUtil 
   ```
 - Elevation: machine-wide changes need admin/root (UAC prompt / `sudo`). A "current user only" mode writes `HKCU` policies on Windows and avoids admin where the browser supports it.
 
-## Known limitations in v1.0.0
+## Known limitations in v1.1.0
 
 - **Firefox new tab wallpaper.** Only switching the wallpaper feature off is offered (`newtabWallpapers.enabled`). Choosing a particular wallpaper is not: the built-in wallpapers come from a remote service, and no verified source lists their identifiers.
 - **Firefox compact density.** `look.compact-ui` sets `browser.compactmode.show` and `browser.uidensity = 1`. Neither has been confirmed on a real install or against a verified upstream source, so treat it as experimental. Chromium and Edge have no compact density setting.

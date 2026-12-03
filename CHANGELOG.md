@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 - 2026-12-03
+
+### Added
+- **Launcher with automatic updates:** `browserutil-launcher.exe` (no window, the app's icon). It asks GitHub for the latest release (3 s), and when it is newer than the installed one downloads the zip and `SHA256SUMS` of that release (HTTPS, this repository only), checks the SHA-256, unpacks it into a new folder next to the installation and only then switches the files; the previous ones stay as `*.old`. Offline, at the API limit or on any error it changes nothing. Then it starts `browserutil-gui.exe` as administrator and ends; it never starts anything else. Log: `%LOCALAPPDATA%\browserutil\launcher.log`.
+- Tests for the update step: version comparison, the checksum, a failed download (the old version stays), a damaged zip or unsafe paths in it (nothing is switched), undoing a half-done switch.
+
+### Changed
+- **`install.ps1`** installs the launcher too; the **browserutil** shortcuts in the Start menu and (new) on the desktop start it, with its icon. `-NoDesktopShortcut` leaves the desktop one out; `-Uninstall` removes the launcher and the shortcuts that point into the installation.
+- The release zip contains `browserutil-launcher.exe`.
+
 ## 1.0.0 - 2026-12-03
 
 The first stable release: the window, the command line, the catalog of features and the verified support for eleven browsers are complete.
