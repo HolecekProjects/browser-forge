@@ -323,6 +323,11 @@ impl App {
         self.tab = Tab::Check;
     }
 
+    /// Fills the search box, which opens every category with a match (for the screenshots).
+    pub fn set_search(&mut self, query: &str) {
+        self.search = query.to_owned();
+    }
+
     /// Opens a tab by name: `features`, `revert`, `history` or `check` (for the screenshots).
     pub fn open_tab(&mut self, name: &str) {
         self.tab = match name {
