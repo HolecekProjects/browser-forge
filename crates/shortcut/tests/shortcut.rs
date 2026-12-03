@@ -164,7 +164,7 @@ fn a_shortcut_is_read_and_written_back_identically() {
 fn changing_the_icon_touches_only_the_icon() {
     let original = build(&sample());
     let mut lnk = Lnk::parse(&original).unwrap();
-    let icon = r"C:\Users\x\AppData\Local\browserutil\icons\abc.ico";
+    let icon = r"C:\Users\x\AppData\Local\browser-forge\icons\abc.ico";
     lnk.set_icon(icon, 0).unwrap();
     let edited = lnk.to_bytes();
     assert_ne!(edited, original);
@@ -392,13 +392,13 @@ fn real_shortcuts_survive_a_parse_and_write_unchanged() {
     );
 }
 
-/// With `BROWSERUTIL_LNK_OUT=<dir>` set, copies the real Floorp and Zen shortcuts of this machine
+/// With `BROWSER_FORGE_LNK_OUT=<dir>` set, copies the real Floorp and Zen shortcuts of this machine
 /// into that directory, edits the copies with this crate and leaves them there, so that Windows
 /// itself can be asked what it reads from them. The originals are only read.
 #[cfg(windows)]
 #[test]
 fn edited_copies_of_real_shortcuts_can_be_inspected_by_windows() {
-    let Ok(out) = std::env::var("BROWSERUTIL_LNK_OUT") else {
+    let Ok(out) = std::env::var("BROWSER_FORGE_LNK_OUT") else {
         return;
     };
     let programs = format!(
@@ -422,7 +422,8 @@ fn edited_copies_of_real_shortcuts_can_be_inspected_by_windows() {
         let mut lnk = Lnk::parse(&original).unwrap();
         lnk.set_icon(r"C:\Windows\System32\shell32.dll", 14)
             .unwrap();
-        lnk.set_description(Some("browserutil test copy")).unwrap();
+        lnk.set_description(Some("Browser Forge test copy"))
+            .unwrap();
         std::fs::create_dir_all(&out).unwrap();
         std::fs::write(format!(r"{out}\{name}-original.lnk"), &original).unwrap();
         std::fs::write(format!(r"{out}\{name}-edited.lnk"), lnk.to_bytes()).unwrap();

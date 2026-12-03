@@ -52,6 +52,6 @@ Browsers: **Chrome, Edge, Brave, Firefox (all channels)**
 ## Later / ideas
 
 - Per-site exceptions UI (cookie / tracking allow-lists)
-- Import/export of a personal profile (`browserutil.yaml`): `export` / `import [--apply]` done; the parameters chosen are not kept in the state, so they are added by hand
-- "Check" mode: `browserutil check` done (compares every applied record with the machine: registry values, `policies.json`, the `user.js` block, `Preferences` keys, shortcut hashes; reads only, exit code 3 on drift); a recommended setting that was never applied is not reported, that is what `plan` is for
+- Import/export of a personal profile (`browser-forge.yaml`): `export` / `import [--apply]` done; the parameters chosen are not kept in the state, so they are added by hand
+- "Check" mode: `browser-forge check` done (compares every applied record with the machine: registry values, `policies.json`, the `user.js` block, `Preferences` keys, shortcut hashes; reads only, exit code 3 on drift); a recommended setting that was never applied is not reported, that is what `plan` is for
 - Localisation (CZ, EN first)

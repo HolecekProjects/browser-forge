@@ -1,6 +1,6 @@
 //! End-to-end CLI behaviour on an in-memory machine.
 
-use browserutil_cli::run;
+use browser_forge_cli::run;
 use detect::testing::FakeSystem;
 use detect::Hive;
 use serde_json::Value;
@@ -10,7 +10,7 @@ const CHROME_KEY: &str = r"SOFTWARE\Policies\Google\Chrome";
 
 fn cli(args: &[&str], sys: &FakeSystem) -> (i32, String, String) {
     let (mut out, mut err) = (Vec::new(), Vec::new());
-    let mut argv = vec!["browserutil"];
+    let mut argv = vec!["browser-forge"];
     argv.extend_from_slice(args);
     let code = run(argv, sys, &mut out, &mut err);
     (

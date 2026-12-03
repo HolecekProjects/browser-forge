@@ -116,7 +116,7 @@ pub struct PrefOp {
     pub desired: Json,
     pub existing: Option<Json>,
     pub action: Action,
-    /// The pref belongs in the BrowserUtil block of `user.js` (false for a value the user set
+    /// The pref belongs in the Browser Forge block of `user.js` (false for a value the user set
     /// outside the block, which is left alone).
     pub managed: bool,
 }

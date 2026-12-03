@@ -361,11 +361,11 @@ fn chrome_still_needs_its_flag_for_preferences() {
     assert_eq!(files(&b), snap);
 }
 
-/// Read-only check on real files: set `BROWSERUTIL_PREFS_FILES` to `Preferences` paths separated by
+/// Read-only check on real files: set `BROWSER_FORGE_PREFS_FILES` to `Preferences` paths separated by
 /// `;`. Each must read, be written back compactly and read as the same data.
 #[test]
 fn real_preferences_files_survive_a_round_trip() {
-    let Ok(list) = std::env::var("BROWSERUTIL_PREFS_FILES") else {
+    let Ok(list) = std::env::var("BROWSER_FORGE_PREFS_FILES") else {
         return;
     };
     for path in list.split(';').filter(|p| !p.is_empty()) {

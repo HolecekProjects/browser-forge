@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
-members = ["crates/catalog", "crates/detect", "crates/planner", "crates/state", "crates/adapters", "crates/cli", "crates/shortcut", "crates/engine", "crates/gui"]
+members = ["crates/catalog", "crates/detect", "crates/planner", "crates/state", "crates/adapters", "crates/cli", "crates/shortcut", "crates/engine", "crates/gui", "crates/launcher"]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 rust-version = "1.82"
 publish = false

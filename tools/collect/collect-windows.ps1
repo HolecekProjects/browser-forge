@@ -4,7 +4,7 @@
   Read-only: it never changes anything in the browsers' own folders.
 
 .DESCRIPTION
-  Writes a folder browserutil-collect-<tag>-<timestamp>\ (default: next to the script) with:
+  Writes a folder browser-forge-collect-<tag>-<timestamp>\ (default: next to the script) with:
     report.json        install paths, versions, registry keys, policies, profile roots,
                        Firefox profiles.ini, shortcuts (.lnk) with icon / AUMID, phase timings
     files\...          copies of Chromium "Local State" + "Preferences" and Firefox prefs.js / user.js
@@ -41,7 +41,7 @@ param(
 
 $ErrorActionPreference = "SilentlyContinue"
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
-$out = Join-Path $OutDir "browserutil-collect-$Tag-$stamp"
+$out = Join-Path $OutDir "browser-forge-collect-$Tag-$stamp"
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 
 $chromium = @(

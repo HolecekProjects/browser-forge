@@ -1,14 +1,14 @@
-<img src="docs/icon.png" width="96" alt="browserutil icon" align="right">
+<img src="docs/icon.png" width="96" alt="Browser Forge icon" align="right">
 
-# BrowserUtil
+# Browser Forge
 
 **WinUtil for web browsers.** One tool that removes AI, ads, telemetry and clutter from Chrome, Edge, Brave, Firefox and its forks – using only the configuration mechanisms the browsers officially support. Every change is shown before it is applied and can be reverted with one click.
 
-> Status: **1.0.0, Windows.** A window (`browserutil-gui.exe`) and a command line (`browserutil.exe`) share one engine. See the browser table below for what is verified on a real machine, and [ROADMAP](docs/ROADMAP.md).
+> Status: **1.1.0, Windows.** A window (`browser-forge-gui.exe`) and a command line (`browser-forge.exe`) share one engine. See the browser table below for what is verified on a real machine, and [ROADMAP](docs/ROADMAP.md).
 
 | Dark | Light |
 |---|---|
-| ![browserutil window, dark](docs/screenshots/main-dark.png) | ![browserutil window, light](docs/screenshots/main-light.png) |
+| ![Browser Forge window, dark](docs/screenshots/main-dark.png) | ![Browser Forge window, light](docs/screenshots/main-light.png) |
 
 ## What it will do
 
@@ -33,7 +33,7 @@
 
 ## Browsers
 
-Status in v1.0.0 (Windows):
+Status in v1.1.0 (Windows):
 
 **Feature-by-feature verification** (every feature on every browser, checked in the browser itself, with screenshots): [docs/VERIFICATION](docs/VERIFICATION/index.html). All eleven installed browsers are done: Edge, Chrome, Brave, Chromium, Vivaldi, Firefox, Firefox Developer Edition, Waterfox, Zen, Floorp and LibreWolf. Window screenshots of the browser UI are included for Brave, Chromium and every Firefox-based browser. Edge was checked headless only: started with a window, it imports the default browser's data into a fresh profile.
 
@@ -59,11 +59,11 @@ Status in v1.0.0 (Windows):
 
 ## Before you apply
 
-- **Policies apply to the whole computer.** browserutil writes machine-wide policies (`HKLM`, the browser's `distribution\policies.json`), so they affect every Windows user of this PC, and the browser says it is "managed by your organization". It needs administrator rights.
+- **Policies apply to the whole computer.** Browser Forge writes machine-wide policies (`HKLM`, the browser's `distribution\policies.json`), so they affect every Windows user of this PC, and the browser says it is "managed by your organization". It needs administrator rights.
 - **Chrome and Firefox are treated as daily browsers.** They need an extra confirmation (`--i-know-chrome-is-my-daily-browser`, `--i-know-firefox-is-my-daily-browser`, or the extra question in the window).
 - **Extensions are installed by policy.** uBlock Origin (in the Privacy preset and above) and the other `ext.*` features force-install the extension: it cannot be uninstalled or disabled in the browser until the feature is reverted.
-- **Close the browser** before writing its profile files (`Preferences`, `Local State`, `user.js`, `userChrome.css`); browserutil refuses while it runs.
-- **Everything can be reverted.** Each write is recorded with the value before it in `%LOCALAPPDATA%\browserutil\state.json`, and the original files are copied there first. `revert` (or **Revert** in the window) puts the values back; a value someone changed since is left alone and reported.
+- **Close the browser** before writing its profile files (`Preferences`, `Local State`, `user.js`, `userChrome.css`); Browser Forge refuses while it runs.
+- **Everything can be reverted.** Each write is recorded with the value before it in `%LOCALAPPDATA%\browser-forge\state.json`, and the original files are copied there first. `revert` (or **Revert** in the window) puts the values back; a value someone changed since is left alone and reported.
 
 Known limitations: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#known-limitations-in-v044).
 
@@ -114,29 +114,49 @@ tools/collect/      read-only scripts that collect facts from real browser insta
 
 ## Install (Windows)
 
-Each release has `browserutil-<version>-windows-x64.zip` (the command line `browserutil.exe` and
-the window `browserutil-gui.exe`) and a `SHA256SUMS` file. `install.ps1` downloads them,
-**refuses to go on unless the zip's SHA-256 is the listed one**, checks that the executable runs,
-copies both to `%LOCALAPPDATA%\Programs\browserutil` (no administrator rights) and adds a
-**browserutil** shortcut to the Start menu (`-NoStartMenu` leaves it out). The user PATH is changed
-only with `-AddToPath`; `-Uninstall` removes everything it added again.
+Each release has `browser-forge-<version>-windows-x64.zip` (the command line `browser-forge.exe`,
+the window `browser-forge-gui.exe` and the launcher `browser-forge-launcher.exe`) and a `SHA256SUMS`
+file. `install.ps1` downloads them, **refuses to go on unless the zip's SHA-256 is the listed one**,
+checks that the executable runs, copies the programs to `%LOCALAPPDATA%\Programs\browser-forge` (no
+administrator rights) and adds a **Browser Forge** shortcut to the Start menu and the desktop that
+starts the launcher (`-NoStartMenu` / `-NoDesktopShortcut` leave them out). The user PATH is
+changed only with `-AddToPath`; `-Uninstall` removes everything it added again.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File install.ps1 -AddToPath
 # from files you downloaded yourself (also for a private repository, e.g. with `gh release download`):
-powershell -File install.ps1 -ZipPath .\browserutil-1.0.0-windows-x64.zip -SumsPath .\SHA256SUMS
+powershell -File install.ps1 -ZipPath .\browser-forge-1.1.0-windows-x64.zip -SumsPath .\SHA256SUMS
 ```
 
 One line, once the repository and its releases are public (an example; read a script before you
 run it from the internet):
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/HolecekProjects/browserutil/main/install.ps1))) -AddToPath
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/HolecekProjects/browser-forge/main/install.ps1))) -AddToPath
 ```
+
+## Automatic updates
+
+The **Browser Forge** shortcuts start `browser-forge-launcher.exe`, a small program without a window:
+
+1. It asks GitHub for the latest release of this repository (waits at most 3 s, no token).
+2. If that release is newer than the installed one, it downloads the zip and `SHA256SUMS` of that
+   release, only over HTTPS and only from `github.com/HolecekProjects/browser-forge/releases`,
+   **checks the SHA-256**, unpacks the zip into a new folder next to the installation
+   (`browser-forge.update-<version>`) and only then switches the files over. The previous files stay
+   as `*.old`; if any step fails, nothing is switched. The launcher is updated with the app.
+3. Without internet, at the GitHub API limit or on any error it changes nothing.
+4. It then starts `browser-forge-gui.exe` from its own folder **as administrator** (the UAC prompt)
+   and ends. It never starts anything else.
+
+What it did is written to `%LOCALAPPDATA%\browser-forge\launcher.log`. While the window is open, the
+launcher does not update. To skip updates, start `browser-forge-gui.exe` directly. The checksum comes
+from the same release as the zip: it protects against a damaged or mismatched download, not
+against someone who controls the repository.
 
 ## The window
 
-`browserutil-gui.exe` (Start menu: **browserutil**) shows the detected browsers on the left and,
+`browser-forge-gui.exe` (Start menu: **Browser Forge**) shows the detected browsers on the left and,
 for the selected one, every feature of the catalog by category, with its risk and the reason when
 the browser cannot take it. Czech and English, dark and light.
 
@@ -153,8 +173,8 @@ the browser cannot take it. Czech and English, dark and light.
 - **Revert** undoes one feature, everything for a browser (type its id) or everything (type
   `all`), with the same rules as the command line. **History** lists every write; **Check** finds
   values that drifted or came back after a browser update.
-- **Profile** saves the selection as `browserutil.yaml` (the same file as `export` / `import`) and
-  loads it back. The window logs what it does to `%LOCALAPPDATA%\browserutil\gui.log`.
+- **Profile** saves the selection as `browser-forge.yaml` (the same file as `export` / `import`) and
+  loads it back. The window logs what it does to `%LOCALAPPDATA%\browser-forge\gui.log`.
 
 | Plan | Confirmation |
 |---|---|
@@ -174,9 +194,9 @@ built by `.github/workflows/release.yml` from a tag `vX.Y.Z` that matches the ve
 ## Command line (Rust)
 
 ```sh
-cargo run -p browserutil-cli -- list
-cargo run -p browserutil-cli -- plan --preset balanced --browser chrome --dry-run
-cargo run -p browserutil-cli -- plan --preset balanced --browser chrome --dry-run --scope user --json
+cargo run -p browser-forge-cli -- list
+cargo run -p browser-forge-cli -- plan --preset balanced --browser chrome --dry-run
+cargo run -p browser-forge-cli -- plan --preset balanced --browser chrome --dry-run --scope user --json
 ```
 
 `plan` only shows what would change; nothing is written. `apply` and `revert` need an
@@ -184,15 +204,15 @@ administrator command prompt (right-click **Terminal** → **Run as administrato
 an interactive confirmation. **Chrome** needs `--i-know-chrome-is-my-daily-browser` as well:
 
 ```sh
-browserutil apply --preset minimal --browser edge         # shows the plan, asks, backs up, writes
-browserutil history                                       # what was written, before and after
-browserutil revert --browser edge --feature look.newtab-background  # undo one apply: the command printed after it ("Undo:")
-browserutil revert --browser edge                         # everything ever written for Edge: asks you to type "edge";
+browser-forge apply --preset minimal --browser edge         # shows the plan, asks, backs up, writes
+browser-forge history                                       # what was written, before and after
+browser-forge revert --browser edge --feature look.newtab-background  # undo one apply: the command printed after it ("Undo:")
+browser-forge revert --browser edge                         # everything ever written for Edge: asks you to type "edge";
                                                           #   with --yes it also needs --i-know-this-reverts-everything
-browserutil check                                         # did an update bring anything back? (exit code 3 if so)
-browserutil export > browserutil.yaml                     # your profile: the features applied here
-browserutil import browserutil.yaml                       # the plan for it (nothing is written)
-browserutil import browserutil.yaml --apply               # apply it, same confirmations as apply
+browser-forge check                                         # did an update bring anything back? (exit code 3 if so)
+browser-forge export > browser-forge.yaml                     # your profile: the features applied here
+browser-forge import browser-forge.yaml                       # the plan for it (nothing is written)
+browser-forge import browser-forge.yaml --apply               # apply it, same confirmations as apply
 ```
 
 A profile file only selects (`preset: none` or a preset, add-ons, `enable`, `disable`, `params`)
@@ -222,7 +242,7 @@ Built on research from [Just the Browser](https://github.com/corbindavenport/jus
 
 ## Security
 
-What browserutil changes on a computer, and how to report a problem: [SECURITY.md](SECURITY.md).
+What Browser Forge changes on a computer, and how to report a problem: [SECURITY.md](SECURITY.md).
 
 ## License
 

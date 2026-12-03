@@ -2,11 +2,11 @@
 
 use eframe::egui;
 
-/// The window icon: the same picture as the executable's icon (`assets/browserutil.ico`, drawn
+/// The window icon: the same picture as the executable's icon (`assets/browser-forge.ico`, drawn
 /// by `tools/make-icon.py`), built into the program. If the image cannot be read, the window
 /// gets the default icon.
 fn app_icon() -> egui::IconData {
-    const ICO: &[u8] = include_bytes!("../assets/browserutil.ico");
+    const ICO: &[u8] = include_bytes!("../assets/browser-forge.ico");
     match image::load_from_memory_with_format(ICO, image::ImageFormat::Ico) {
         Ok(img) => {
             let img = img.to_rgba8();
@@ -26,14 +26,14 @@ const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// `--version` / `-V` and `--help` / `-h`, printed to standard output. The window is a GUI
 /// program without a console of its own (and the workspace forbids `unsafe`, so it does not
 /// attach one): the answer shows when the output is piped or redirected, as by PowerShell's
-/// `browserutil-gui --version | Write-Output` or `cmd /c "browserutil-gui --version | more"`.
+/// `browser-forge-gui --version | Write-Output` or `cmd /c "browser-forge-gui --version | more"`.
 fn answer_flags() -> bool {
     let text = match std::env::args().nth(1).as_deref() {
-        Some("--version" | "-V") => format!("browserutil-gui {VERSION}"),
+        Some("--version" | "-V") => format!("browser-forge-gui {VERSION}"),
         Some("--help" | "-h") => format!(
-            "browserutil-gui {VERSION}: the window of browserutil.\n\n\
-             Usage: browserutil-gui [--version | --help]\n\n\
-             Without an option it opens the window. The command line is browserutil.exe."
+            "browser-forge-gui {VERSION}: the window of Browser Forge.\n\n\
+             Usage: browser-forge-gui [--version | --help]\n\n\
+             Without an option it opens the window. The command line is browser-forge.exe."
         ),
         _ => return false,
     };
@@ -56,15 +56,15 @@ fn main() -> eframe::Result {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1180.0, 760.0])
             .with_min_inner_size([880.0, 560.0])
-            .with_title(browserutil_gui::app::window_title(
-                browserutil_gui::i18n::Lang::Cs,
+            .with_title(browser_forge_gui::app::window_title(
+                browser_forge_gui::i18n::Lang::Cs,
             ))
             .with_icon(app_icon()),
         ..Default::default()
     };
     eframe::run_native(
-        "browserutil",
+        "Browser Forge",
         options,
-        Box::new(|_cc| Ok(Box::new(browserutil_gui::app::App::new(cat)))),
+        Box::new(|_cc| Ok(Box::new(browser_forge_gui::app::App::new(cat)))),
     )
 }

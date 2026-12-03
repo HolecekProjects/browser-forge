@@ -4,16 +4,16 @@ For one Chromium browser:
   1. the browser must not run from its own executable (non-daily browsers are closed here; for a
      daily browser the run stops);
   2. backup: the vendor's policy keys (reg export), state.json and the features already applied
-     (`browserutil export`), so the person's own state can be put back exactly;
+     (`browser-forge export`), so the person's own state can be put back exactly;
   3. a throwaway profile (--user-data-dir) is started once, so it has a Preferences file;
   4. batch A (every feature that does not conflict with another: the Fortress preset and the
-     rest) is applied with `browserutil apply --profile-dir <throwaway>`;
+     rest) is applied with `browser-forge apply --profile-dir <throwaway>`;
   5. the browser runs headless on the throwaway profile: chrome://policy (what the browser loaded,
      with errors), prefs-internals, the new tab page and the extensions page are saved;
   6. everything is reverted, the person's own features are re-applied from the export, and the
      registry is compared with the backup byte for byte;
   7. batch B (the features that conflict with batch A) the same way.
-No real profile is ever opened. browserutil does every write; this script only reads, starts
+No real profile is ever opened. Browser Forge does every write; this script only reads, starts
 browsers and compares.
 
   python tools/verify/verify.py chromium edge [--work C:\\dev\\verify-work]
@@ -38,8 +38,8 @@ import guard  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-BU = ROOT / "target" / "debug" / "browserutil.exe"
-STATE = Path(os.environ["LOCALAPPDATA"]) / "browserutil" / "state.json"
+BU = ROOT / "target" / "debug" / "browser-forge.exe"
+STATE = Path(os.environ["LOCALAPPDATA"]) / "browser-forge" / "state.json"
 HOME = os.environ["USERPROFILE"]
 
 CHROMIUM = {
@@ -357,7 +357,7 @@ def verify_chromium(browser: str, work: Path, only: list[str] | None = None) -> 
         applied_prefs = None
         try:
             plan = apply(browser, features, udd / "Default", out)
-            # What browserutil wrote to the throwaway profile, before the browser touches it.
+            # What Browser Forge wrote to the throwaway profile, before the browser touches it.
             applied_prefs = prefs.read_bytes() if prefs.exists() else None
             log(f"batch {name}: browser on the throwaway profile")
             cdp(cfg["exe"], udd, out / "after", steps_after(cfg["scheme"]))
@@ -377,7 +377,7 @@ def verify_chromium(browser: str, work: Path, only: list[str] | None = None) -> 
             (out / "compare.json").write_text(private(json.dumps(cmp, indent=1, ensure_ascii=False)), encoding="utf-8")
         finally:
             # The browser rewrites its Preferences; the throwaway file goes back to what
-            # browserutil wrote, so the revert matches it (what the browser kept is saved above).
+            # Browser Forge wrote, so the revert matches it (what the browser kept is saved above).
             if applied_prefs is not None:
                 ensure_closed(cfg, browser)
                 prefs.write_bytes(applied_prefs)
@@ -398,7 +398,7 @@ def verify_chromium(browser: str, work: Path, only: list[str] | None = None) -> 
 
 
 def subset(want, got) -> bool:
-    """Everything browserutil planned is in what the browser loaded (it may add defaults)."""
+    """Everything browser-forge planned is in what the browser loaded (it may add defaults)."""
     if isinstance(want, dict):
         return isinstance(got, dict) and all(k in got and subset(v, got[k]) for k, v in want.items())
     if isinstance(want, list):

@@ -1,9 +1,9 @@
 //! Lists, for every browser installed on this machine, each feature the window shows as
 //! unavailable and why (the same computation as the window). Reads only.
 //!
-//! `cargo run -p browserutil-gui --example availability`
+//! `cargo run -p browser-forge-gui --example availability`
 
-use browserutil_gui::vm::{self, Availability};
+use browser_forge_gui::vm::{self, Availability};
 use detect::HostSystem;
 
 fn main() {

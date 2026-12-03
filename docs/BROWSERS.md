@@ -68,7 +68,7 @@
   - macos: `~/Library/Application Support/Vivaldi`
 - ⚠️ Reads Chromium policies from its own key Software/Policies/Vivaldi (ADMX templates exist); support is partial, some Chromium policies are reported to have no effect.
 - ⚠️ Only policies are written; Preferences keys of Vivaldi are not in the catalog.
-- ⚠️ Tested on Windows 11, Vivaldi 8.3.4191.47 (per-user install), 2026-11-29: privacy.network-prediction wrote NetworkPredictionOptions = 2 to HKLM; its policy page showed it (Platform, Machine, Mandatory, OK); revert --feature removed the value and the key browserutil created.
+- ⚠️ Tested on Windows 11, Vivaldi 8.3.4191.47 (per-user install), 2026-11-29: privacy.network-prediction wrote NetworkPredictionOptions = 2 to HKLM; its policy page showed it (Platform, Machine, Mandatory, OK); revert --feature removed the value and the key Browser Forge created.
 
 ### Chromium
 - **policy_store**
@@ -108,7 +108,7 @@
 - ⚠️ Firefox Snap reads /etc/firefox/policies. Flatpak reads /app/etc/firefox via the org.mozilla.firefox.systemconfig extension.
 - ⚠️ Newer Firefox versions on Linux may use an XDG profile root (~/.config/mozilla/firefox). Detect both.
 - ⚠️ Tested on Windows 11, Firefox 161, 2026-11-29: telemetry.usage-stats (DisableTelemetry in policies.json + user.js block) shown in about:policies; revert --feature removed policies.json, distribution and user.js and put back the 14 prefs Firefox had copied; registry unchanged.
-- ⚠️ When DisableTelemetry takes effect while Firefox runs, Firefox itself discards its telemetry identifiers in prefs.js (datareporting.dau.cachedUsageProfileID / cachedUsageProfileGroupID become placeholder values, toolkit.telemetry.user_characteristics_ping.uuid is removed). browserutil never wrote them and does not restore them; Firefox creates new ones if telemetry is enabled again.
+- ⚠️ When DisableTelemetry takes effect while Firefox runs, Firefox itself discards its telemetry identifiers in prefs.js (datareporting.dau.cachedUsageProfileID / cachedUsageProfileGroupID become placeholder values, toolkit.telemetry.user_characteristics_ping.uuid is removed). Browser Forge never wrote them and does not restore them; Firefox creates new ones if telemetry is enabled again.
 
 ### Firefox ESR
 - **policy_store**

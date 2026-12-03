@@ -11,7 +11,7 @@ fn main() {
         }
     };
     let interactive = stdin().is_terminal();
-    let code = browserutil_cli::run_with(
+    let code = browser_forge_cli::run_with(
         std::env::args_os(),
         &HostSystem,
         backend.as_mut(),

@@ -1,4 +1,4 @@
-//! The Gecko writer: `distribution\policies.json` in the install directory and the BrowserUtil block
+//! The Gecko writer: `distribution\policies.json` in the install directory and the Browser Forge block
 //! of a profile's `user.js`. Same rules as the registry writer in `mod.rs`:
 //!
 //! * everything is read and checked first; if the plan no longer matches the files, or an existing
@@ -8,10 +8,10 @@
 //! * an existing policy is merged (the plan carries the merged value) and the value that was there
 //!   is recorded; a policy the registry sets is never in the plan (the planner reports it as a
 //!   conflict), so it is not written here;
-//! * `user.js` is touched only between the `// BEGIN browserutil` and `// END browserutil` lines,
+//! * `user.js` is touched only between the `// BEGIN browser-forge` and `// END browser-forge` lines,
 //!   and not while the browser runs (it rewrites `prefs.js` and reads `user.js` on start);
 //! * `revert` puts back the recorded values, skips what somebody changed since, restores the file
-//!   byte for byte, and deletes a file or directory only if browserutil created it and it is empty
+//!   byte for byte, and deletes a file or directory only if Browser Forge created it and it is empty
 //!   again.
 
 use super::traits::{Backend, Files, Storage};
@@ -21,7 +21,7 @@ use super::{
 use crate::{
     current_block, current_css_block, insert_pref, newline_of, pref_value, put_block,
     put_css_block, remove_block, remove_css_block, remove_pref, render_css_block,
-    render_user_js_block_with, replace_pref,
+    render_user_js_block_with, replace_pref, same_block,
 };
 use catalog::{Browser, Json};
 use planner::{Action, BrowserPlan, PolicyOp};
@@ -290,7 +290,7 @@ fn user_js_job(
 }
 
 /// The `userChrome.css` job for one profile (`chrome\userChrome.css`; the `chrome` directory is
-/// made if it is missing), or `None` if its block is already as planned. Only the BrowserUtil
+/// made if it is missing), or `None` if its block is already as planned. Only the Browser Forge
 /// block between the CSS markers is ever touched.
 fn user_chrome_job(
     files: &dyn Files,
@@ -639,7 +639,7 @@ fn revert_user_chrome(files: &mut dyn Files, path: &Path, r: &Record) -> io::Res
     let before_block = before.get("block").and_then(Json::as_str);
     let text = files.read(path)?;
     let current = text.as_deref().and_then(current_css_block);
-    if current.is_some() && current == after_block {
+    if current.is_some() && same_block(current, after_block) {
         let text = text.as_deref().unwrap_or_default();
         let restored = match before_block {
             Some(old) => put_css_block(text, old).0,
@@ -647,7 +647,7 @@ fn revert_user_chrome(files: &mut dyn Files, path: &Path, r: &Record) -> io::Res
         };
         files.write(path, &restored)?;
         Ok(Step::Restored)
-    } else if current == before_block {
+    } else if same_block(current, before_block) {
         Ok(Step::Original)
     } else {
         Ok(Step::Changed)
@@ -667,7 +667,7 @@ fn revert_user_js(files: &mut dyn Files, path: &Path, r: &Record) -> io::Result<
     let before_block = before.get("block").and_then(Json::as_str);
     let text = files.read(path)?;
     let current = text.as_deref().and_then(current_block);
-    if current.is_some() && current == after_block {
+    if current.is_some() && same_block(current, after_block) {
         let text = text.as_deref().unwrap_or_default();
         let restored = match before_block {
             Some(old) => put_block(text, old).0,
@@ -675,7 +675,7 @@ fn revert_user_js(files: &mut dyn Files, path: &Path, r: &Record) -> io::Result<
         };
         files.write(path, &restored)?;
         Ok(Step::Restored)
-    } else if current == before_block {
+    } else if same_block(current, before_block) {
         Ok(Step::Original)
     } else {
         Ok(Step::Changed)
@@ -746,7 +746,7 @@ fn revert_prefs_js(
             (None, _) => {}
             (Some(c), _) if original != &Json::Null && c == original => {}
             (Some(c), _) => out.pref_warnings.push(format!(
-                "{}: {name} is {c} now (browserutil wrote {}); changed since, left as it is",
+                "{}: {name} is {c} now (Browser Forge wrote {}); changed since, left as it is",
                 prefs_path.display(),
                 ours.map_or("?".to_owned(), Json::to_string)
             )),
@@ -758,7 +758,7 @@ fn revert_prefs_js(
     Ok(())
 }
 
-/// Whether a file browserutil created holds nothing but what browserutil's own content left.
+/// Whether a file Browser Forge created holds nothing but what Browser Forge's own content left.
 fn is_empty_leftover(name: &str, text: &str) -> bool {
     match name {
         POLICIES_JSON => match parse_json(text) {
@@ -775,7 +775,7 @@ fn is_empty_leftover(name: &str, text: &str) -> bool {
     }
 }
 
-/// After a revert: removes files and directories browserutil created, if they are empty again.
+/// After a revert: removes files and directories Browser Forge created, if they are empty again.
 /// Returns how many were removed. A removed path is dropped from every record, so a path somebody
 /// else creates later is safe.
 pub(super) fn cleanup(files: &mut dyn Files, st: &mut State) -> io::Result<usize> {

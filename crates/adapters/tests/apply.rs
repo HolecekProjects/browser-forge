@@ -500,7 +500,7 @@ fn a_half_done_apply_can_be_reverted() {
     );
     assert!(
         e.to_string()
-            .contains("Run 'browserutil revert --browser chromium --feature f' to undo"),
+            .contains("Run 'browser-forge revert --browser chromium --feature f' to undo"),
         "the hint names the features of this apply, not the whole browser: {e}"
     );
     let st = state_of(&mut b);

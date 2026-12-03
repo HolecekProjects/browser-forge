@@ -5,7 +5,7 @@
 //! purpose, a failing test prints the new text between `BEGIN ACTUAL` / `END ACTUAL`; review it and
 //! replace the golden file by hand.
 
-use browserutil_cli::run;
+use browser_forge_cli::run;
 use detect::testing::FakeSystem;
 use std::path::Path;
 
@@ -25,7 +25,7 @@ fn machine() -> FakeSystem {
 fn output(extra: &[&str]) -> String {
     let (mut out, mut err) = (Vec::new(), Vec::new());
     let mut argv = vec![
-        "browserutil",
+        "browser-forge",
         "plan",
         "--preset",
         "balanced",
@@ -79,7 +79,7 @@ fn edge_machine() -> FakeSystem {
 fn edge_output() -> String {
     let (mut out, mut err) = (Vec::new(), Vec::new());
     let argv = [
-        "browserutil",
+        "browser-forge",
         "plan",
         "--preset",
         "minimal",

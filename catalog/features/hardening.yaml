@@ -93,7 +93,7 @@ features:
     description: Removes a major fingerprinting and GPU attack vector.
     risk: may-break
     notes:
-      - "LibreWolf: librewolf.cfg sets webgl.disabled at every start, which wins over user.js; it needs librewolf.overrides.cfg, which browserutil does not write yet (verified 2026-12-01, LibreWolf 160)."
+      - "LibreWolf: librewolf.cfg sets webgl.disabled at every start, which wins over user.js; it needs librewolf.overrides.cfg, which Browser Forge does not write yet (verified 2026-12-01, LibreWolf 160)."
       - Breaks Google Maps 3D, browser games, Figma, some video players.
     apply:
       chromium:
@@ -430,7 +430,7 @@ features:
     description: Every window is private/incognito - nothing is kept after closing.
     risk: may-break
     notes:
-      - "LibreWolf: librewolf.cfg sets browser.privatebrowsing.autostart at every start, which wins over user.js; it needs librewolf.overrides.cfg, which browserutil does not write yet (verified 2026-12-01, LibreWolf 160)."
+      - "LibreWolf: librewolf.cfg sets browser.privatebrowsing.autostart at every start, which wins over user.js; it needs librewolf.overrides.cfg, which Browser Forge does not write yet (verified 2026-12-01, LibreWolf 160)."
       - No history, no persistent logins, no session restore.
     apply:
       chromium:

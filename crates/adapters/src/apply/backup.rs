@@ -9,7 +9,7 @@ use crate::registry::reg_escape;
 /// `keys` are `(key below HKLM, current contents or None if the key does not exist yet)`.
 pub fn render_backup(now: &str, browser: &str, keys: &[(String, Option<KeyContents>)]) -> String {
     let mut out = String::from("Windows Registry Editor Version 5.00\r\n");
-    out.push_str("\r\n; browserutil backup of the keys it is about to change\r\n");
+    out.push_str("\r\n; Browser Forge backup of the keys it is about to change\r\n");
     out.push_str(&format!("; taken {now} for {browser}\r\n"));
     out.push_str(
         "; revert restores values from state.json, not from this file; import it by hand only\r\n",

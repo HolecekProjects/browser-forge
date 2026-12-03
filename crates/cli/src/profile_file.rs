@@ -1,11 +1,11 @@
-//! `export` and `import`: a personal profile as a small YAML file (`browserutil.yaml`).
+//! `export` and `import`: a personal profile as a small YAML file (`browser-forge.yaml`).
 //!
 //! The file and its checks live in `engine::profile` (the GUI saves and loads the same file).
 //! `import` turns each entry into the arguments of `plan --dry-run` (default) or `apply` (with
 //! `--apply`), so there is no second code path that writes; the dangerous flags (`--yes`,
 //! `--i-know-...`) can only be given on the command line.
 //!
-//! `export` reads `state.json` (what browserutil applied and has not reverted) and prints the
+//! `export` reads `state.json` (what Browser Forge applied and has not reverted) and prints the
 //! features per browser. The state does not keep the parameters you chose (the written values are
 //! recorded, not the choices), so parameters are added by hand under `params:`.
 
@@ -29,7 +29,7 @@ pub(crate) fn export(
 /// option with `=`, so a value can never be read as an option.
 pub(crate) fn argv(command: &str, browser: &str, e: &Entry, extra: &[&str]) -> Vec<String> {
     let mut a = vec![
-        "browserutil".to_owned(),
+        "browser-forge".to_owned(),
         command.to_owned(),
         format!("--preset={}", e.preset),
         format!("--browser={browser}"),

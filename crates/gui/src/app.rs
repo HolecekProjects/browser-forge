@@ -1,5 +1,5 @@
 //! The window: browsers on the left; on the right the features of the selected browser, what
-//! browserutil applied (revert), the history and the drift check. Plans, writes and reverts run
+//! Browser Forge applied (revert), the history and the drift check. Plans, writes and reverts run
 //! on worker threads through `engine`, which holds every rule (supported browser, daily-browser
 //! confirmation, administrator, whole-browser revert confirmation); writing itself stays in
 //! `adapters`. The window only asks and shows.
@@ -134,17 +134,17 @@ pub struct App {
     jobs: Vec<Receiver<Loaded>>,
 }
 
-/// `Documents\browserutil.yaml` of the person, the default place of the profile.
+/// `Documents\browser-forge.yaml` of the person, the default place of the profile.
 fn default_profile_path() -> String {
     std::env::var_os("USERPROFILE")
         .map(|home| {
             std::path::PathBuf::from(home)
                 .join("Documents")
-                .join("browserutil.yaml")
+                .join("browser-forge.yaml")
                 .display()
                 .to_string()
         })
-        .unwrap_or_else(|| "browserutil.yaml".into())
+        .unwrap_or_else(|| "browser-forge.yaml".into())
 }
 
 /// Adds a line to the GUI log; a log that cannot be written does not stop anything.
@@ -803,7 +803,7 @@ impl App {
                     .color(p.accent),
             );
             ui.label(
-                RichText::new("browserutil")
+                RichText::new("Browser Forge")
                     .family(theme::semibold())
                     .size(18.0),
             );
@@ -897,7 +897,7 @@ impl App {
         ui.add_space(GRID);
     }
 
-    /// Save and load the profile (browserutil.yaml), in a menu of the top bar.
+    /// Save and load the profile (browser-forge.yaml), in a menu of the top bar.
     fn profile_menu(&mut self, ui: &mut egui::Ui) {
         let lang = self.lang;
         let p = theme::current(ui.ctx());
@@ -2042,7 +2042,7 @@ fn diff_row(ui: &mut egui::Ui, p: &theme::Palette, lang: Lang, l: &DiffLine, wri
         });
 }
 
-/// Detected browsers, what browserutil applied and administrator rights (reads only).
+/// Detected browsers, what Browser Forge applied and administrator rights (reads only).
 fn read_machine(cat: &Catalog) -> Result<Machine, String> {
     let installed = detect::detect_browsers(cat, &HostSystem);
     let mut backend = adapters::apply::host_backend()?;
@@ -2064,7 +2064,7 @@ fn read_machine(cat: &Catalog) -> Result<Machine, String> {
     })
 }
 
-/// Writes through `engine::write`, with the same rules and reports as `browserutil apply`.
+/// Writes through `engine::write`, with the same rules and reports as `browser-forge apply`.
 fn apply(
     cat: &Catalog,
     req: &ApplyRequest,
@@ -2127,7 +2127,7 @@ fn apply(
     )
 }
 
-/// Reverts through `engine::write`, with the same rules and reports as `browserutil revert`.
+/// Reverts through `engine::write`, with the same rules and reports as `browser-forge revert`.
 fn revert(
     selector: &state::Selector,
     everything_confirmed: bool,
@@ -2186,5 +2186,5 @@ pub fn window_title(lang: Lang) -> String {
         Lang::Cs => "nastavení prohlížečů",
         Lang::En => "browser settings",
     };
-    format!("browserutil {} – {what}", env!("CARGO_PKG_VERSION"))
+    format!("Browser Forge {} – {what}", env!("CARGO_PKG_VERSION"))
 }

@@ -2,7 +2,7 @@
 //! caller decides what (if anything) to do with the text.
 
 use catalog::Json;
-use planner::userjs::{BEGIN, END};
+use planner::userjs::{BEGIN, END, LEGACY_BEGIN, LEGACY_END};
 use planner::{Action, BrowserPlan, PrefOp};
 
 /// The `policies.json` content after merging the plan into `existing` (other keys, other
@@ -39,7 +39,7 @@ fn js_literal(v: &Json) -> String {
     v.to_string()
 }
 
-/// The BrowserUtil block (markers included, every line ended by `nl`) for the managed prefs, or
+/// The Browser Forge block (markers included, every line ended by `nl`) for the managed prefs, or
 /// `None` if there are none.
 pub fn render_user_js_block_with(ops: &[PrefOp], nl: &str) -> Option<String> {
     let lines: Vec<String> = ops
@@ -66,7 +66,7 @@ pub fn render_user_js_block_with(ops: &[PrefOp], nl: &str) -> Option<String> {
     })
 }
 
-/// The BrowserUtil block with `\n` line ends.
+/// The Browser Forge block with `\n` line ends.
 pub fn render_user_js_block(ops: &[PrefOp]) -> Option<String> {
     render_user_js_block_with(ops, "\n")
 }
@@ -82,14 +82,53 @@ pub fn newline_of(text: &str) -> &'static str {
 
 /// Byte range of the block in `text`: from the start of the BEGIN line to the end of the END line,
 /// including that line's terminator. `None` if there is no complete block.
+/// A block with the markers from before the rename counts too (see [`LEGACY_BEGIN`]).
 pub fn block_range(text: &str) -> Option<(usize, usize)> {
-    block_range_in(text, BEGIN, END)
+    block_range_in(text, BEGIN, END).or_else(|| block_range_in(text, LEGACY_BEGIN, LEGACY_END))
 }
 
-/// The markers of the BrowserUtil block in a profile's `chrome\userChrome.css`. CSS comments:
+/// The markers of the Browser Forge block in a profile's `chrome\userChrome.css`. CSS comments:
 /// a `//` line would be read as part of the next rule's selector and drop that rule.
-pub const CSS_BEGIN: &str = "/* BEGIN browserutil */";
-pub const CSS_END: &str = "/* END browserutil */";
+pub const CSS_BEGIN: &str = "/* BEGIN browser-forge */";
+pub const CSS_END: &str = "/* END browser-forge */";
+/// The `userChrome.css` markers from before the rename (browserutil 1.0.0 and older).
+pub const LEGACY_CSS_BEGIN: &str = "/* BEGIN browserutil */";
+pub const LEGACY_CSS_END: &str = "/* END browserutil */";
+
+/// The `userChrome.css` block range, new markers first, then the old ones.
+fn css_block_range(text: &str) -> Option<(usize, usize)> {
+    block_range_in(text, CSS_BEGIN, CSS_END)
+        .or_else(|| block_range_in(text, LEGACY_CSS_BEGIN, LEGACY_CSS_END))
+}
+
+/// The block with the markers from before the rename turned into the current ones, so a block
+/// written by browserutil and the same block written now compare equal.
+pub fn with_current_markers(block: &str) -> String {
+    let mut out = String::with_capacity(block.len() + 8);
+    for line in block.split_inclusive('\n') {
+        let bare = line.trim_end_matches(['\r', '\n']);
+        let eol = &line[bare.len()..];
+        let mapped = match bare {
+            LEGACY_BEGIN => BEGIN,
+            LEGACY_END => END,
+            LEGACY_CSS_BEGIN => CSS_BEGIN,
+            LEGACY_CSS_END => CSS_END,
+            other => other,
+        };
+        out.push_str(mapped);
+        out.push_str(eol);
+    }
+    out
+}
+
+/// Whether two blocks (either may be missing) are the same, whatever markers each carries.
+pub fn same_block(a: Option<&str>, b: Option<&str>) -> bool {
+    match (a, b) {
+        (Some(a), Some(b)) => a == b || with_current_markers(a) == with_current_markers(b),
+        (None, None) => true,
+        _ => false,
+    }
+}
 
 /// [`block_range`] with other markers (the `userChrome.css` block).
 pub fn block_range_in(text: &str, begin: &str, end_marker: &str) -> Option<(usize, usize)> {
@@ -115,20 +154,20 @@ pub fn current_block(text: &str) -> Option<&str> {
 
 /// The `userChrome.css` block of `text`, if there is a complete one.
 pub fn current_css_block(text: &str) -> Option<&str> {
-    block_range_in(text, CSS_BEGIN, CSS_END).map(|(a, b)| &text[a..b])
+    css_block_range(text).map(|(a, b)| &text[a..b])
 }
 
 /// [`put_block`] for the `userChrome.css` block.
 pub fn put_css_block(text: &str, block: &str) -> (String, String) {
-    put_block_in(text, block, block_range_in(text, CSS_BEGIN, CSS_END))
+    put_block_in(text, block, css_block_range(text))
 }
 
 /// [`remove_block`] for the `userChrome.css` block.
 pub fn remove_css_block(text: &str, separator: &str) -> String {
-    remove_block_in(text, separator, block_range_in(text, CSS_BEGIN, CSS_END))
+    remove_block_in(text, separator, css_block_range(text))
 }
 
-/// The BrowserUtil block of `userChrome.css`: the chosen snippets, one per line, between the
+/// The Browser Forge block of `userChrome.css`: the chosen snippets, one per line, between the
 /// markers. `None` without snippets.
 pub fn render_css_block(snippets: &[String], nl: &str) -> Option<String> {
     let lines: Vec<&str> = snippets
@@ -191,7 +230,7 @@ fn remove_block_in(text: &str, separator: &str, range: Option<(usize, usize)>) -
     format!("{before}{}", &text[b..])
 }
 
-/// `user.js` after replacing (or appending) the BrowserUtil block; everything outside the block is
+/// `user.js` after replacing (or appending) the Browser Forge block; everything outside the block is
 /// kept byte for byte. With no managed prefs the existing text is returned unchanged.
 pub fn render_user_js(existing: Option<&str>, ops: &[PrefOp]) -> String {
     let existing = existing.unwrap_or_default();

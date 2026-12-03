@@ -138,7 +138,7 @@ features:
         prefs:
           browser.tabs.warnOnClose: true
     notes:
-      - "Chrome's WarnBeforeQuittingEnabled (true) exists on macOS only, so it is not planned (browserutil plans Windows only); inventory.py check rejects policies that do not exist on Windows."
+      - "Chrome's WarnBeforeQuittingEnabled (true) exists on macOS only, so it is not planned (browser-forge plans Windows only); inventory.py check rejects policies that do not exist on Windows."
 
   - id: behave.keep-window-last-tab
     title: Keep the window open when closing the last tab

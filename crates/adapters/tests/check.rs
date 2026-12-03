@@ -113,7 +113,7 @@ fn policies_json() {
 #[test]
 fn user_js_block() {
     let path = r"C:\Profiles\abc\user.js";
-    let block = "// BEGIN browserutil\nuser_pref(\"a\", true);\n// END browserutil\n";
+    let block = "// BEGIN browser-forge\nuser_pref(\"a\", true);\n// END browser-forge\n";
     let r = || {
         record(
             FILE_HIVE,
@@ -163,7 +163,7 @@ fn chromium_preferences_keys() {
 #[test]
 fn shortcuts_by_hash() {
     let path = r"C:\Users\t\Desktop\Browser.lnk";
-    let written: &[u8] = b"the shortcut as browserutil wrote it";
+    let written: &[u8] = b"the shortcut as Browser Forge wrote it";
     let r = || {
         record(
             FILE_HIVE,

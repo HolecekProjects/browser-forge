@@ -31,7 +31,7 @@ pub fn t(lang: Lang, key: &'static str) -> &'static str {
         "not_elevated" => "Bez práv správce: jen čtení, nic se nezapíše.",
         "relaunch" => "Restartovat jako správce",
         "no_browsers" => "Nenašel jsem žádný podporovaný prohlížeč.",
-        "title" => "browserutil – nastavení prohlížečů",
+        "title" => "Browser Forge – nastavení prohlížečů",
         "light" => "Světlý motiv",
         "dark" => "Tmavý motiv",
         "preview" => "Náhled plánu",
@@ -60,10 +60,10 @@ pub fn t(lang: Lang, key: &'static str) -> &'static str {
         "undo_cli" => "Vrátit z příkazové řádky:",
         "reverted_records" => "Vrácené záznamy:",
         "already_original" => "už původní:",
-        "removed_created" => "odstraněné klíče nebo soubory vytvořené browserutil:",
+        "removed_created" => "odstraněné klíče nebo soubory vytvořené Browser Forge:",
         "prefs_put_back" => "Předvolby vrácené v prefs.js:",
         "changed_left" => "Změněno po zápisu, ponecháno:",
-        "still_present" => "Pořád obsahuje hodnotu browserutil, zůstává zapsané:",
+        "still_present" => "Pořád obsahuje hodnotu Browser Forge, zůstává zapsané:",
         "backup_note" => "Před zápisem se uloží záloha; vše jde vrátit.",
         "daily_title" => "Denní prohlížeč",
         "daily_text" => {
@@ -74,7 +74,7 @@ pub fn t(lang: Lang, key: &'static str) -> &'static str {
         "cancel" => "Zrušit",
         "working" => "Pracuji…",
         "result_title" => "Výsledek",
-        "revert_note" => "Co browserutil zapsal, po funkcích. Vrácení obnoví zálohovanou hodnotu.",
+        "revert_note" => "Co Browser Forge zapsal, po funkcích. Vrácení obnoví zálohovanou hodnotu.",
         "nothing_applied_hint" => "Až něco zapíšete na kartě Funkce, objeví se to tady.",
         "danger_zone" => "Vrátit úplně vše",
         "revert_all_note" => {
@@ -82,7 +82,7 @@ pub fn t(lang: Lang, key: &'static str) -> &'static str {
         }
         "history_note" => "Každá zapsaná hodnota: kdy, kde, co bylo před a po.",
         "history_empty" => "Historie je prázdná",
-        "history_empty_hint" => "browserutil zatím nic nezapsal.",
+        "history_empty_hint" => "Browser Forge zatím nic nezapsal.",
         "status_applied" => "zapsáno",
         "status_reverted" => "vráceno",
         "status_pending" => "nedokončeno",
@@ -106,13 +106,13 @@ pub fn t(lang: Lang, key: &'static str) -> &'static str {
         "revert_title" => "Vrátit nastavení?",
         "revert_feature_q" => "Vrátí se původní hodnoty této funkce.",
         "revert_everything_q" => {
-            "Vrátí se vše, co browserutil zapsal, ze všech zápisů. Pro potvrzení napište:"
+            "Vrátí se vše, co Browser Forge zapsal, ze všech zápisů. Pro potvrzení napište:"
         }
         "revert_do" => "Vrátit",
-        "nothing_applied" => "browserutil nemá nic zapsáno.",
+        "nothing_applied" => "Browser Forge nemá nic zapsáno.",
         "check_run" => "Zkontrolovat",
         "check_note" => {
-            "Porovná, co browserutil zapsal, se stavem počítače (třeba po aktualizaci prohlížeče)."
+            "Porovná, co Browser Forge zapsal, se stavem počítače (třeba po aktualizaci prohlížeče)."
         }
         "time" => "Čas",
         "error" => "Něco se nepovedlo",
@@ -165,7 +165,7 @@ fn en(key: &'static str) -> &'static str {
         "not_elevated" => "No administrator rights: read only, nothing will be written.",
         "relaunch" => "Restart as administrator",
         "no_browsers" => "No supported browser was found.",
-        "title" => "browserutil – browser settings",
+        "title" => "Browser Forge – browser settings",
         "light" => "Light theme",
         "dark" => "Dark theme",
         "preview" => "Preview plan",
@@ -194,10 +194,10 @@ fn en(key: &'static str) -> &'static str {
         "undo_cli" => "Undo on the command line:",
         "reverted_records" => "Records reverted:",
         "already_original" => "already original:",
-        "removed_created" => "keys or files created by browserutil removed:",
+        "removed_created" => "keys or files created by Browser Forge removed:",
         "prefs_put_back" => "Prefs put back in prefs.js:",
         "changed_left" => "Changed after the apply, left as it is:",
-        "still_present" => "Still holds browserutil's value, stays applied:",
+        "still_present" => "Still holds Browser Forge's value, stays applied:",
         "backup_note" => "A backup is taken before writing; everything can be reverted.",
         "daily_title" => "Daily browser",
         "daily_text" => {
@@ -209,14 +209,14 @@ fn en(key: &'static str) -> &'static str {
         "working" => "Working…",
         "result_title" => "Result",
         "revert_note" => {
-            "What browserutil wrote, per feature. Reverting restores the backed-up value."
+            "What Browser Forge wrote, per feature. Reverting restores the backed-up value."
         }
         "nothing_applied_hint" => "Once you apply something on the Features tab, it shows up here.",
         "danger_zone" => "Revert everything",
         "revert_all_note" => "Reverts every write in every browser. You confirm by typing a word.",
         "history_note" => "Every value written: when, where, what it was before and after.",
         "history_empty" => "The history is empty",
-        "history_empty_hint" => "browserutil has not written anything yet.",
+        "history_empty_hint" => "Browser Forge has not written anything yet.",
         "status_applied" => "applied",
         "status_reverted" => "reverted",
         "status_pending" => "unfinished",
@@ -242,13 +242,13 @@ fn en(key: &'static str) -> &'static str {
         "revert_title" => "Revert settings?",
         "revert_feature_q" => "The original values of this feature are restored.",
         "revert_everything_q" => {
-            "Everything browserutil wrote is restored, from every apply. To confirm, type:"
+            "Everything Browser Forge wrote is restored, from every apply. To confirm, type:"
         }
         "revert_do" => "Revert",
-        "nothing_applied" => "browserutil has nothing applied.",
+        "nothing_applied" => "Browser Forge has nothing applied.",
         "check_run" => "Check",
         "check_note" => {
-            "Compares what browserutil wrote with the machine (for example after a browser update)."
+            "Compares what Browser Forge wrote with the machine (for example after a browser update)."
         }
         "time" => "Time",
         "error" => "Something went wrong",

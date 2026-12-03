@@ -1,7 +1,7 @@
 """A minimal Marionette client (the protocol Firefox and its forks speak with -marionette), for the
 verification campaign. It starts a Gecko browser headless on a throwaway profile (-profile), so no
 real profile is opened and no window takes the focus, runs steps and saves screenshots and JSON.
-It never changes browser settings itself: browserutil does that.
+It never changes browser settings itself: Browser Forge does that.
 
 Protocol: length-prefixed JSON. Commands are [0, id, name, params]; answers [1, id, error, result].
 """

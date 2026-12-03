@@ -1,4 +1,4 @@
-//! The browserutil window. The view-model ([`vm`]) is plain data built from the same libraries
+//! The Browser Forge window. The view-model ([`vm`]) is plain data built from the same libraries
 //! the CLI uses (catalog, detect, engine, state); the window ([`app`]) only shows it. Nothing in
 //! this crate writes: writing stays in `adapters`.
 
