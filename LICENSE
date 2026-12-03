@@ -19,3 +19,18 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Third-party material
+--------------------
+
+The MIT license above covers the source code of Browser Forge only. Other material in this
+repository has its own license or terms and is not relicensed by it:
+
+- `research/msedge.admx` (Edge policy templates) is Microsoft's and is used only as a reference
+  to check policy names, types and ranges; it is subject to Microsoft's terms and is not part of
+  the release zip.
+- The fonts Inter (SIL Open Font License 1.1) and Phosphor Icons (MIT) in `crates/gui/assets/`
+  keep their own licenses, included next to them.
+- Names and logos of browsers (Chrome, Edge, Brave, Firefox and others) are trademarks of their
+  owners. The icons in `crates/gui/examples/icons/` and in the verification screenshots only
+  identify the browsers; they are not covered by the MIT license.

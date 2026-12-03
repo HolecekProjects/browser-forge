@@ -982,7 +982,7 @@ fn chrome_can_be_reverted_without_the_flag() {
     assert_eq!(b.registry.snapshot(), original);
 }
 
-/// The window's "switch an applied feature off" (task 0021): a setting the switched-off feature
+/// The window's "switch an applied feature off": a setting the switched-off feature
 /// shares with a feature that stays on is left as it is; when both go off it is restored.
 #[test]
 fn switching_one_of_two_features_off_keeps_their_shared_setting() {

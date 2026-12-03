@@ -136,7 +136,7 @@
   - linux: `~/.mozilla/firefox`
   - macos: `~/Library/Application Support/Firefox`
 - ⚠️ Uses its own dev-edition-default profile inside the shared profile root.
-- ⚠️ Tested on Windows 11, Developer Edition 162: policies.json (DisableTelemetry) verified in about:policies, 2026-11-29; user.js prefs not verified in about:config. Revert of telemetry.usage-stats removed policies.json and user.js; it left out two prefs.js values the browser had dropped (restored by hand, fixed in #17).
+- ⚠️ Tested on Windows 11, Developer Edition 162: policies.json (DisableTelemetry) verified in about:policies, 2026-11-29; user.js prefs not verified in about:config. Revert of telemetry.usage-stats removed policies.json and user.js; it left out two prefs.js values the browser had dropped (restored by hand, fixed).
 
 ### Firefox Nightly
 - **policy_store**
