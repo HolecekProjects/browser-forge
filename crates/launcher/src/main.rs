@@ -13,7 +13,7 @@
 use std::fs::{self, File, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use launcher::{update, GitHub, Version, GUI_EXE};
 
@@ -68,6 +68,7 @@ fn gui_pids() -> Vec<sysinfo::Pid> {
 /// thread, which ends with the launcher.
 #[cfg(windows)]
 fn start_elevated(gui: &Path, log: &mut Log) {
+    use std::time::{Duration, Instant};
     let before = gui_pids();
     let (tx, rx) = std::sync::mpsc::channel();
     let path = gui.to_path_buf();
